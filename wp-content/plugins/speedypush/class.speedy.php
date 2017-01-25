@@ -1,0 +1,606 @@
+<?php
+
+if (!class_exists('Speedy')) {
+
+    class Speedy
+    {
+        private static $initiated = false;
+
+        private function __construct()
+        {
+            $this->initHooks();
+        }
+
+        public static function init()
+        {
+            if (self::$initiated == null) {
+                self::$initiated = new self();
+            }
+
+            return self::$initiated;
+        }
+
+        /**
+         * Initializes hooks
+         */
+        private function initHooks()
+        {
+            add_action('init', array($this, 'getPushContent'));
+            add_action('wp_ajax_saveSubscription', array($this, 'saveSubscription'));
+            add_action('wp_ajax_nopriv_saveSubscription', array($this, 'saveSubscription'));
+            add_action('wp_ajax_saveStats', array($this, 'saveStats'));
+            add_action('wp_ajax_nopriv_saveStats', array($this, 'saveStats'));
+            add_action('wp_head', array($this, 'addHeader'));
+            add_action('wp_print_scripts', array($this, 'getScripts'));
+            add_action('woocommerce_thankyou', array($this, 'woocommerceSalesComplete'));
+            add_action('wp_footer', array($this, 'addFooter'));
+        }
+
+        /**
+         * Schedule push sender method
+         * @param null $pushId
+         */
+        public function pushSchedule($pushId = null)
+        {
+            if ($pushId > 0) {
+
+                global $wpdb;
+                $table = $wpdb->prefix . 'speedy_pushes';
+
+                $query = "SELECT * FROM $table WHERE id = %d AND status = %s LIMIT 1";
+                $push = $wpdb->get_row($wpdb->prepare($query, $pushId, '2'));
+
+                if ($push && $push->scheduled_at <= Helpers::getDateNow()) {
+
+                    require_once(SPEEDY_PLUGIN_DIR . 'class.admin.php');
+
+                    if ($push->send_type == 1) {
+                        Admin::sendPayloadPush($pushId, $push->ttl, true);
+                    } else {
+                        Admin::sendPush($pushId, true);
+                    }
+                }
+            }
+        }
+
+        /**
+         * Ajax save registration tokens
+         */
+        public function saveSubscription()
+        {
+            $response['status'] = 0;
+            $response['message'] = 'unsuccessful';
+            $subscriptionData = isset($_POST['subscriptionData']) ? $_POST['subscriptionData'] : null;
+            $subscriptionStats = isset($_POST['subscriptionStats']) ? $_POST['subscriptionStats'] : null;
+
+            if ($subscriptionData) {
+
+                global $wpdb;
+                $subs = json_decode(rawurldecode($subscriptionData));
+                $subsId = $subs->subscriptionId;
+                $authId = $subs->authId;
+                $p256dh = $subs->p256dh;
+                $ip = Helpers::getIp();
+                $createdAt = Helpers::getDateNow();
+                $table = $wpdb->prefix . 'speedy_subscribers';
+
+                if ($subs->subsId > 0) {
+
+                    $query = "SELECT id, subscription_id, auth_id, p256dh, token_status 
+                              FROM $table WHERE id = %d LIMIT 1";
+                    $token = $wpdb->get_row($wpdb->prepare($query, $subs->subsId));
+                } else {
+
+                    $query = "SELECT id, subscription_id, auth_id, p256dh, token_status 
+                              FROM $table WHERE subscription_id = %s LIMIT 1";
+                    $token = $wpdb->get_row($wpdb->prepare($query, $subsId));
+                }
+
+                if (!$token) {
+
+                    $query = "INSERT INTO $table (subscription_id, auth_id, p256dh, updated_at, created_at, ip)
+                                VALUES
+                              (%s, %s, %s, %s, %s, %s)";
+                    $result = $wpdb->query($wpdb->prepare($query, $subsId, $authId, $p256dh, $createdAt, $createdAt, $ip));
+
+                    if ($result) {
+
+                        if ($subscriptionStats) {
+                            $response['subsStat'] = self::setSubscriptionStats($subscriptionStats, true);
+                        }
+
+                        $response['status'] = 1;
+                        $response['message'] = 'successful';
+                        $response['subsId'] = $wpdb->insert_id;
+                    }
+                } elseif ($token->subscription_id != $subsId || $token->auth_id != $authId || $token->p256dh != $p256dh || $token->token_status != 1) {
+
+                    $query = "UPDATE $table SET
+                                  subscription_id = %s,
+                                  auth_id = %s,
+                                  p256dh = %s,
+                                  token_status = %s,
+                                  ip = %s,
+                                  updated_at = %s
+                                WHERE id = %d LIMIT 1";
+                    $result = $wpdb->query($wpdb->prepare($query, $subsId, $authId, $p256dh, '1', $ip, $createdAt, $token->id));
+
+                    if ($result) {
+                        $response['status'] = 1;
+                        $response['message'] = 'successful';
+                        $response['subsId'] = $token->id;
+                    }
+                } else {
+
+                    $response['subsId'] = $token->id;
+                }
+            } elseif ($subscriptionStats) {
+
+                $response['subsStat'] = self::setSubscriptionStats($subscriptionStats);
+            }
+
+            echo json_encode($response);
+            wp_die();
+        }
+
+        /**
+         * Ajax save registration statistics
+         * @param $subscriptionStats
+         * @param bool $isRegistration
+         * @return bool|false|int|mixed
+         */
+        private static function setSubscriptionStats($subscriptionStats, $isRegistration = false)
+        {
+            $result = 0;
+            $stats = json_decode(rawurldecode($subscriptionStats));
+            if ($isRegistration) $stats[] = 'registration';
+
+            if ($stats) {
+
+                foreach ($stats as $log) {
+                    $logTypes = json_decode(SPEEDY_STAT_TYPE, true);
+                    $logType = $logTypes[$log];
+
+                    $stat = array(
+                        'pushId' => 0,
+                        'logType' => $logType,
+                        'log' => $log,
+                        'count' => 1,
+                        'date' => Helpers::getDateNow(),
+                        'ip' => Helpers::getIp()
+                    );
+
+                    $result = self::statActions($stat);
+                }
+            }
+
+            return ($result) ? $log : $result;
+        }
+
+        /**
+         * Ajax save push statistics
+         */
+        public function saveStats()
+        {
+            $result = false;
+            $response['status'] = 0;
+            $response['message'] = 'unsuccessful';
+            $stats = isset($_POST['stats']) ? $_POST['stats'] : null;
+
+            if ($stats) {
+
+                $stats = json_decode(rawurldecode($stats));
+                $spend = (isset($stats->spend) && $stats->spend > 0) ? (time() - $stats->spend) : 0;
+                $orderId = (isset($stats->orderId) && $stats->orderId > 0) ? $stats->orderId : null;
+
+                if ($stats->subsId > 0) {
+
+                    foreach ($stats->logs as $pushId => $logs) {
+                        foreach ($logs as $log) {
+                            $logTypes = json_decode(SPEEDY_STAT_TYPE, true);
+                            $logType = $logTypes[$log];
+
+                            if ($pushId > 0) {
+
+                                $stat = array(
+                                    'pushId' => $pushId,
+                                    'subsId' => $stats->subsId,
+                                    'orderId' => $orderId,
+                                    'referrer' => $stats->referrer,
+                                    'logType' => $logType,
+                                    'log' => $log,
+                                    'logRevenue' => (in_array($log, array('sales', 'revenue'))) ? $logTypes['revenue'] : null,
+                                    'count' => 1,
+                                    'spend' => $spend,
+                                    'date' => Helpers::getDateNow(),
+                                    'ip' => Helpers::getIp()
+                                );
+
+                                $result = self::statActions($stat);
+                            }
+                        }
+                    }
+                }
+
+                if ($result) {
+                    $response['status'] = 1;
+                    $response['message'] = 'successful';
+                    $response['pushId'] = $pushId;
+                    $response['type'] = $log;
+                }
+            }
+
+            echo json_encode($response);
+            wp_die();
+        }
+
+        /**
+         * Push statistic data control
+         * @param $stat
+         * @return bool|false|int
+         */
+        public static function statActions($stat)
+        {
+            $result = false;
+
+            if ($stat['log'] == 'impression') { // impression
+
+                $result = self::saveStatLogs($stat);
+                if ($result) {
+                    self::increaseDailyLogs($stat);
+                }
+            } elseif (in_array($stat['log'], array('click', 'engage', 'landing'))) { // none sales
+
+                $result = self::saveStatLogs($stat);
+                if ($result) {
+                    self::increaseDailyLogs($stat);
+                    self::increaseSubscription($stat);
+                }
+            } elseif (in_array($stat['log'], array('sales', 'revenue'))) { // sales & revenue
+
+                $products = self::setWoocommerceSales($stat);
+                if ($products) {
+                    if (self::saveSalesLogs($products)) {
+                        if (self::increaseSubscription($products)) {
+                            if (self::increaseDailyLogs($products)) {
+                                $products['count'] = $products['totalPrice'];
+                                $products['logType'] = $products['logRevenue'];
+                                $result = self::increaseDailyLogs($products);
+                            }
+                        }
+                    }
+                }
+            } elseif (in_array($stat['log'], array('registration', 'default', 'default-allow', 'default-disallow', 'custom', 'custom-allow', 'custom-disallow'))) { // registration
+
+                $result = self::increaseDailyLogs($stat);
+            }
+
+            return $result;
+        }
+
+        /**
+         * Database save stat logs
+         * @param $stat
+         * @return false|int
+         */
+        private static function saveStatLogs($stat)
+        {
+            global $wpdb;
+
+            if (in_array($stat['log'], array('impression', 'click'))) {
+
+                $table = $wpdb->prefix . 'speedy_stat_logs';
+                $query = "INSERT INTO $table (push_Id, subs_id, log_type, log_count, created_at, ip)
+                            VALUES
+                          (%d, %s, %d, %d, %s, %s)";
+                $result = $wpdb->query(
+                    $wpdb->prepare(
+                        $query,
+                        $stat['pushId'],
+                        $stat['subsId'],
+                        $stat['logType'],
+                        $stat['count'],
+                        $stat['date'],
+                        $stat['ip']
+                    )
+                );
+            } else {
+
+                $table = $wpdb->prefix . 'speedy_visit_logs';
+                $query = "INSERT INTO $table (push_Id, subs_id, log_type, referrer, created_at, ip)
+                            VALUES
+                          (%d, %s, %d, %s, %s, %s)";
+                $result = $wpdb->query(
+                    $wpdb->prepare(
+                        $query,
+                        $stat['pushId'],
+                        $stat['subsId'],
+                        $stat['logType'],
+                        $stat['referrer'],
+                        $stat['date'],
+                        $stat['ip']
+                    )
+                );
+            }
+
+            return $result;
+        }
+
+        /**
+         * Database save sales logs
+         * @param $products
+         * @return false|int
+         */
+        private static function saveSalesLogs($products)
+        {
+            global $wpdb;
+            $table = $wpdb->prefix . 'speedy_sales_logs';
+
+            $query = "INSERT INTO $table (push_Id, subs_id, order_id, log_type, cart_amount, cart_item_count, cart_items, created_at, ip)
+                        VALUES
+                      (%d, %d, %d, %d, %d, %d, %s, %s, %s)";
+            $result = $wpdb->query(
+                $wpdb->prepare(
+                    $query,
+                    $products['pushId'],
+                    $products['subsId'],
+                    $products['orderId'],
+                    $products['logType'],
+                    $products['totalPrice'],
+                    $products['totalQuantity'],
+                    $products['items'],
+                    $products['date'],
+                    $products['ip']
+                )
+            );
+
+            return $result;
+        }
+
+        /**
+         * Database save total logs
+         * @param $stat
+         * @return false|int
+         */
+        private static function increaseDailyLogs($stat)
+        {
+            global $wpdb;
+            $logDate = substr($stat['date'], 0, 10);
+            $table = $wpdb->prefix . 'speedy_total_logs';
+
+            $query = "SELECT * FROM $table WHERE push_id = %d AND log_type = %d AND log_date = %s LIMIT 1";
+            $dateStat = $wpdb->get_row($wpdb->prepare($query, $stat['pushId'], $stat['logType'], $logDate));
+
+            if ($dateStat) {
+
+                $totalCount = $dateStat->total_count + $stat['count'];
+                $query = "UPDATE $table SET total_count = %d, updated_at = %s WHERE push_id = %d AND log_type = %d AND log_date = %s LIMIT 1";
+                $result = $wpdb->query($wpdb->prepare($query, $totalCount, $stat['date'], $stat['pushId'], $stat['logType'], $logDate));
+            } else {
+
+                $query = "INSERT INTO $table (push_Id, log_type, total_count, log_date, updated_at)
+                            VALUES
+                          (%d, %d, %d, %s, %s)";
+                $result = $wpdb->query($wpdb->prepare($query, $stat['pushId'], $stat['logType'], $stat['count'], $logDate, $stat['date']));
+            }
+
+            return $result;
+        }
+
+        /**
+         * Update segmentation for register user
+         * @param $stat
+         * @return bool|false|int
+         */
+        public static function increaseSubscription($stat)
+        {
+            global $wpdb;
+            $result = false;
+            $table = $wpdb->prefix . 'speedy_subscribers';
+
+            switch ($stat['log']) {
+                case 'impression':
+                    $query = "UPDATE $table SET
+                          total_push = total_push + %d,
+                          token_status = %d,
+                          updated_at = %s
+                      WHERE id = %d LIMIT 1";
+                    $result = $wpdb->query($wpdb->prepare($query, $stat['count'], $stat['status'], $stat['date'], $stat['subsId']));
+                    break;
+                case 'click':
+                    $query = "UPDATE $table SET
+                          total_click = total_click + %d,
+                          last_interaction = %s,
+                          updated_at = %s
+                      WHERE id = %d LIMIT 1";
+                    $result = $wpdb->query($wpdb->prepare($query, $stat['count'], $stat['date'], $stat['date'], $stat['subsId']));
+                    break;
+                case 'engage':
+                    $query = "UPDATE $table SET
+                          total_engage = total_engage + %d,
+                          total_spend = total_spend + %d,
+                          last_interaction = %s,
+                          updated_at = %s
+                      WHERE id = %d LIMIT 1";
+                    $result = $wpdb->query($wpdb->prepare($query, $stat['count'], $stat['spend'], $stat['date'], $stat['date'], $stat['subsId']));
+                    break;
+                case 'sales':
+                    $query = "UPDATE $table SET
+                          total_sales = total_sales + %d,
+                          total_revenue = total_revenue + %d,
+                          last_interaction = %s,
+                          updated_at = %s
+                      WHERE id = %d LIMIT 1";
+                    $result = $wpdb->query($wpdb->prepare($query, $stat['count'], $stat['totalPrice'], $stat['date'], $stat['date'], $stat['subsId']));
+                    break;
+            }
+
+            return $result;
+        }
+
+        /*
+         * Initialize js and css files
+         */
+        public function getScripts()
+        {
+            wp_register_script('speedy-js', SPEEDY_PLUGIN_URL . 'assets/js/speedy.js', array('jquery'), SPEEDY_VERSION, true);
+            wp_enqueue_style('speedy-css', SPEEDY_PLUGIN_URL . 'assets/css/speedy.css', array(), SPEEDY_VERSION);
+
+            $options = array(
+                'version' => SPEEDY_VERSION,
+                'isPanel' => (is_admin()) ? 1 : 0,
+                'isLoad' => (Helpers::checkManifestJsonFile()) ? 1 : 0,
+                'ajaxUrl' => admin_url('admin-ajax.php'),
+                'swUrl' => home_url('/') . 'sw.js',
+                'debug' => get_option('sp_debugMode'),
+                'type' => get_option('sp_registrationType'),
+                'overlay' => get_option('sp_overlay'),
+                'gaEvent' => 0,
+                'spend' => time()
+            );
+
+            wp_localize_script('speedy-js', 'speedy_options', $options);
+            wp_enqueue_script('speedy-js');
+
+            wp_add_inline_script('speedy-js', 'window.onload = function(){ speedy.initialize(); }');
+        }
+
+        /**
+         * Add manifest.json file to header
+         */
+        public function addHeader()
+        {
+            if (get_option('sp_gcm_project_name') && get_option('sp_gcm_sender_id')) {
+                $path = plugins_url('assets/js/', __FILE__);
+                echo '<link rel="manifest" href="' . $path . 'manifest.json">';
+            }
+        }
+
+        /*
+         * Add custom registration screen
+         */
+        public function addFooter()
+        {
+            require_once(SPEEDY_PLUGIN_DIR . 'views/templates/_registration_template.php');
+        }
+
+        /**
+         * Get push notification data by id
+         * @param $pushId
+         * @return mixed
+         */
+        public static function getPushData($pushId)
+        {
+            global $wpdb;
+            $table = $wpdb->prefix . 'speedy_pushes';
+
+            if ($pushId > 0) {
+
+                $query = "SELECT * FROM $table WHERE id = %d LIMIT 1";
+                $push = $wpdb->get_row($wpdb->prepare($query, $pushId));
+            }
+
+            if ($pushId < 1 || !$push) {
+
+                $query = "SELECT * FROM $table ORDER BY id DESC LIMIT 1";
+                $push = $wpdb->get_row($query);
+            }
+
+            $pushId = ($push) ? $push->id : $pushId;
+            $url = ($push) ? $push->url : SPEEDY_DEFAULT_URL;
+            $urlValidate = parse_url($url, PHP_URL_QUERY);
+            $url = ($urlValidate) ? ($url . '&speedyPushId=' . $pushId) : ($url . '?speedyPushId=' . $pushId);
+
+            $data['notification'] = array(
+                'title' => ($push) ? stripslashes($push->title) : SPEEDY_DEFAULT_TITLE,
+                'description' => ($push) ? stripslashes($push->description) : SPEEDY_DEFAULT_DESCRIPTION,
+                'icon' => ($push) ? $push->image : SPEEDY_DEFAULT_ICON,
+                'tag' => 'tag_' . $pushId,
+                'url' => $url,
+                'status' => ($push) ? $push->status : 0
+            );
+
+            return $data;
+        }
+
+        /**
+         * Get push notification content from service worker
+         */
+        public function getPushContent()
+        {
+            if (isset($_GET['pushId']) && !empty($_GET['pushId'])) {
+
+                $pushId = $_GET['pushId'];
+
+                $pushData = self::getPushData($pushId);
+
+                header('Content-Type: application/json');
+                echo json_encode($pushData);
+                exit;
+            }
+        }
+
+        /**
+         * Add order id for sales statistic
+         * @param $orderId
+         */
+        public function woocommerceSalesComplete($orderId)
+        {
+            echo "<script type='text/javascript'>var speedy_orderId = '$orderId';</script>";
+        }
+
+        /**
+         * Push sales statistic data control
+         * @param $products
+         * @return array
+         */
+        private static function setWoocommerceSales($products)
+        {
+            if ($products['orderId'] != null) {
+
+                $totalPrice = 0;
+                $totalQuantity = 0;
+
+                $order = new WC_Order($products['orderId']);
+                $items = $order->get_items();
+
+                if ($items) {
+
+                    foreach ($items as $product) {
+                        $productId = $product['product_id'];
+                        $quantity = $product['qty'];
+                        $productDetail = new WC_Product($productId);
+
+                        if ($productDetail) {
+
+                            $price = $productDetail->get_price();
+                            $totalPrice += ($quantity * $price);
+                            $totalQuantity += $quantity;
+
+                            $products['totalPrice'] = $totalPrice;
+                            $products['totalQuantity'] = $totalQuantity;
+                            $items[] = array(
+                                'productId' => $productId,
+                                'name' => $product['name'],
+                                'quantity' => $quantity,
+                                'price' => $price
+                            );
+                            $products['items'] = json_encode($items);
+                        }
+                    }
+                } else {
+
+                    $products = array();
+                }
+            } else {
+
+                $products = array();
+            }
+
+            return $products;
+        }
+
+    }
+
+}
+

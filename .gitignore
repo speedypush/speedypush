@@ -1,0 +1,10 @@
+*
+!.gitignore
+!wp-content
+!wp-content/plugins
+!wp-content/plugins/speedypush
+!wp-content/plugins/speedypush/**
+wp-content/plugins/speedypush/.idea/
+wp-content/plugins/speedypush/.idea
+wp-content/plugins/speedypush/assets/js/manifest.json
+!README.md

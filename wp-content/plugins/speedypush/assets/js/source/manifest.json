@@ -1,0 +1,4 @@
+{
+  "name": "{GCM_PROJECT_NAME}",
+  "gcm_sender_id": "{GCM_SENDER_ID}"
+}

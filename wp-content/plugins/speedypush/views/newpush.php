@@ -1,0 +1,65 @@
+<?php
+
+$arrayPages = ['new-push' => 'New Push', 'existing-post-push' => 'Existing Post Push'];
+$arrayIcons = ['new-push' => 'fa-plus', 'existing-post-push' => 'fa-external-link'];
+$colorScheme = 'success';
+$activeTab = (isset($_GET['tab']) && isset($arrayPages[$_GET['tab']]) ? $_GET['tab'] : 'new-push');
+$page_title = __('New Push');
+$page_link = 'speedy-new';
+$page_dir = 'newpush';
+$status = array_search($activeTab, array_keys($arrayPages));
+
+if (!empty($_POST)) {
+
+    global $wpdb;
+    $hours = $_POST['hours'];
+    $minutes = $_POST['minutes'];
+    $ttl = ($_POST['ttl'] > 0 && $_POST['ttl'] <= 360) ? $_POST['ttl'] : 360;
+    $createdAt = Helpers::getDateNow();
+    $scheduleTime = date('Y-m-d H:i:00', strtotime($createdAt . " +$hours hours +$minutes minutes"));
+    $status = ($scheduleTime > $createdAt) ? 2 : 1;
+    $table = $wpdb->prefix . 'speedy_pushes';
+
+    $query = "INSERT INTO $table (title, description, url, image, send_type, ttl, scheduled_at, updated_at, created_at, ip, status)
+                VALUES 
+              (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)";
+
+    $insert = $wpdb->query(
+        $wpdb->prepare(
+            $query,
+            $_POST['title'],
+            $_POST['description'],
+            $_POST['url'],
+            $_POST['image'],
+            (get_option('sp_pushSendMethod') == "1" ? 1 : 0), // 0- non-payload / 1- payload
+            $ttl,
+            $scheduleTime,
+            $createdAt,
+            $createdAt,
+            Helpers::getIp(),
+            $status // 0- completed / 1- send in progress / 2- scheduled
+        )
+    );
+
+    $pushId = $wpdb->insert_id;
+
+    if ($_POST['sendTime'] == 'schedule' && $status == 2) {
+
+        $minutes = ($hours * 60) + $minutes;
+        Admin::sendSchedulePush($pushId, $minutes);
+
+        Admin::addMessage(__('Scheduled push campaign is saved.'), 'noShow notice-success');
+    } else {
+
+        if (get_option('sp_pushSendMethod') == "1") {
+            Admin::sendPayloadPush($pushId, $ttl);
+        } else {
+            Admin::sendPush($pushId);
+        }
+
+        Admin::addMessage(__('All notifications sent successfully.'), 'noShow notice-success');
+    }
+}
+
+?>
+

@@ -1,0 +1,145 @@
+<?php
+
+if (!class_exists("Helpers")) {
+
+    class Helpers
+    {
+        /**
+         * Initialize language file
+         */
+        public static function loadTextDomain()
+        {
+            load_plugin_textdomain('speedypush', false, dirname(plugin_basename(__FILE__)) . '/lang/');
+        }
+
+        /**
+         * Get settings options
+         * @param string $key
+         * @param bool $return_default_value
+         * @return mixed|void
+         */
+        public static function get_option($key = "", $return_default_value = false)
+        {
+            global $speedy_default_settings;
+
+            $value = get_option($key);
+
+            if ($return_default_value && isset($speedy_default_settings[$key])) {
+                $value = ($value != "" || $value != null ? $value : $speedy_default_settings[$key]);
+            }
+
+            return $value;
+        }
+
+        /**
+         * Debug pre method
+         * @param string $value
+         * @param bool $die
+         */
+        public static function pre($value = "", $die = false)
+        {
+            echo '<pre>';
+            print_r($value);
+            echo '</pre>';
+            if ($die) {
+                die();
+            }
+        }
+
+        /**
+         * Get manifest.json content
+         * @return array|bool|mixed|object
+         */
+        public static function getManifestJsonFile()
+        {
+            $file = SPEEDY_PLUGIN_DIR . 'assets/js/manifest.json';
+            if (file_exists($file)) {
+                $content = file_get_contents($file);
+                $array = json_decode($content, true);
+                if (is_array($array)) {
+                    return $array;
+                }
+            }
+            return false;
+        }
+
+        /**
+         * Check manifest.json file data
+         * @return bool
+         */
+        public static function checkManifestJsonFile()
+        {
+            $status = true;
+            $manifest = self::getManifestJsonFile();
+            if ((!$manifest || !isset($manifest['name']) || !isset($manifest['name'])) ||
+                ($manifest && ($manifest['name'] == "" || $manifest['gcm_sender_id'] == ""))
+            ) {
+                $status = false;
+            }
+
+            return $status;
+        }
+
+        /**
+         * Get current datetime
+         * @return false|string
+         */
+        public static function getDateNow()
+        {
+            return date('Y-m-d H:i:s');
+        }
+
+        /**
+         * Calculate conversion rate
+         * @param int $numerator
+         * @param int $denominator
+         * @return int
+         */
+        public static function getConversionRate($numerator, $denominator)
+        {
+            return ($denominator > 0) ? round((($numerator / $denominator) * 100) , 2) : 0;
+        }
+
+        /**
+         * Get user ip address
+         * @return string
+         */
+        public static function getIp()
+        {
+            if (isset($_SERVER['HTTP_CLIENT_IP']))
+                $ip = $_SERVER['HTTP_CLIENT_IP'];
+            else if (isset($_SERVER['HTTP_X_FORWARDED_FOR']))
+                $ip = $_SERVER['HTTP_X_FORWARDED_FOR'];
+            else if (isset($_SERVER['HTTP_X_FORWARDED']))
+                $ip = $_SERVER['HTTP_X_FORWARDED'];
+            else if (isset($_SERVER['HTTP_FORWARDED_FOR']))
+                $ip = $_SERVER['HTTP_FORWARDED_FOR'];
+            else if (isset($_SERVER['HTTP_FORWARDED']))
+                $ip = $_SERVER['HTTP_FORWARDED'];
+            else if (isset($_SERVER['REMOTE_ADDR']))
+                $ip = $_SERVER['REMOTE_ADDR'];
+            else
+                $ip = 'UNKNOWN';
+                
+            return $ip;
+        }
+
+        /**
+         * Control string length
+         * @param string $string
+         * @param int $limit
+         * @param string $end
+         * @return string
+         */
+        public static function stringLimiter($string = '', $limit = 10, $end = '')
+        {
+            $string = trim(strip_tags($string));
+
+            if (mb_strlen($string) <= $limit) {
+                return stripslashes($string);
+            } else {
+                return stripslashes(mb_substr($string, 0, $limit, 'UTF-8')) . $end;
+            }
+        }
+    }
+}

@@ -1,0 +1,73 @@
+<?php
+
+$start = (isset($_GET['start']) ? $_GET['start'] : date('Y-m-d', strtotime('-3 months')));
+$end = (isset($_GET['end']) ? $_GET['end'] : date('Y-m-d'));
+
+$stats = Admin::getTotalStatistics($start, $end);
+
+?>
+
+<div style="text-align: right;">
+    <?php _e('Date range'); ?>: <input id="daterange" type="text" name="daterange" value="<?php echo "$start - $end"; ?>"/>
+</div>
+
+<?php
+
+if ($stats && count($stats['logs'][1]) > 0) {
+    ?>
+
+    <!-- line chart canvas element -->
+    <canvas id="totalChart" width="400" height="200"></canvas>
+
+    <script>
+        Admin.startDate = '<?php echo $start; ?>';
+        Admin.endDate = '<?php echo $end; ?>';
+        var ctx = document.getElementById("totalChart");
+        var totalChart = new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: <?php echo json_encode($stats['dates']); ?>,
+                datasets: [
+                    <?php
+                    foreach ($stats['stat_types'] as $stat_type => $vals) {
+                        $opt = $stats['chart_options'][$stat_type];
+                        $opt['data'] = $stats['logs'][$stat_type];
+                        echo json_encode($opt) . ",";
+                    }
+                    ?>
+                ]
+            },
+            options: {
+                scaleBeginAtZero: true,
+                tooltipTemplate: "<%if (label){%><%=label%>: <%}%>$<%= value %>",
+                label: 'Total Stats Chart'
+            }
+        });
+    </script>
+	
+	<table id="table-conversion" class="table table-striped table-bordered" cellspacing="0" width="100%">
+		<thead>
+			<th><?php _e('Impression'); ?></th>
+			<th><?php _e('Click'); ?></th>
+			<th><?php _e('Engage'); ?></th>
+			<th><?php _e('Sales'); ?></th>
+			<th><?php _e('Revenue'); ?></th>
+			<th><?php _e('Click Conversion Rate'); ?></th>
+			<th><?php _e('Sales Conversion Rate'); ?></th>
+		</thead>
+		<tbody>
+			<td><?php echo $stats['total']['Impression']; ?></td>
+			<td><?php echo $stats['total']['Click']; ?></td>
+			<td><?php echo $stats['total']['Engage']; ?></td>
+			<td><?php echo $stats['total']['Sales']; ?></td>
+			<td><?php echo $stats['total']['Revenue']; ?></td>
+			<td><?php echo $stats['total']['CTR']; ?>%</td>
+			<td><?php echo $stats['total']['SCR']; ?>%</td>
+		</tbody>
+	</table>
+	
+<?php } else {
+
+    echo '<em>' . __('Statistic data not found!')  . '</em>';
+
+} ?>
