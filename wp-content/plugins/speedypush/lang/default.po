@@ -38,8 +38,8 @@ msgid "Speedy %s requires WordPress %s or higher."
 msgstr "Speedy %s requires WordPress %s or higher."
 
 #: class.admin.php:787
-msgid "GCM Settings!"
-msgstr "GCM Settings!"
+msgid "Firebase Settings!"
+msgstr "Firebase Settings!"
 
 #: class.admin.php:788
 msgid "Irks! An error has occurred. Please check speedy push %s"
@@ -141,17 +141,17 @@ msgstr "Default"
 msgid "Show"
 msgstr "Show"
 
-#: _gcm.php:7
-msgid "GCM Project Name"
-msgstr "GCM Project Name"
+#: _firebase.php:7
+msgid "Firebase Project Name"
+msgstr "Firebase Project Name"
 
-#: _gcm.php:13
-msgid "GCM Sender ID"
-msgstr "GCM Sender ID"
+#: _firebase.php:13
+msgid "Firebase Sender ID"
+msgstr "Firebase Sender ID"
 
-#: _gcm.php:19
-msgid "GCM Api Key"
-msgstr "GCM Api Key"
+#: _firebase.php:19
+msgid "Firebase Api Key"
+msgstr "Firebase Api Key"
 
 #: _general.php:7
 msgid "Registration Screen"

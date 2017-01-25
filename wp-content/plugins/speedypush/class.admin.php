@@ -908,7 +908,7 @@ if (!class_exists("Admin")) {
         public function messageSettingsError()
         {
             $class = 'notice notice-error';
-            $url = '<a href="' . admin_url() . 'admin.php?page=speedy-settings&tab=gcm">' . __('GCM Settings!') . '</a>';
+            $url = '<a href="' . admin_url() . 'admin.php?page=speedy-settings&tab=firebase">' . __('Firebase Settings!') . '</a>';
             $message = sprintf(__('Irks! An error has occurred. Please check speedy push %s'), $url);
             printf('<div id="swal" class="%1$s"><p>%2$s</p></div>', $class, $message);
         }
