@@ -8,61 +8,65 @@ if (!function_exists('add_action')) {
 
 define('GCM_URL', 'https://fcm.googleapis.com/fcm/send');
 define('SPEEDY_PAGINATION_LIMIT', 10);
-define('SPEEDY_STAT_TYPE', json_encode(
-    array(
-        'impression' => 1,
-        'click' => 2,
-        'engage' => 3,
-        'sales' => 4,
-        'revenue' => 5,
-        'registration' => 11,
-        'default' => 12,
-        'default-allow' => 13,
-        'default-disallow' => 14,
-        'custom' => 15,
-        'custom-allow' => 16,
-        'custom-disallow' => 17
+define('SPEEDY_STAT_TYPE', 
+    json_encode(
+        array(
+            'impression' => 1,
+            'click' => 2,
+            'engage' => 3,
+            'sales' => 4,
+            'revenue' => 5,
+            'registration' => 11,
+            'default' => 12,
+            'default-allow' => 13,
+            'default-disallow' => 14,
+            'custom' => 15,
+            'custom-allow' => 16,
+            'custom-disallow' => 17
+        )
     )
-));
-
-//default user settings
-define('SPEEDY_DEFAULT_TITLE', 'Default title');
-define('SPEEDY_DEFAULT_DESCRIPTION', 'Default message');
-define('SPEEDY_DEFAULT_ICON', '//speedypush.com/sospeedy/dog.jpg');
-define('SPEEDY_DEFAULT_URL', 'https://speedypush.com/sospeedy/');
+);
 
 //default settings group
-$sp = [];
+$sp = array();
 
-// general settings
-$sp['general'] = [
-    'sp_registrationType' => 1,
-    'sp_pushSendMethod' => 0,
-    'sp_overlay' => 1,
-    'sp_cookieExpireTime' => 2,
-    'sp_statistic' => 1,
-    'sp_debugMode' => 1,
-];
+//notification settings
+$sp['notification'] = array(
+    'sp_notification_icon_url' => SPEEDY_PLUGIN_URL . 'assets/images/default-80-white.png',
+    'sp_notification_title' => __('Default notification title'),
+    'sp_notification_description' => __('Default notification message'),
+    'sp_notification_url' => site_url()
+);
 
 //registration settings
-$sp['registration'] = [
+$sp['registration'] = array(
     'sp_registration_image_url' => SPEEDY_PLUGIN_URL . 'assets/images/default-64.png',
     'sp_registration_title' => __('Subscribe to Push Messaging'),
     'sp_registration_description' => __('Do we already have a push message subscription?'),
     'sp_registration_disallow' => __('Later'),
     'sp_registration_allow' => __('Allow'),
-    'sp_registration_position' => 'topCenter',
-];
+    'sp_registration_position' => 'topCenter'
+);
+
+// general settings
+$sp['general'] = array(
+    'sp_registrationType' => 1,
+    'sp_pushSendMethod' => 0,
+    'sp_overlay' => 1,
+    'sp_cookieExpireTime' => 2,
+    'sp_statistic' => 1,
+    'sp_debugMode' => 1
+);
 
 //gcm settings
 $sp['gcm'] = array(
     'sp_gcm_project_name' => '',
     'sp_gcm_sender_id' => '',
-    'sp_gcm_api_key' => '',
+    'sp_gcm_api_key' => ''
 );
 
 // statistics chart options
-$chart_options = [
+$chart_options = array(
     1 => [
         'label' => "Impression",
         'fill' => false,
@@ -98,4 +102,4 @@ $chart_options = [
         'borderColor' => "#4b0082",
         'data' => []
     ]
-];
+);

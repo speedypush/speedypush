@@ -492,6 +492,7 @@ if (!class_exists('Speedy')) {
         public static function getPushData($pushId)
         {
             global $wpdb;
+            global $sp;
             $table = $wpdb->prefix . 'speedy_pushes';
 
             if ($pushId > 0) {
@@ -507,14 +508,14 @@ if (!class_exists('Speedy')) {
             }
 
             $pushId = ($push) ? $push->id : $pushId;
-            $url = ($push) ? $push->url : SPEEDY_DEFAULT_URL;
+            $url = ($push) ? $push->url : $sp['notification']['sp_notification_url'];
             $urlValidate = parse_url($url, PHP_URL_QUERY);
             $url = ($urlValidate) ? ($url . '&speedyPushId=' . $pushId) : ($url . '?speedyPushId=' . $pushId);
 
             $data['notification'] = array(
-                'title' => ($push) ? stripslashes($push->title) : SPEEDY_DEFAULT_TITLE,
-                'description' => ($push) ? stripslashes($push->description) : SPEEDY_DEFAULT_DESCRIPTION,
-                'icon' => ($push) ? $push->image : SPEEDY_DEFAULT_ICON,
+                'title' => ($push) ? stripslashes($push->title) : $sp['notification']['sp_notification_title'],
+                'description' => ($push) ? stripslashes($push->description) : $sp['notification']['sp_notification_description'],
+                'icon' => ($push) ? $push->image : $sp['notification']['sp_notification_icon_url'],
                 'tag' => 'tag_' . $pushId,
                 'url' => $url,
                 'status' => ($push) ? $push->status : 0
