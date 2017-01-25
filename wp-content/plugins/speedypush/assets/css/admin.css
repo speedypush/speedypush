@@ -353,6 +353,10 @@
     display: none;
 }
 
+.bulkPush .thumbnail {
+    height: 110px;
+}
+
 .registration-tmp {
     position: relative;
     width: 380px;
