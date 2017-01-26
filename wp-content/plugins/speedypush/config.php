@@ -8,7 +8,7 @@ if (!function_exists('add_action')) {
 
 define('GCM_URL', 'https://fcm.googleapis.com/fcm/send');
 define('SPEEDY_PAGINATION_LIMIT', 10);
-define('SPEEDY_STAT_TYPE', 
+define('SPEEDY_STAT_TYPE',
     json_encode(
         array(
             'impression' => 1,

@@ -1,3 +1,7 @@
+<div class="bs-callout bs-callout-info speedy-extra-info">
+    <?php _e('Push notifications are being sent.'); ?>        
+</div>
+
 <table id="pushes" class="table table-striped table-bordered" cellspacing="0" width="100%">
     <thead>
         <th><?php _e('ID'); ?></th>

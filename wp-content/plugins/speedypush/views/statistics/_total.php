@@ -8,7 +8,8 @@ $stats = Admin::getTotalStatistics($start, $end);
 ?>
 
 <div style="text-align: right;">
-    <?php _e('Date range'); ?>: <input id="daterange" type="text" name="daterange" value="<?php echo "$start - $end"; ?>"/>
+    <?php _e('Date range'); ?>: <input id="daterange" type="text" name="daterange"
+                                       value="<?php echo "$start - $end"; ?>"/>
 </div>
 
 <?php
@@ -44,30 +45,51 @@ if ($stats && count($stats['logs'][1]) > 0) {
             }
         });
     </script>
-	
-	<table id="table-conversion" class="table table-striped table-bordered" cellspacing="0" width="100%">
-		<thead>
-			<th><?php _e('Impression'); ?></th>
-			<th><?php _e('Click'); ?></th>
-			<th><?php _e('Engage'); ?></th>
-			<th><?php _e('Sales'); ?></th>
-			<th><?php _e('Revenue'); ?></th>
-			<th><?php _e('Click Conversion Rate'); ?></th>
-			<th><?php _e('Sales Conversion Rate'); ?></th>
-		</thead>
-		<tbody>
-			<td><?php echo $stats['total']['Impression']; ?></td>
-			<td><?php echo $stats['total']['Click']; ?></td>
-			<td><?php echo $stats['total']['Engage']; ?></td>
-			<td><?php echo $stats['total']['Sales']; ?></td>
-			<td><?php echo $stats['total']['Revenue']; ?></td>
-			<td><?php echo $stats['total']['CTR']; ?>%</td>
-			<td><?php echo $stats['total']['SCR']; ?>%</td>
-		</tbody>
-	</table>
-	
+
+    <table id="table-conversion" class="table table-striped table-bordered" cellspacing="0" width="100%">
+        <thead>
+            <th>
+                <?php Helpers::showInfo(__('Total number of sent push notifications.')); ?>
+                <?php _e('Impression'); ?>
+            </th>
+            <th>
+                <?php Helpers::showInfo(__('Total number of click that push notification has.')); ?>
+                <?php _e('Click'); ?>
+            </th>
+            <th>
+                <?php Helpers::showInfo(__('Total number of page visit that push notification has.')); ?>
+                <?php _e('Engage'); ?>
+            </th>
+            <th>
+                <?php Helpers::showInfo(__('Total number of sales that push notification has.')); ?>
+                <?php _e('Sales'); ?>
+            </th>
+            <th>
+                <?php Helpers::showInfo(__('Total amount of you earned by push notifications.')); ?>
+                <?php _e('Revenue'); ?>
+            </th>
+            <th>
+                <?php Helpers::showInfo(__('Click through ratio of push notifications.')); ?>
+                <?php _e('Click Conversion Rate'); ?>
+            </th>
+            <th>
+                <?php Helpers::showInfo(__('Sales ratio of push notifications.')); ?>
+                <?php _e('Sales Conversion Rate'); ?>
+            </th>
+        </thead>
+        <tbody>
+            <td><?php echo $stats['total']['Impression']; ?></td>
+            <td><?php echo $stats['total']['Click']; ?></td>
+            <td><?php echo $stats['total']['Engage']; ?></td>
+            <td><?php echo $stats['total']['Sales']; ?></td>
+            <td><?php echo $stats['total']['Revenue']; ?></td>
+            <td><?php echo $stats['total']['CTR']; ?>%</td>
+            <td><?php echo $stats['total']['SCR']; ?>%</td>
+        </tbody>
+    </table>
+
 <?php } else {
 
-    echo '<em>' . __('Statistic data not found!')  . '</em>';
+    echo '<em>' . __('Statistic data not found!') . '</em>';
 
 } ?>

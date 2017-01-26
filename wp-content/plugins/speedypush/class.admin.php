@@ -74,7 +74,7 @@ if (!class_exists("Admin")) {
         public static function speedyPluginMenu()
         {
             global $menu;
-        
+
             $menu['45.1'] = array('', 'read', 'separator-speedy', '', 'wp-menu-separator');
 
             add_menu_page('Speedy', 'Speedy', 'manage_options', 'speedy-plugin', array('Admin', 'pageWelcome'), 'dashicons-image-rotate', '45.2');
@@ -143,7 +143,7 @@ if (!class_exists("Admin")) {
             require_once $path . 'components/_body_tabs.php';
             require_once $path . 'components/_footer.php';
         }
-        
+
         /**
          * Subscribers page
          */
@@ -203,7 +203,7 @@ if (!class_exists("Admin")) {
                 ($search ? " AND (post_title LIKE '%$search%' OR post_content LIKE '%$search%')" : '');
             $result['recordsFiltered'] = $wpdb->get_var($query);
 
-            $result['recordsTotal'] = (!$search) ? $result['recordsFiltered'] : 
+            $result['recordsTotal'] = (!$search) ? $result['recordsFiltered'] :
                 $wpdb->get_var("SELECT COUNT(*) FROM $wpdb->posts 
                 WHERE post_status = 'publish' AND (post_type = 'post' OR post_type = 'product')");
 
@@ -255,7 +255,7 @@ if (!class_exists("Admin")) {
                 ($search ? " AND (title LIKE '%$search%' OR description LIKE '%$search%' OR url LIKE '%$search%')" : '');
             $result['recordsFiltered'] = $wpdb->get_var($query);
 
-            $result['recordsTotal'] = (!$search) ? $result['recordsFiltered'] : 
+            $result['recordsTotal'] = (!$search) ? $result['recordsFiltered'] :
                 $wpdb->get_var("SELECT COUNT(id) FROM $table WHERE status = '$status'");
 
             $query = "SELECT * FROM $table WHERE status = '$status'" .
@@ -265,12 +265,12 @@ if (!class_exists("Admin")) {
             $pushes = $wpdb->get_results($query);
 
             if ($pushes) {
-                
+
                 $urlNew = 'admin.php?page=speedy-new&id=';
                 $urlSchedule = 'admin.php?page=speedy-pushes&tab=scheduled&id=';
-                
+
                 foreach ($pushes as $push) {
-                    
+
                     $rawData = array(
                         'id' => $push->id,
                         'image' => ($push->image != '' ? '<img src="' . $push->image . '" />' : ''),
@@ -280,11 +280,11 @@ if (!class_exists("Admin")) {
                         'date' => date('d M <br> H:i', strtotime($push->scheduled_at)),
                         'action' => '',
                     );
-                    
+
                     if ($id != null) {
                         $rawData['src'] = $push->image;
                     }
-                    
+
                     if ($status == '0') {
                         $url = $urlNew . $push->id;
                         $rawData['action'] = '<a href="' . $url . '" class="button">' . __('Create Push') . '</a>';
@@ -292,7 +292,7 @@ if (!class_exists("Admin")) {
                         $url = "'" . $urlSchedule . $push->id . "'";
                         $rawData['action'] = '<button onclick="return redirect(' . $url . ');" class="button">' . __('Cancel Push') . '</button>';
                     }
-                    
+
                     $result['data'][] = $rawData;
                 }
             }
@@ -320,7 +320,7 @@ if (!class_exists("Admin")) {
                 ($search ? " AND (subscription_id LIKE '%$search%')" : '');
             $result['recordsFiltered'] = $wpdb->get_var($query);
 
-            $result['recordsTotal'] = (!$search) ? $result['recordsFiltered'] : 
+            $result['recordsTotal'] = (!$search) ? $result['recordsFiltered'] :
                 $wpdb->get_var("SELECT COUNT(id) FROM $table WHERE status = '$status'");
 
             $query = "SELECT * FROM $table WHERE status = '$status'" .
@@ -369,7 +369,7 @@ if (!class_exists("Admin")) {
                 ($search ? " WHERE (title LIKE '%$search%')" : '');
             $result['recordsFiltered'] = $wpdb->get_var($query);
 
-            $result['recordsTotal'] = (!$search) ? $result['recordsFiltered'] : 
+            $result['recordsTotal'] = (!$search) ? $result['recordsFiltered'] :
                 $wpdb->get_var("SELECT COUNT(id) FROM $tablePushes");
 
             $query = "SELECT id, title FROM $tablePushes" .
@@ -381,11 +381,11 @@ if (!class_exists("Admin")) {
 
                 $pushIds = array();
                 $logData = array();
-                
+
                 foreach ($pushes as $push) {
                     $pushIds[] = $push->id;
                 }
-                
+
                 if ($pushIds) {
                     $pushIds = implode(',', $pushIds);
                     $query = "SELECT push_id, log_type, total_count, log_date FROM $tableTotal 
@@ -393,15 +393,15 @@ if (!class_exists("Admin")) {
                         ORDER BY push_id ASC, log_date ASC";
                     $logs = $wpdb->get_results($query);
                 }
-                
+
                 if ($logs) {
                     foreach ($logs as $log) {
                         $logData[$log->push_id][] = $log;
                     }
                 }
-                
+
                 unset($logs);
-                
+
                 foreach ($pushes as $push) {
 
                     $data = (isset($logData[$push->id])) ? $logData[$push->id] : array();
@@ -426,11 +426,11 @@ if (!class_exists("Admin")) {
                         'SCR' => (($stats['dates']) ? $stats['total']['SCR'] : 0) . '%',
                         'action' => ($stats['dates']) ? '<button class="button showGraph">' . __('Show Graph') . '</button>' : '',
                         'dates' => ($stats['dates']) ? rawurlencode(json_encode($stats['dates'])) : '',
-                        'stats' => ($stats['dates']) ? rawurlencode('['. substr($data, 0, -1) . ']') : '',
+                        'stats' => ($stats['dates']) ? rawurlencode('[' . substr($data, 0, -1) . ']') : '',
                     );
                 }
             }
-            
+
             return $result;
         }
 
@@ -519,7 +519,7 @@ if (!class_exists("Admin")) {
             $lastId = 0;
 
             if ($pushId && $apiKey) {
-                
+
                 if ($isSchedule) {
                     self::updatePushStatus($pushId, 1);
                 }
@@ -622,7 +622,7 @@ if (!class_exists("Admin")) {
             global $wpdb;
             $subsIds = array();
             $table = $wpdb->prefix . 'speedy_subscribers';
-            
+
             $query = "SELECT * FROM $table 
                       WHERE id > $from AND token_status = 1 AND status = 1
                       ORDER BY id ASC LIMIT $limit";
@@ -780,9 +780,9 @@ if (!class_exists("Admin")) {
          * @param array $stats
          * @return array
          */
-		private static function setStatisticData($stats) 
-		{
-		    global $chart_options;
+        private static function setStatisticData($stats)
+        {
+            global $chart_options;
             $datas_helper = [];
             $datas = [
                 'chart_options' => $chart_options,
@@ -790,40 +790,40 @@ if (!class_exists("Admin")) {
                 'stat_types' => [],
                 'logs' => [],
             ];
-		    
-		    if ($stats) {
-		        
-		        // log types arrays
+
+            if ($stats) {
+
+                // log types arrays
                 foreach ($chart_options as $log_type => $opt) {
                     $datas['stat_types'][$log_type] = 0;
                 }
-    
+
                 // dates array
                 foreach ($stats as $log) {
                     $date = date('d M', strtotime($log->log_date));
                     if (!isset($datas_helper[$date])) {
                         $datas_helper[$date] = [];
                     }
-    
+
                     if (!in_array($date, $datas['dates'])) {
                         array_push($datas['dates'], $date);
                     }
                 }
-    
+
                 // logs array
                 foreach ($stats as $log) {
                     $date = date('d M', strtotime($log->log_date));
                     $datas_helper[$date]['logs'] = $datas['stat_types'];
                 }
-    
+
                 // fill log datas
                 foreach ($stats as $log) {
                     $date = date('d M', strtotime($log->log_date));
                     $datas_helper[$date]['logs'][$log->log_type] = $log->total_count;
                 }
-    
+
                 unset($stats);
-    
+
                 // parse log datas
                 foreach ($datas_helper as $date => $logs) {
                     foreach ($logs as $log) {
@@ -836,14 +836,14 @@ if (!class_exists("Admin")) {
                 foreach ($chart_options as $logId => $log) {
                     $datas['total'][$log['label']] = (isset($datas['logs'][$logId])) ? array_sum($datas['logs'][$logId]) : 0;
                 }
-    			
+
                 $datas['total']['CTR'] = Helpers::getConversionRate($datas['total']['Click'], $datas['total']['Impression']);
                 $datas['total']['SCR'] = Helpers::getConversionRate($datas['total']['Sales'], $datas['total']['Impression']);
-		    }
-		    
+            }
+
             return $datas;
-		}
-		
+        }
+
         /**
          * Get total statistic data
          * @param bool $startDate
@@ -856,17 +856,17 @@ if (!class_exists("Admin")) {
             $startDate = ($startDate) ? $startDate : date('Y-m-d', strtotime('-3 months'));
             $endDate = ($endDate) ? $endDate : date('Y-m-d');
             $table = $wpdb->prefix . 'speedy_total_logs';
-            
+
             $query = "SELECT SUM(total_count) as total_count, log_type, log_date FROM $table 
                 WHERE (log_date BETWEEN %s AND %s) AND (log_type BETWEEN 1 AND 5)
                 GROUP BY log_date, log_type ORDER BY log_date";
             $logs = $wpdb->get_results($wpdb->prepare($query, $startDate, $endDate));
-            
+
             $total = self::setStatisticData($logs);
-            
+
             return $total;
         }
-        
+
         /**
          * Get registration screen statistic data
          * @param bool $startDate
@@ -888,13 +888,13 @@ if (!class_exists("Admin")) {
                     $query = "SELECT SUM(total_count) as total FROM $table WHERE log_type = $logType" .
                         (($startDate && $endDate) ? " AND (log_date BETWEEN '$startDate' AND '$endDate')" : '');
                     $stats[$log] = $wpdb->get_var($query);
-                    $stats['totals'][] = "'". $stats[$log] . "'";
+                    $stats['totals'][] = "'" . $stats[$log] . "'";
                     $stats['labels'][] = "'" . ucfirst($log) . "'";
                 }
 
                 $stats['labels'] = implode(',', $stats['labels']);
                 $stats['totals'] = implode(',', $stats['totals']);
-            
+
                 $stats['DCR'] = Helpers::getConversionRate($stats['registration'], $stats['default']);
                 $stats['CCR'] = Helpers::getConversionRate($stats['registration'], $stats['custom']);
             }
@@ -905,7 +905,7 @@ if (!class_exists("Admin")) {
         /**
          * Settings alert messages
          */
-        public function messageSettingsError()
+        public static function messageSettingsError()
         {
             $class = 'notice notice-error';
             $url = '<a href="' . admin_url() . 'admin.php?page=speedy-settings&tab=firebase">' . __('Firebase Settings!') . '</a>';
@@ -918,7 +918,7 @@ if (!class_exists("Admin")) {
          * @param $message
          * @param $class
          */
-        public function addMessage($message, $class)
+        public static function addMessage($message, $class)
         {
             printf('<div id="swal" class="%1$s">%2$s</div>', $class, $message);
         }

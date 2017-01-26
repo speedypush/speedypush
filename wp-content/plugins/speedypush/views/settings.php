@@ -18,4 +18,3 @@ $activeTab = (isset($_GET['tab']) && isset($arrayPages[$_GET['tab']]) ? $_GET['t
 $page_title = __('Settings');
 $page_link = 'speedy-settings';
 $page_dir = 'settings';
-

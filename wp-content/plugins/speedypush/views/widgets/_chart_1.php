@@ -4,7 +4,7 @@ $stats = Admin::getTotalStatistics();
 
 if ($stats && $stats['dates']) {
 
-?>
+    ?>
 
     <!-- includes jQuery v2.2.4 & Chart.js v2.2.2 & nouislider v8.5.1 -->
     <link href="<?php echo SPEEDY_PLUGIN_URL; ?>assets/library/rangeslider/RangeSlider-all.min.css"
@@ -50,9 +50,9 @@ if ($stats && $stats['dates']) {
             initial: [0, 364]
         });
     </script>
-    
+
 <?php } else {
 
-    echo '<em>' . __('Statistic data not found!')  . '</em>';
+    echo '<em>' . __('Statistic data not found!') . '</em>';
 
 } ?>

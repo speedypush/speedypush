@@ -481,6 +481,10 @@
     margin-top: 20px;
 }
 
+.speedy-extra-info {
+    margin-top: 0 !important;
+}
+
 .tab-container {
     background: white;
     padding: 30px;

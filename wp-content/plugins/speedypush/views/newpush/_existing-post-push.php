@@ -22,7 +22,8 @@
                     </div>
                     <div class="input-box">
                         <div class="label"><?php _e('Description'); ?></div>
-                        <textarea id="bulkDescription" name="description" placeholder="Description" minlength="5" maxlength="100"
+                        <textarea id="bulkDescription" name="description" placeholder="Description" minlength="5"
+                                  maxlength="100"
                                   class="large desc" required></textarea>
                         <span id="bulkDescriptionLimit" class="limit"></span>
                     </div>
@@ -34,20 +35,25 @@
                     </div>
                     <div class="h15"></div>
                     <div class="option">
-                        <div><?php _e('Server time is'); ?> <?php echo date('M j, Y'); ?>, <u><?php echo date('H:i'); ?></u>.</div>
+                        <div><?php _e('Server time is'); ?> <?php echo date('M j, Y'); ?>,
+                            <u><?php echo date('H:i'); ?></u>.
+                        </div>
                         <div class="scheduleTime"></div>
                     </div>
                     <div class="option">
                         <div class="sub-option">
                             <div class="opts">
-                                <label> <input type="radio" name="sendTime" value="now" checked> <?php _e('Send Now'); ?> </label>
-                                <label> <input type="radio" name="sendTime" value="schedule"> <?php _e('Send On'); ?> </label>
+                                <label> <input type="radio" name="sendTime" value="now"
+                                               checked> <?php _e('Send Now'); ?> </label>
+                                <label> <input type="radio" name="sendTime" value="schedule"> <?php _e('Send On'); ?>
+                                </label>
                             </div>
                             <div class="wr input-box">
                                 <?php _e('Send push after'); ?>
                                 <input type="number" name="hours" min="0"
                                        max="<?php echo(get_option('sp_pushSendingType') == "1" ? '119' : '23'); ?>"
-                                       class="xSmall hours" value="0" minlength="1" maxlength="3" required/> <?php _e('hour(s)'); ?>
+                                       class="xSmall hours" value="0" minlength="1" maxlength="3"
+                                       required/> <?php _e('hour(s)'); ?>
                                 <input type="number" name="minutes" min="0" max="59" class="xSmall minutes" value="0"
                                        minlength="1" maxlength="2" required/>
                                 <?php _e('minute(s)'); ?>.
@@ -57,8 +63,10 @@
                     <div class="option">
                         <?php _e('Push time to live'); ?>
                         <label class="input-box">
-                            <input type="number" name="ttl" min="1" max="360" class="xSmall" value="360"  minlength="1" maxlength="3"
-                                <?php echo(get_option('sp_pushSendingType') != "1" ? 'disabled' : ''); ?> required /></label>
+                            <input type="number" name="ttl" min="1" max="360" class="xSmall" value="360" minlength="1"
+                                   maxlength="3"
+                                <?php echo(get_option('sp_pushSendingType') != "1" ? 'disabled' : ''); ?>
+                                   required/></label>
                         <?php _e('hour(s)'); ?>.
                     </div>
                 </div>
@@ -81,7 +89,8 @@
 
         </div>
     </div>
-    <input type="submit" name="submit" id="submit" class="button button-primary alignright" value="<?php _e('Send Push'); ?>" disabled/>
+    <input type="submit" name="submit" id="submit" class="button button-primary alignright"
+           value="<?php _e('Send Push'); ?>" disabled/>
 </form>
 
 <div class="h40"></div>

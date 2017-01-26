@@ -1,7 +1,9 @@
-<div id="speedy-registration-notification" class="speedy-registration-notification  <?php echo get_option('sp_registration_position'); ?>">
+<div id="speedy-registration-notification"
+     class="speedy-registration-notification  <?php echo get_option('sp_registration_position'); ?>">
     <div class="speedy-registration-notification-inner-container">
         <div class="speedy-registration-notification-image-container">
-            <img src="<?php echo get_option('sp_registration_image_url'); ?>" class="speedy-registration-notification-image"></div>
+            <img src="<?php echo get_option('sp_registration_image_url'); ?>"
+                 class="speedy-registration-notification-image"></div>
         <div class="speedy-registration-notification-text-container">
             <div class="speedy-registration-notification-title"><?php echo get_option('sp_registration_title'); ?></div>
             <div class="speedy-registration-notification-description"><?php echo get_option('sp_registration_description'); ?></div>

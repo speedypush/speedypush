@@ -2,16 +2,16 @@
 /**
  * @package speedypush
  *
-/*
-Plugin Name: Speedy Push
-Plugin URI: http://speedypush.com/
-Description: It is a conversion tool in order to increase conversion rate. (up-to-date)
-Version: 1.0
-Author: speedypush
-Author URI: http://speedypush.com
-License: GPLv2 or later
-Text Domain: speedypush
-*/
+ * /*
+ * Plugin Name: Speedy Push
+ * Plugin URI: http://speedypush.com/
+ * Description: It is a conversion tool in order to increase conversion rate. (up-to-date)
+ * Version: 1.0
+ * Author: speedypush
+ * Author URI: http://speedypush.com
+ * License: GPLv2 or later
+ * Text Domain: speedypush
+ */
 
 // Make sure we don't expose any info if called directly
 if (!function_exists('add_action')) {

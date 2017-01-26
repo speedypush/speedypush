@@ -60,7 +60,7 @@ if (!class_exists("Helpers")) {
                     return $array;
                 }
             }
-            
+
             return false;
         }
 
@@ -99,9 +99,9 @@ if (!class_exists("Helpers")) {
         public static function getSettings($name, $type = 'general')
         {
             global $sp;
-            
+
             $value = get_option($name);
-            
+
             if ($value != null || $value !== false) {
                 return $value;
             } else {
@@ -117,7 +117,7 @@ if (!class_exists("Helpers")) {
          */
         public static function getConversionRate($numerator, $denominator)
         {
-            return ($denominator > 0) ? round((($numerator / $denominator) * 100) , 2) : 0;
+            return ($denominator > 0) ? round((($numerator / $denominator) * 100), 2) : 0;
         }
 
         /**
@@ -140,7 +140,7 @@ if (!class_exists("Helpers")) {
                 $ip = $_SERVER['REMOTE_ADDR'];
             else
                 $ip = 'UNKNOWN';
-                
+
             return $ip;
         }
 
@@ -161,5 +161,17 @@ if (!class_exists("Helpers")) {
                 return stripslashes(mb_substr($string, 0, $limit, 'UTF-8')) . $end;
             }
         }
+
+        /**
+         * Show info icon and text (if info settings option active)
+         * @param $title
+         */
+        public static function showInfo($title)
+        {
+            if (get_option('sp_helpMessages') == '1') {
+                echo '<i class="fa fa-info-circle" title="' . $title . '"></i>';
+            }
+        }
+
     }
 }

@@ -8,7 +8,8 @@ $stats = Admin::getRegistrationStatistics($start, $end);
 ?>
 
 <div style="text-align: right;">
-    <?php _e('Date range'); ?>: <input id="daterange" type="text" name="daterange" value="<?php echo "$start - $end"; ?>"/>
+    <?php _e('Date range'); ?>: <input id="daterange" type="text" name="daterange"
+                                       value="<?php echo "$start - $end"; ?>"/>
 </div>
 
 <?php
@@ -56,18 +57,18 @@ if ($stats) {
             }
         });
     </script>
-    
+
     <table id="table-conversion" class="table table-striped table-bordered" cellspacing="0" width="100%">
-		<thead>
-			<th><?php _e('Default Registration Conversion Rate'); ?></th>
-			<th><?php _e('Custom Registration Conversion Rate'); ?></th>
-		</thead>
-		<tbody>
-			<td><?php echo $stats['DCR']; ?>%</td>
-			<td><?php echo $stats['CCR']; ?>%</td>
-		</tbody>
-	</table>
-    
+        <thead>
+            <th><?php _e('Default Registration Conversion Rate'); ?></th>
+            <th><?php _e('Custom Registration Conversion Rate'); ?></th>
+        </thead>
+        <tbody>
+            <td><?php echo $stats['DCR']; ?>%</td>
+            <td><?php echo $stats['CCR']; ?>%</td>
+        </tbody>
+    </table>
+
 <?php } else {
 
     echo '<em>Statistic data not found!</em>';
