@@ -3,62 +3,122 @@
     <?php do_settings_sections('sp_setting_general'); ?>
     <table class="form-table">
         <tbody>
-        <tr>
-            <th scope="row"><?php _e('Registration Screen'); ?></th>
-            <td>
-                <fieldset>
-                    <label title="active"><input type="radio" name="sp_registrationType"
-                                                 value="0" <?php echo get_option('sp_registrationType') == 0 ? 'checked="checked"' : ''; ?>>
-                        <?php _e('Disabled (Off)'); ?></label><br>
-                    <label title="active"><input type="radio" name="sp_registrationType"
-                                                 value="1" <?php echo get_option('sp_registrationType') == 1 ? 'checked="checked"' : ''; ?>>
-                        <?php _e('Native'); ?></label><br>
-                    <label title="active"><input type="radio" name="sp_registrationType"
-                                                 value="2" <?php echo get_option('sp_registrationType') == 2 ? 'checked="checked"' : ''; ?>>
-                        <?php _e('Custom'); ?></label><br>
-                </fieldset>
-            </td>
-        </tr>
-        <tr>
-            <th scope="row"><?php _e('Push Send Method'); ?></th>
-            <td>
-                <fieldset>
-                    <label title="active"><input type="radio" name="sp_pushSendMethod"
-                                                 value="0" <?php echo get_option('sp_pushSendMethod') == 0 ? 'checked="checked"' : ''; ?>>
-                        <?php _e('Simple Method'); ?></label><br>
-                    <label title="active"><input type="radio" name="sp_pushSendMethod"
-                                                 value="1" <?php echo get_option('sp_pushSendMethod') == 1 ? 'checked="checked"' : ''; ?>>
-                        <?php _e('Payload'); ?></label><br>
-                </fieldset>
-            </td>
-        </tr>
-        <tr>
-            <th scope="row"><?php _e('Overlay'); ?></th>
-            <td>
-                <fieldset>
-                    <label title="active"><input type="radio" name="sp_overlay"
-                                                 value="0" <?php echo get_option('sp_overlay') == 0 ? 'checked="checked"' : ''; ?>>
-                        <?php _e('Disabled (Off)'); ?></label><br>
-                    <label title="active"><input type="radio" name="sp_overlay"
-                                                 value="1" <?php echo get_option('sp_overlay') == 1 ? 'checked="checked"' : ''; ?>>
-                        <?php _e('Show'); ?></label>
-                </fieldset>
-            </td>
-        </tr>
-        <tr>
-            <th scope="row"><?php _e('Debug Mode'); ?></th>
-            <td>
-                <fieldset>
-                    <label title="active"><input type="radio" name="sp_debugMode"
-                                                 value="1" <?php echo get_option('sp_debugMode') == 1 ? 'checked="checked"' : ''; ?>>
-                        <?php _e('Active'); ?></label><br>
-                    <label title="passive"><input type="radio" name="sp_debugMode"
-                                                  value="0" <?php echo get_option('sp_debugMode') == 0 ? 'checked="checked"' : ''; ?>>
-                        <?php _e('Passive'); ?></label><br>
-                </fieldset>
-            </td>
-        </tr>
-
+            <tr>
+                <th scope="row"><?php _e('Registration Screen'); ?></th>
+                <td>
+                    <fieldset>
+                        <label title="active">
+                            <input type="radio" name="sp_registrationType" value="0" <?php echo Helpers::getSettings('sp_registrationType') == 0 ? 'checked="checked"' : ''; ?> />
+                            <?php _e('Disabled (Off)'); ?>
+                        </label><br>
+                        <label title="active">
+                            <input type="radio" name="sp_registrationType" value="1" <?php echo Helpers::getSettings('sp_registrationType') == 1 ? 'checked="checked"' : ''; ?> />
+                            <?php _e('Native'); ?>
+                        </label><br>
+                        <label title="active">
+                            <input type="radio" name="sp_registrationType" value="2" <?php echo Helpers::getSettings('sp_registrationType') == 2 ? 'checked="checked"' : ''; ?> />
+                            <?php _e('Custom'); ?>
+                        </label><br>
+                    </fieldset>
+                </td>
+            </tr>
+            <tr>
+                <th scope="row"><?php _e('Overlay'); ?></th>
+                <td>
+                    <fieldset>
+                        <label title="passive">
+                            <input type="radio" name="sp_overlay" value="0" <?php echo Helpers::getSettings('sp_overlay') == 0 ? 'checked="checked"' : ''; ?> />
+                            <?php _e('Disabled (Off)'); ?>
+                        </label><br>
+                        <label title="active">
+                            <input type="radio" name="sp_overlay" value="1" <?php echo Helpers::getSettings('sp_overlay') == 1 ? 'checked="checked"' : ''; ?> />
+                            <?php _e('Show'); ?>
+                        </label><br>
+                    </fieldset>
+                </td>
+            </tr>
+            <tr>
+                <th scope="row"><?php _e('Panel Help Messages'); ?></th>
+                <td>
+                    <fieldset>
+                        <label title="passive">
+                            <input type="radio" name="sp_helpMessages" value="0" <?php echo Helpers::getSettings('sp_helpMessages') == 0 ? 'checked="checked"' : ''; ?> />
+                            <?php _e('Disabled (Off)'); ?>
+                        </label><br>
+                        <label title="active">
+                            <input type="radio" name="sp_helpMessages" value="1" <?php echo Helpers::getSettings('sp_helpMessages') == 1 ? 'checked="checked"' : ''; ?> />
+                            <?php _e('Show'); ?>
+                        </label><br>
+                    </fieldset>
+                </td>
+            </tr>
+            <tr>
+                <th scope="row"><?php _e('Google Analytics Event'); ?></th>
+                <td>
+                    <fieldset>
+                        <label title="passive">
+                            <input type="radio" name="sp_gaEvent" value="0" <?php echo Helpers::getSettings('sp_gaEvent') == 0 ? 'checked="checked"' : ''; ?> />
+                            <?php _e('Disabled (Off)'); ?>
+                        </label><br>
+                        <label title="active">
+                            <input type="radio" name="sp_gaEvent" value="1" <?php echo Helpers::getSettings('sp_gaEvent') == 1 ? 'checked="checked"' : ''; ?> />
+                            <?php _e('Send'); ?>
+                        </label><br>
+                    </fieldset>
+                </td>
+            </tr>
+            <tr>
+                <th scope="row"><?php _e('Debug Mode'); ?></th>
+                <td>
+                    <fieldset>
+                        <label title="passive">
+                            <input type="radio" name="sp_debugMode" value="0" <?php echo Helpers::getSettings('sp_debugMode') == 0 ? 'checked="checked"' : ''; ?> />
+                            <?php _e('Disabled (Off)'); ?>
+                        </label><br>
+                        <label title="active">
+                            <input type="radio" name="sp_debugMode" value="1" <?php echo Helpers::getSettings('sp_debugMode') == 1 ? 'checked="checked"' : ''; ?> />
+                            <?php _e('Active'); ?>
+                        </label><br>
+                    </fieldset>
+                </td>
+            </tr>
+            <tr>
+                <th scope="row"><?php _e('Push Sending Type'); ?></th>
+                <td>
+                    <fieldset>
+                        <label title="active">
+                            <input type="radio" name="sp_pushSendingType" value="0" <?php echo Helpers::getSettings('sp_pushSendingType') == 0 ? 'checked="checked"' : ''; ?> />
+                            <?php _e('Simple Method'); ?>
+                        </label><br>
+                        <label title="active">
+                            <input type="radio" name="sp_pushSendingType" value="1" <?php echo Helpers::getSettings('sp_pushSendingType') == 1 ? 'checked="checked"' : ''; ?> />
+                            <?php _e('Payload'); ?>
+                        </label><br>
+                    </fieldset>
+                </td>
+            </tr>
+            <tr>
+                <th scope="row"><?php _e('Registration Screen'); ?></th>
+                <td>
+                    <fieldset>
+                        <label title="active">
+                            <input type="number" name="sp_registrationDisallowTime" min="1" max="15" value="<?php echo Helpers::getSettings('sp_registrationDisallowTime'); ?>" />
+                            <span class="registration-screen-settings"><?php _e('days later show again after click disallow button'); ?></span>
+                        </label><br>
+                    </fieldset>
+                </td>
+            </tr>
+            <tr>
+                <th scope="row"><?php _e('Registration Screen'); ?></th>
+                <td>
+                    <fieldset>
+                        <label title="active">
+                            <input type="number" name="sp_registrationAllowTime" min="15" max="730" value="<?php echo Helpers::getSettings('sp_registrationAllowTime'); ?>" />
+                            <span class="registration-screen-settings"><?php _e('days later show again after click allow button'); ?></span>
+                        </label><br>
+                    </fieldset>
+                </td>
+            </tr>
         </tbody>
     </table>
 

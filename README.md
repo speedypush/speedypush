@@ -1,2 +1,2 @@
-# sospeedy
+# speedypush
 Speedy Push

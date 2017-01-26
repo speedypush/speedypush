@@ -79,11 +79,11 @@ var speedy = {
                 case 'saveSubscription':
                     if (typeof result.subsId != 'undefined') {
                         var subsId = result.subsId + '|' + speedy.getStringTime(speedy.setTime(15));
-                        speedy.setCookie('speedy_subsId', subsId, 365);
+                        speedy.setCookie('speedy_subsId', subsId, 730);
                         speedy.initStats();
                     }
                     if (typeof result.subsStat != 'undefined' && result.subsStat) {
-                        speedy.setCookie('speedy_subsStat', result.subsStat, 365);
+                        speedy.setCookie('speedy_subsStat', result.subsStat, 730);
                     }
                     break;
                 case 'saveStats':

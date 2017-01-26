@@ -51,11 +51,13 @@ $sp['registration'] = array(
 // general settings
 $sp['general'] = array(
     'sp_registrationType' => 1,
-    'sp_pushSendMethod' => 0,
     'sp_overlay' => 1,
-    'sp_cookieExpireTime' => 2,
-    'sp_statistic' => 1,
-    'sp_debugMode' => 1
+    'sp_helpMessages' => 1,
+    'sp_gaEvent' => 0,
+    'sp_debugMode' => 0,
+    'sp_pushSendingType' => 0,
+    'sp_registrationAllowTime' => 365,
+    'sp_registrationDisallowTime' => 2
 );
 
 //gcm settings

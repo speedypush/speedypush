@@ -18,7 +18,7 @@ if (!class_exists("Helpers")) {
          * @param bool $return_default_value
          * @return mixed|void
          */
-        public static function get_option($key = "", $return_default_value = false)
+        public static function get_option($key = '', $return_default_value = false)
         {
             global $speedy_default_settings;
 
@@ -36,7 +36,7 @@ if (!class_exists("Helpers")) {
          * @param string $value
          * @param bool $die
          */
-        public static function pre($value = "", $die = false)
+        public static function pre($value = '', $die = false)
         {
             echo '<pre>';
             print_r($value);
@@ -60,6 +60,7 @@ if (!class_exists("Helpers")) {
                     return $array;
                 }
             }
+            
             return false;
         }
 
@@ -71,8 +72,8 @@ if (!class_exists("Helpers")) {
         {
             $status = true;
             $manifest = self::getManifestJsonFile();
-            if ((!$manifest || !isset($manifest['name']) || !isset($manifest['name'])) ||
-                ($manifest && ($manifest['name'] == "" || $manifest['gcm_sender_id'] == ""))
+            if (!$manifest || !isset($manifest['name']) || !isset($manifest['gcm_sender_id']) ||
+                ($manifest && ($manifest['name'] == '' || $manifest['gcm_sender_id'] == ''))
             ) {
                 $status = false;
             }
@@ -87,6 +88,25 @@ if (!class_exists("Helpers")) {
         public static function getDateNow()
         {
             return date('Y-m-d H:i:s');
+        }
+
+        /**
+         * Get settings value (if null get default value)
+         * @param string $name
+         * @param string $type
+         * @return boolean
+         */
+        public static function getSettings($name, $type = 'general')
+        {
+            global $sp;
+            
+            $value = get_option($name);
+            
+            if ($value != null || $value !== false) {
+                return $value;
+            } else {
+                return $sp[$type][$name];
+            }
         }
 
         /**

@@ -31,7 +31,7 @@ if (!empty($_POST)) {
             $_POST['description'],
             $_POST['url'],
             $_POST['image'],
-            (get_option('sp_pushSendMethod') == "1" ? 1 : 0), // 0- non-payload / 1- payload
+            (get_option('sp_pushSendingType') == "1" ? 1 : 0), // 0- non-payload / 1- payload
             $ttl,
             $scheduleTime,
             $createdAt,
@@ -51,7 +51,7 @@ if (!empty($_POST)) {
         Admin::addMessage(__('Scheduled push campaign is saved.'), 'noShow notice-success');
     } else {
 
-        if (get_option('sp_pushSendMethod') == "1") {
+        if (get_option('sp_pushSendingType') == "1") {
             Admin::sendPayloadPush($pushId, $ttl);
         } else {
             Admin::sendPush($pushId);

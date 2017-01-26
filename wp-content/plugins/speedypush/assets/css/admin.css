@@ -465,6 +465,10 @@
     margin-right: 5px;
 }
 
+.form-table .registration-screen-settings {
+    font-weight: normal !important;
+}
+
 .scheduleTime {
     display: none;
 }

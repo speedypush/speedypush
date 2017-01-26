@@ -448,14 +448,16 @@ if (!class_exists('Speedy')) {
 
             $options = array(
                 'version' => SPEEDY_VERSION,
-                'isPanel' => (is_admin()) ? 1 : 0,
-                'isLoad' => (Helpers::checkManifestJsonFile()) ? 1 : 0,
                 'ajaxUrl' => admin_url('admin-ajax.php'),
                 'swUrl' => home_url('/') . 'sw.js',
-                'debug' => get_option('sp_debugMode'),
-                'type' => get_option('sp_registrationType'),
-                'overlay' => get_option('sp_overlay'),
-                'gaEvent' => 0,
+                'isPanel' => (is_admin()) ? 1 : 0,
+                'isLoad' => (Helpers::checkManifestJsonFile()) ? 1 : 0,
+                'debug' => Helpers::getSettings('sp_debugMode'),
+                'type' => Helpers::getSettings('sp_registrationType'),
+                'overlay' => Helpers::getSettings('sp_overlay'),
+                'gaEvent' => Helpers::getSettings('sp_gaEvent'),
+                'allowTime' => Helpers::getSettings('sp_registrationAllowTime'),
+                'disallowTime' => Helpers::getSettings('sp_registrationDisallowTime'),
                 'spend' => time()
             );
 
