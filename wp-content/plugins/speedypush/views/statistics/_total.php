@@ -73,7 +73,7 @@ if ($stats && count($stats['logs'][1]) > 0) {
                 <?php _e('Click Conversion Rate'); ?>
             </th>
             <th>
-                <?php Helpers::showInfo(__('Sales ratio of push notifications.')); ?>
+                <?php Helpers::showInfo(__('Sales conversion ratio of push notifications.')); ?>
                 <?php _e('Sales Conversion Rate'); ?>
             </th>
         </thead>

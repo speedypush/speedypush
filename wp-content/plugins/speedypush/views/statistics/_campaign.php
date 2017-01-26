@@ -27,7 +27,7 @@
             <?php _e('CTR'); ?>
         </th>
         <th>
-            <?php Helpers::showInfo(__('Sales ratio of push notifications.')); ?>
+            <?php Helpers::showInfo(__('Sales conversion ratio of push notifications.')); ?>
             <?php _e('SCR'); ?>
         </th>
         <th><?php _e('Action'); ?></th>
