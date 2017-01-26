@@ -23,11 +23,11 @@
             <?php _e('Revenue'); ?>
         </th>
         <th>
-            <?php Helpers::showInfo(__('Click through ratio of push notifications.')); ?>
+            <?php Helpers::showInfo(__('Click through rate of push notifications.')); ?>
             <?php _e('CTR'); ?>
         </th>
         <th>
-            <?php Helpers::showInfo(__('Sales conversion ratio of push notifications.')); ?>
+            <?php Helpers::showInfo(__('Sales conversion rate of push notifications.')); ?>
             <?php _e('SCR'); ?>
         </th>
         <th><?php _e('Action'); ?></th>
