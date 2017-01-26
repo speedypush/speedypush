@@ -3,7 +3,7 @@
 $arrayPages = ['active-subscribers' => 'Active Subscribers', 'passive-subscribers' => 'Passive Subscribers'];
 $arrayIcons = ['active-subscribers' => 'fa-user', 'passive-subscribers' => 'fa-user-times'];
 $activeTab = (isset($_GET['tab']) && isset($arrayPages[$_GET['tab']]) ? $_GET['tab'] : 'active-subscribers');
-$colorScheme = 'info';
+$colorScheme = 'default speedy-default';
 $page_title = __('Subscribers');
 $page_link = 'speedy-subscribers';
 $page_dir = 'subscribers';

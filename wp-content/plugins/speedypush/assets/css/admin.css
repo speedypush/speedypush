@@ -483,6 +483,23 @@
 
 .speedy-extra-info {
     margin-top: 0 !important;
+    padding: 10px !important;
+}
+
+.speedy-warning {
+    border-left-color: #f0ad4e !important;
+}
+
+.speedy-warning h4 {
+    color: #f0ad4e !important;
+}
+
+.speedy-default {
+    border-left-color: #777 !important;
+}
+
+.speedy-default h4 {
+    color: #777 !important;
 }
 
 .tab-container {
