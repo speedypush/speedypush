@@ -128,38 +128,40 @@
                 </fieldset>
             </td>
         </tr>
-        <tr>
-            <th scope="row">
-                <?php Helpers::showInfo(__('Customer can show registration screen again after click Allow button.')); ?>
-                <?php _e('Allow Button'); ?>
-            </th>
-            <td>
-                <fieldset>
-                    <label title="active">
-                        <input type="number" name="sp_registrationAllowTime" min="15" max="730"
-                               value="<?php echo Helpers::getSettings('sp_registrationAllowTime'); ?>"
-                               class="registration-screen-number" />
-                        <span class="registration-screen-settings"><?php _e('days later show registration screen again'); ?></span>
-                    </label><br>
-                </fieldset>
-            </td>
-        </tr>
-        <tr>
-            <th scope="row">
-                <?php Helpers::showInfo(__('Customer can show registration screen again after click Disallow button.')); ?>
-                <?php _e('Disallow Button'); ?>
-            </th>
-            <td>
-                <fieldset>
-                    <label title="active">
-                        <input type="number" name="sp_registrationDisallowTime" min="1" max="15"
-                               value="<?php echo Helpers::getSettings('sp_registrationDisallowTime'); ?>"
-                               class="registration-screen-number" />
-                        <span class="registration-screen-settings"><?php _e('days later show registration screen again'); ?></span>
-                    </label><br>
-                </fieldset>
-            </td>
-        </tr>
+        <?php if (get_option('sp_registrationType') == '2') { ?>
+            <tr>
+                <th scope="row">
+                    <?php Helpers::showInfo(__('Customer can show Custom Registration screen again after click Allow button.')); ?>
+                    <?php _e('Allow Button'); ?>
+                </th>
+                <td>
+                    <fieldset>
+                        <label title="active">
+                            <input type="number" name="sp_registrationAllowTime" min="15" max="730"
+                                   value="<?php echo Helpers::getSettings('sp_registrationAllowTime'); ?>"
+                                   class="registration-screen-number" />
+                            <span class="registration-screen-settings"><?php _e('days later show Custom Registration screen again'); ?></span>
+                        </label><br>
+                    </fieldset>
+                </td>
+            </tr>
+            <tr>
+                <th scope="row">
+                    <?php Helpers::showInfo(__('Customer can show Custom Registration screen again after click Disallow button.')); ?>
+                    <?php _e('Disallow Button'); ?>
+                </th>
+                <td>
+                    <fieldset>
+                        <label title="active">
+                            <input type="number" name="sp_registrationDisallowTime" min="1" max="15"
+                                   value="<?php echo Helpers::getSettings('sp_registrationDisallowTime'); ?>"
+                                   class="registration-screen-number" />
+                            <span class="registration-screen-settings"><?php _e('days later show Custom Registration screen again'); ?></span>
+                        </label><br>
+                    </fieldset>
+                </td>
+            </tr>
+        <?php } ?>
         </tbody>
     </table>
 
