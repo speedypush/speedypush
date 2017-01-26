@@ -102,7 +102,7 @@
                 <td>
                     <fieldset>
                         <label title="active">
-                            <input type="number" name="sp_registrationDisallowTime" min="1" max="15" value="<?php echo Helpers::getSettings('sp_registrationDisallowTime'); ?>" />
+                            <input type="number" name="sp_registrationDisallowTime" min="1" max="15" value="<?php echo Helpers::getSettings('sp_registrationDisallowTime'); ?>" class="registration-screen-number" />
                             <span class="registration-screen-settings"><?php _e('days later show again after click disallow button'); ?></span>
                         </label><br>
                     </fieldset>
@@ -113,7 +113,7 @@
                 <td>
                     <fieldset>
                         <label title="active">
-                            <input type="number" name="sp_registrationAllowTime" min="15" max="730" value="<?php echo Helpers::getSettings('sp_registrationAllowTime'); ?>" />
+                            <input type="number" name="sp_registrationAllowTime" min="15" max="730" value="<?php echo Helpers::getSettings('sp_registrationAllowTime'); ?>" class="registration-screen-number" />
                             <span class="registration-screen-settings"><?php _e('days later show again after click allow button'); ?></span>
                         </label><br>
                     </fieldset>

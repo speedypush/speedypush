@@ -279,14 +279,14 @@ var speedy = {
         this.debugger('speedy-registration-allow-button');
         this.showOverlay();
         this.setSubscriptionStat(['custom-allow']);
-        this.setCookie("speedy_registration", 1, 365); //TODO: 365 days
+        this.setCookie("speedy_registration", 1, this.options.allowTime);
         this.subscribe();
         document.getElementById("speedy-registration-notification").remove();
     },
     disallowButton: function () {
 
         this.setSubscriptionStat(['custom-disallow'], true);
-        this.setCookie("speedy_registration", 0, 2); //TODO: 2 days
+        this.setCookie("speedy_registration", 0, this.options.disallowTime);
         document.getElementById("speedy-registration-notification").remove();
         this.debugger('speedy-registration-disallow-button');
     },

@@ -469,6 +469,10 @@
     font-weight: normal !important;
 }
 
+.form-table .registration-screen-number {
+    min-width: 55px;
+}
+
 .scheduleTime {
     display: none;
 }
