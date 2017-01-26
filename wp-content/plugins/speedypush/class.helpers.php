@@ -102,7 +102,7 @@ if (!class_exists("Helpers")) {
 
             $value = get_option($name);
 
-            if ($value != null || $value !== false) {
+            if ($value != null && $value !== false) {
                 return $value;
             } else {
                 return $sp[$type][$name];

@@ -18,12 +18,12 @@
                     <label title="active">
                         <input type="radio" name="sp_registrationType"
                                value="1" <?php echo Helpers::getSettings('sp_registrationType') == 1 ? 'checked="checked"' : ''; ?> />
-                        <?php _e('Native'); ?>
+                        <?php _e('Native Registration'); ?>
                     </label><br>
                     <label title="active">
                         <input type="radio" name="sp_registrationType"
                                value="2" <?php echo Helpers::getSettings('sp_registrationType') == 2 ? 'checked="checked"' : ''; ?> />
-                        <?php _e('Custom'); ?>
+                        <?php _e('Custom Registration'); ?>
                     </label><br>
                 </fieldset>
             </td>
@@ -50,7 +50,7 @@
         </tr>
         <tr>
             <th scope="row">
-                <?php Helpers::showInfo(__('')); ?>
+                <?php Helpers::showInfo(__('You can open and close help messages.')); ?>
                 <?php _e('Panel Help Messages'); ?>
             </th>
             <td>
@@ -70,7 +70,7 @@
         </tr>
         <tr>
             <th scope="row">
-                <?php Helpers::showInfo(__('')); ?>
+                <?php Helpers::showInfo(__('Events are user interactions with push notifications via click, sales, revenue etc.')); ?>
                 <?php _e('Google Analytics Event'); ?>
             </th>
             <td>
@@ -130,32 +130,32 @@
         </tr>
         <tr>
             <th scope="row">
-                <?php Helpers::showInfo(__('')); ?>
-                <?php _e('Registration Screen'); ?>
-            </th>
-            <td>
-                <fieldset>
-                    <label title="active">
-                        <input type="number" name="sp_registrationDisallowTime" min="1" max="15"
-                               value="<?php echo Helpers::getSettings('sp_registrationDisallowTime'); ?>"
-                               class="registration-screen-number"/>
-                        <span class="registration-screen-settings"><?php _e('days later show again after click disallow button'); ?></span>
-                    </label><br>
-                </fieldset>
-            </td>
-        </tr>
-        <tr>
-            <th scope="row">
-                <?php Helpers::showInfo(__('')); ?>
-                <?php _e('Registration Screen'); ?>
+                <?php Helpers::showInfo(__('Customer can show registration screen again after click Allow button.')); ?>
+                <?php _e('Allow Button'); ?>
             </th>
             <td>
                 <fieldset>
                     <label title="active">
                         <input type="number" name="sp_registrationAllowTime" min="15" max="730"
                                value="<?php echo Helpers::getSettings('sp_registrationAllowTime'); ?>"
-                               class="registration-screen-number"/>
-                        <span class="registration-screen-settings"><?php _e('days later show again after click allow button'); ?></span>
+                               class="registration-screen-number" />
+                        <span class="registration-screen-settings"><?php _e('days later show registration screen again'); ?></span>
+                    </label><br>
+                </fieldset>
+            </td>
+        </tr>
+        <tr>
+            <th scope="row">
+                <?php Helpers::showInfo(__('Customer can show registration screen again after click Disallow button.')); ?>
+                <?php _e('Disallow Button'); ?>
+            </th>
+            <td>
+                <fieldset>
+                    <label title="active">
+                        <input type="number" name="sp_registrationDisallowTime" min="1" max="15"
+                               value="<?php echo Helpers::getSettings('sp_registrationDisallowTime'); ?>"
+                               class="registration-screen-number" />
+                        <span class="registration-screen-settings"><?php _e('days later show registration screen again'); ?></span>
                     </label><br>
                 </fieldset>
             </td>

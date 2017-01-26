@@ -470,7 +470,7 @@
 }
 
 .form-table .registration-screen-number {
-    min-width: 55px;
+    width: 60px;
 }
 
 .scheduleTime {
