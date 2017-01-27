@@ -19,12 +19,8 @@ if (!function_exists('add_action')) {
     exit;
 }
 
-define('WP_BASE_DIR', ABSPATH);
-define('WP_ADMIN_DIR', WP_BASE_DIR . 'wp-admin/');
-
 define('SPEEDY_VERSION', '1.0');
-define('SPEEDY_MINIMUM_WP_VERSION', '3.2');
-define('SPEEDY_PLUGIN_URL', plugin_dir_url(__FILE__));
+define('WP_BASE_DIR', ABSPATH); // If you changed base path, you should change ABSPATH to your own!
 define('SPEEDY_PLUGIN_DIR', plugin_dir_path(__FILE__));
 
 require_once(SPEEDY_PLUGIN_DIR . 'class.helpers.php');
@@ -38,7 +34,7 @@ if (class_exists("Speedy")) {
     add_action('sendLater', array('Speedy', 'pushSchedule'));
 }
 
-if (is_admin()) { //If admin is loged in administration panel
+if (is_admin()) { // If admin is loged in administration panel
     require_once(SPEEDY_PLUGIN_DIR . 'class.admin.php');
     if (class_exists("Admin")) {
         register_activation_hook(__FILE__, array('Admin', 'pluginActivation'));

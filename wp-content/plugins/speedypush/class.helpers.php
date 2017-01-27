@@ -11,6 +11,15 @@ if (!class_exists("Helpers")) {
         {
             load_plugin_textdomain('speedypush', false, dirname(plugin_basename(__FILE__)) . '/lang/');
         }
+        
+        /**
+         * Obtain the path to the admin directory.
+         * @return string
+         */
+        function getAdminDir()
+        {
+        	return str_replace(site_url('/'), ABSPATH, admin_url());
+        }
 
         /**
          * Get settings options
