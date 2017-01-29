@@ -60,7 +60,7 @@ if ($stats) {
 
     <table id="table-conversion" class="table table-striped table-bordered" cellspacing="0" width="100%">
         <thead>
-            <th><?php _e('Default Registration Conversion Rate'); ?></th>
+            <th><?php _e('Native Registration Conversion Rate'); ?></th>
             <th><?php _e('Custom Registration Conversion Rate'); ?></th>
         </thead>
         <tbody>
