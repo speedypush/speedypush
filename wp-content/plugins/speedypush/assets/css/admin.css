@@ -248,7 +248,8 @@
     padding: 0 5px 1px;
 }
 
-.bulkPush .leftSide .add_media span.wp-media-buttons-icon {
+.bulkPush .leftSide .add_media span.wp-media-buttons-icon,
+.registration-tmp .add_media span.wp-media-buttons-icon {
     display: inline-block;
     width: 18px;
     height: 18px;
@@ -257,7 +258,8 @@
     background: 0 0
 }
 
-.bulkPush .leftSide .add_media span.wp-media-buttons-icon:before {
+.bulkPush .leftSide .add_media span.wp-media-buttons-icon:before,
+.registration-tmp .add_media span.wp-media-buttons-icon:before {
     font: 400 18px/1 dashicons;
     speak: none;
     -webkit-font-smoothing: antialiased;
@@ -459,6 +461,14 @@
     cursor: pointer;
     box-sizing: content-box;
     overflow: hidden;
+}
+
+.registration-tmp #image_preview {
+    left: 23px;
+}
+
+.registration-tmp #speedy-media-button {
+    padding: 0 2px 0 0;
 }
 
 .form-table #sp_registration_position {
