@@ -5,47 +5,49 @@ var speedySw = {
     setPush: function (event) {
 
         var url = this.url + '?pushId=null';
-        event.waitUntil(
-            self.registration.pushManager.getSubscription().then(function (subscription) {
 
-                fetch(url).then(function (response) {
-                    if (response.status !== 200) {
+        const registrationPromise = self.registration.pushManager.getSubscription().then(function (subscription) {
+            fetch(url).then(function (response) {
+                if (response.status !== 200) {
+                    if (typeof speedy != 'undefined') {
+                        speedy.debugger('Looks like there was a problem. Status Code: ' + response.status);
+                    }
+                    throw new Error();
+                }
+
+                return response.json().then(function (data) {
+                    if (data.error || !data.notification) {
                         if (typeof speedy != 'undefined') {
-                            speedy.debugger('Looks like there was a problem. Status Code: ' + response.status);
+                            speedy.debugger('The API returned an error.', data.error);
                         }
                         throw new Error();
                     }
 
-                    return response.json().then(function (data) {
-                        if (data.error || !data.notification) {
-                            if (typeof speedy != 'undefined') {
-                                speedy.debugger('The API returned an error.', data.error);
-                            }
-                            throw new Error();
-                        }
+                    speedySw.showNotification(data.notification);
+                });
+            }).catch(function (err) {
 
-                        speedySw.showNotification(data.notification);
-                    });
-                }).catch(function (err) {
-
-                    if (typeof speedy != 'undefined') {
-                        speedy.debugger('Unable to retrieve data.', err);
-                    }
-                })
+                if (typeof speedy != 'undefined') {
+                    speedy.debugger('Unable to retrieve data.', err);
+                }
             })
-        );
+        });
+
+        const promiseChain = Promise.all([registrationPromise]);
+        event.waitUntil(promiseChain);
     },
     setPayloadPush: function (event, pushData) {
 
-        event.waitUntil(
-            self.registration.pushManager.getSubscription().then(function (subscription) {
+        const registrationPayloadPromise = self.registration.pushManager.getSubscription().then(function (subscription) {
                 speedySw.showNotification(pushData);
-            })
-        );
+            });
+
+        const promisePayloadChain = Promise.all([registrationPayloadPromise]);
+        event.waitUntil(promisePayloadChain);
     },
     showNotification: function (data) {
 
-        return self.registration.showNotification(data.title, {
+        self.registration.showNotification(data.title, {
             body: data.description,
             icon: data.icon,
             requireInteraction: true,
