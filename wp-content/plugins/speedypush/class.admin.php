@@ -878,7 +878,7 @@ if (!class_exists("Admin")) {
             global $wpdb;
             $stats = array();
             $table = $wpdb->prefix . 'speedy_total_logs';
-            $logs = array('registration', 'default', 'custom');
+            $logs = array('registration', 'native', 'custom');
             $logTypes = json_decode(SPEEDY_STAT_TYPE, true);
 
             if ($logs) {
@@ -895,7 +895,7 @@ if (!class_exists("Admin")) {
                 $stats['labels'] = implode(',', $stats['labels']);
                 $stats['totals'] = implode(',', $stats['totals']);
 
-                $stats['DCR'] = Helpers::getConversionRate($stats['registration'], $stats['default']);
+                $stats['DCR'] = Helpers::getConversionRate($stats['registration'], $stats['native']);
                 $stats['CCR'] = Helpers::getConversionRate($stats['registration'], $stats['custom']);
             }
 
