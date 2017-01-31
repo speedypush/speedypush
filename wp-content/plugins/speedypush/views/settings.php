@@ -1,7 +1,5 @@
 <?php
 
-global $speedy_default_settings;
-
 //update settings after saved
 if (@$_GET['settings-updated']) {
     Admin::checkManifestJson();

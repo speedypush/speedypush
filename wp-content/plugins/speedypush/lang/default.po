@@ -73,7 +73,7 @@ msgstr "Settings"
 msgid "Campaign Statistics"
 msgstr "Campaign Statistics"
 
-#: _chart_1.php:53 - _total.php:51
+#: _chart_widget.php:53 - _total.php:51
 msgid "Statistic data not found!"
 msgstr "Statistic data not found!"
 

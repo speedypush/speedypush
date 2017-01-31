@@ -17,8 +17,8 @@ $sp = array();
 // listing settings for pages
 $sp['limit'] = array(
     'pagination' => 10,
-    'title' => 70,
-    'content' => 230,
+    'title' => 100,
+    'content' => 300,
     'subscription' => 35,
     'p256dh' => 25,
     'startDate' => strtotime('-3 months')
@@ -35,8 +35,8 @@ $sp['notification'] = array(
 // registration settings
 $sp['registration'] = array(
     'sp_registration_image_url' => SPEEDY_PLUGIN_URL . 'assets/images/default-64.png',
-    'sp_registration_title' => __('Subscribe to Push Messaging'),
-    'sp_registration_description' => __('Do we already have a push message subscription?'),
+    'sp_registration_title' => __('Default subscription title'),
+    'sp_registration_description' => __('Default subscription message'),
     'sp_registration_disallow' => __('Later'),
     'sp_registration_allow' => __('Allow'),
     'sp_registration_position' => 'topCenter'

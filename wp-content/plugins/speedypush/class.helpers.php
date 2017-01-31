@@ -22,25 +22,6 @@ if (!class_exists("Helpers")) {
         }
 
         /**
-         * Get settings options
-         * @param string $key
-         * @param bool $return_default_value
-         * @return mixed|void
-         */
-        public static function get_option($key = '', $return_default_value = false)
-        {
-            global $speedy_default_settings;
-
-            $value = get_option($key);
-
-            if ($return_default_value && isset($speedy_default_settings[$key])) {
-                $value = ($value != "" || $value != null ? $value : $speedy_default_settings[$key]);
-            }
-
-            return $value;
-        }
-
-        /**
          * Debug pre method
          * @param string $value
          * @param bool $die
