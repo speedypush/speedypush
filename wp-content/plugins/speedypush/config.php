@@ -10,30 +10,21 @@ define('WP_ADMIN_DIR', Helpers::getAdminDir());
 define('GCM_URL', 'https://fcm.googleapis.com/fcm/send');
 define('SPEEDY_MINIMUM_WP_VERSION', '3.2');
 define('SPEEDY_PLUGIN_URL', plugin_dir_url(__FILE__));
-define('SPEEDY_PAGINATION_LIMIT', 10);
-define('SPEEDY_STAT_TYPE',
-    json_encode(
-        array(
-            'impression' => 1,
-            'click' => 2,
-            'engage' => 3,
-            'sales' => 4,
-            'revenue' => 5,
-            'registration' => 11,
-            'native' => 12,
-            'native-allow' => 13,
-            'native-disallow' => 14,
-            'custom' => 15,
-            'custom-allow' => 16,
-            'custom-disallow' => 17
-        )
-    )
-);
 
-//default settings group
+// default settings group
 $sp = array();
 
-//notification settings
+// listing settings for pages
+$sp['limit'] = array(
+    'pagination' => 10,
+    'title' => 70,
+    'content' => 230,
+    'subscription' => 35,
+    'p256dh' => 25,
+    'startDate' => strtotime('-3 months')
+);
+
+// notification settings
 $sp['notification'] = array(
     'sp_notification_icon_url' => SPEEDY_PLUGIN_URL . 'assets/images/default-80-white.png',
     'sp_notification_title' => __('Default notification title'),
@@ -41,7 +32,7 @@ $sp['notification'] = array(
     'sp_notification_url' => site_url()
 );
 
-//registration settings
+// registration settings
 $sp['registration'] = array(
     'sp_registration_image_url' => SPEEDY_PLUGIN_URL . 'assets/images/default-64.png',
     'sp_registration_title' => __('Subscribe to Push Messaging'),
@@ -63,15 +54,31 @@ $sp['general'] = array(
     'sp_registrationDisallowTime' => 2
 );
 
-//gcm settings
+// gcm settings
 $sp['gcm'] = array(
     'sp_gcm_project_name' => '',
     'sp_gcm_sender_id' => '',
     'sp_gcm_api_key' => ''
 );
 
+// statistics log types (Not recommended to change!)
+$statTypes = array(
+    'impression' => 1,
+    'click' => 2,
+    'engage' => 3,
+    'sales' => 4,
+    'revenue' => 5,
+    'registration' => 11,
+    'native' => 12,
+    'native-allow' => 13,
+    'native-disallow' => 14,
+    'custom' => 15,
+    'custom-allow' => 16,
+    'custom-disallow' => 17
+);
+
 // statistics chart options
-$chart_options = array(
+$chartOptions = array(
     1 => [
         'label' => "Impression",
         'fill' => false,
