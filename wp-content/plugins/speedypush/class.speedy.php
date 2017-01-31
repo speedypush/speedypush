@@ -151,15 +151,17 @@ if (!class_exists('Speedy')) {
          */
         private static function setSubscriptionStats($subscriptionStats, $isRegistration = false)
         {
+            global $statTypes;
             $result = 0;
             $stats = json_decode(rawurldecode($subscriptionStats));
-            if ($isRegistration) $stats[] = 'registration';
+            if ($isRegistration) {
+                $stats[] = 'registration';
+            }
 
             if ($stats) {
 
                 foreach ($stats as $log) {
-                    $logTypes = json_decode(SPEEDY_STAT_TYPE, true);
-                    $logType = $logTypes[$log];
+                    $logType = $statTypes[$log];
 
                     $stat = array(
                         'pushId' => 0,
@@ -182,6 +184,7 @@ if (!class_exists('Speedy')) {
          */
         public function saveStats()
         {
+            global $statTypes;
             $result = false;
             $response['status'] = 0;
             $response['message'] = 'unsuccessful';
@@ -197,8 +200,7 @@ if (!class_exists('Speedy')) {
 
                     foreach ($stats->logs as $pushId => $logs) {
                         foreach ($logs as $log) {
-                            $logTypes = json_decode(SPEEDY_STAT_TYPE, true);
-                            $logType = $logTypes[$log];
+                            $logType = $statTypes[$log];
 
                             if ($pushId > 0) {
 
@@ -209,7 +211,7 @@ if (!class_exists('Speedy')) {
                                     'referrer' => $stats->referrer,
                                     'logType' => $logType,
                                     'log' => $log,
-                                    'logRevenue' => (in_array($log, array('sales', 'revenue'))) ? $logTypes['revenue'] : null,
+                                    'logRevenue' => (in_array($log, array('sales', 'revenue'))) ? $statTypes['revenue'] : null,
                                     'count' => 1,
                                     'spend' => $spend,
                                     'date' => Helpers::getDateNow(),

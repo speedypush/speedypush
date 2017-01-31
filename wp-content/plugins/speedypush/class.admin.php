@@ -34,7 +34,8 @@ if (!class_exists("Admin")) {
          */
         public function ajaxAdmin()
         {
-            $startDate = date('Y-m-d', strtotime('-3 months'));
+            global $sp;
+            $startDate = date('Y-m-d', $sp['limit']['startDate']);
             $endDate = date('Y-m-d');
 
             $params = array(
@@ -43,7 +44,7 @@ if (!class_exists("Admin")) {
                 'start_date' => (isset($_POST['start_date']) ? $_POST['start_date'] : $startDate),
                 'end_date' => (isset($_POST['end_date']) ? $_POST['end_date'] : $endDate),
                 'start' => (isset($_POST['start']) ? $_POST['start'] : 0),
-                'limit' => (isset($_POST['length']) ? $_POST['length'] : SPEEDY_PAGINATION_LIMIT),
+                'limit' => (isset($_POST['length']) ? $_POST['length'] : $sp['limit']['pagination']),
                 'draw' => (isset($_POST['draw']) ? $_POST['draw'] : 1),
                 'search' => (isset($_POST['search']['value']) ? $_POST['search']['value'] : false),
                 'order' => (isset($_POST['order'][0]['dir']) ? $_POST['order'][0]['dir'] : 'ASC'),
@@ -193,6 +194,7 @@ if (!class_exists("Admin")) {
         public static function getExistingPosts($params, $result)
         {
             global $wpdb;
+            global $sp;
             $search = $params['search'];
             $start = $params['start'];
             $limit = $params['limit'];
@@ -221,8 +223,8 @@ if (!class_exists("Admin")) {
                     $result['data'][] = array(
                         'id' => $post->ID,
                         'image' => (has_post_thumbnail() ? get_the_post_thumbnail(null, 'thumbnail', '') : ''),
-                        'title' => Helpers::stringLimiter($post->post_title, 50, '...'),
-                        'description' => Helpers::stringLimiter($post->post_content, 230, '...'),
+                        'title' => Helpers::stringLimiter($post->post_title, $sp['limit']['title'], '...'),
+                        'description' => Helpers::stringLimiter($post->post_content, $sp['limit']['content'], '...'),
                         'url' => get_permalink($post),
                         'date' => date('d M <br> H:i', strtotime($post->post_date)),
                         'action' => '<button class="button create-push page-title-action">' . __('Create Push') . '</button>',
@@ -309,6 +311,7 @@ if (!class_exists("Admin")) {
         public static function getSubscriptions($params, $result)
         {
             global $wpdb;
+            global $sp;
             $status = $params['status'];
             $search = $params['search'];
             $start = $params['start'];
@@ -336,9 +339,9 @@ if (!class_exists("Admin")) {
                 foreach ($subscriptions as $subscription) {
                     $result['data'][] = array(
                         'id' => $subscription->id,
-                        'subscription_id' => Helpers::stringLimiter($subscription->subscription_id, 35, '...'),
+                        'subscription_id' => Helpers::stringLimiter($subscription->subscription_id, $sp['limit']['subscription'], '...'),
                         'auth_id' => $subscription->auth_id,
-                        'p256dh' => Helpers::stringLimiter($subscription->p256dh, 25, '...'),
+                        'p256dh' => Helpers::stringLimiter($subscription->p256dh, $sp['limit']['p256dh'], '...'),
                         'date' => date('d M <br> H:i', strtotime($subscription->created_at)),
                         'action' => '<a href="' . $url . $subscription->id . '" class="button">' . $btn . '</a>'
                     );
@@ -357,7 +360,7 @@ if (!class_exists("Admin")) {
         public static function getStats($params, $result)
         {
             global $wpdb;
-            global $chart_options;
+            global $chartOptions;
             $search = $params['search'];
             $start = $params['start'];
             $limit = $params['limit'];
@@ -657,9 +660,9 @@ if (!class_exists("Admin")) {
          */
         public static function setImpressionLog($pushId, $count)
         {
-            $logTypes = json_decode(SPEEDY_STAT_TYPE, true);
+            global $statTypes;
             $log = 'impression';
-            $logType = $logTypes[$log];
+            $logType = $statTypes[$log];
             $stat = array(
                 'pushId' => $pushId,
                 'subsId' => 0,
@@ -782,10 +785,10 @@ if (!class_exists("Admin")) {
          */
         private static function setStatisticData($stats)
         {
-            global $chart_options;
-            $datas_helper = [];
+            global $chartOptions;
+            $dataHelper = [];
             $datas = [
-                'chart_options' => $chart_options,
+                'chart_options' => $chartOptions,
                 'dates' => [],
                 'stat_types' => [],
                 'logs' => [],
@@ -794,15 +797,15 @@ if (!class_exists("Admin")) {
             if ($stats) {
 
                 // log types arrays
-                foreach ($chart_options as $log_type => $opt) {
+                foreach ($chartOptions as $log_type => $opt) {
                     $datas['stat_types'][$log_type] = 0;
                 }
 
                 // dates array
                 foreach ($stats as $log) {
                     $date = date('d M', strtotime($log->log_date));
-                    if (!isset($datas_helper[$date])) {
-                        $datas_helper[$date] = [];
+                    if (!isset($dataHelper[$date])) {
+                        $dataHelper[$date] = [];
                     }
 
                     if (!in_array($date, $datas['dates'])) {
@@ -813,19 +816,19 @@ if (!class_exists("Admin")) {
                 // logs array
                 foreach ($stats as $log) {
                     $date = date('d M', strtotime($log->log_date));
-                    $datas_helper[$date]['logs'] = $datas['stat_types'];
+                    $dataHelper[$date]['logs'] = $datas['stat_types'];
                 }
 
                 // fill log datas
                 foreach ($stats as $log) {
                     $date = date('d M', strtotime($log->log_date));
-                    $datas_helper[$date]['logs'][$log->log_type] = $log->total_count;
+                    $dataHelper[$date]['logs'][$log->log_type] = $log->total_count;
                 }
 
                 unset($stats);
 
                 // parse log datas
-                foreach ($datas_helper as $date => $logs) {
+                foreach ($dataHelper as $date => $logs) {
                     foreach ($logs as $log) {
                         foreach ($log as $log_type => $total_count) {
                             $datas['logs'][$log_type][] = $total_count;
@@ -833,7 +836,7 @@ if (!class_exists("Admin")) {
                     }
                 }
 
-                foreach ($chart_options as $logId => $log) {
+                foreach ($chartOptions as $logId => $log) {
                     $datas['total'][$log['label']] = (isset($datas['logs'][$logId])) ? array_sum($datas['logs'][$logId]) : 0;
                 }
 
@@ -853,7 +856,8 @@ if (!class_exists("Admin")) {
         public static function getTotalStatistics($startDate = false, $endDate = false)
         {
             global $wpdb;
-            $startDate = ($startDate) ? $startDate : date('Y-m-d', strtotime('-3 months'));
+            global $sp;
+            $startDate = ($startDate) ? $startDate : date('Y-m-d', $sp['limit']['startDate']);
             $endDate = ($endDate) ? $endDate : date('Y-m-d');
             $table = $wpdb->prefix . 'speedy_total_logs';
 
@@ -876,15 +880,15 @@ if (!class_exists("Admin")) {
         public static function getRegistrationStatistics($startDate = false, $endDate = false)
         {
             global $wpdb;
+            global $statTypes;
             $stats = array();
             $table = $wpdb->prefix . 'speedy_total_logs';
             $logs = array('registration', 'native', 'custom');
-            $logTypes = json_decode(SPEEDY_STAT_TYPE, true);
 
             if ($logs) {
 
                 foreach ($logs as $log) {
-                    $logType = $logTypes[$log];
+                    $logType = $statTypes[$log];
                     $query = "SELECT SUM(total_count) as total FROM $table WHERE log_type = $logType" .
                         (($startDate && $endDate) ? " AND (log_date BETWEEN '$startDate' AND '$endDate')" : '');
                     $stats[$log] = $wpdb->get_var($query);
