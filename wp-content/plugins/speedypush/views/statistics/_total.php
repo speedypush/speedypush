@@ -30,10 +30,10 @@ if ($stats && count($stats['logs'][1]) > 0) {
                 labels: <?php echo json_encode($stats['dates']); ?>,
                 datasets: [
                     <?php
-                    foreach ($stats['stat_types'] as $stat_type => $vals) {
-                        $opt = $stats['chart_options'][$stat_type];
-                        $opt['data'] = $stats['logs'][$stat_type];
-                        echo json_encode($opt) . ",";
+                    foreach ($stats['statTypes'] as $statType => $vals) {
+                        $opt = $stats['chartOptions'][$statType];
+                        $opt['data'] = $stats['logs'][$statType];
+                        echo json_encode($opt) . ',';
                     }
                     ?>
                 ]

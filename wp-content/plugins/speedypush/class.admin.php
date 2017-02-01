@@ -411,10 +411,10 @@ if (!class_exists("Admin")) {
                     $stats = self::setStatisticData($data);
                     $data = '';
 
-                    foreach ($stats['stat_types'] as $stat_type => $vals) {
-                        $opt = $stats['chart_options'][$stat_type];
-                        $opt['data'] = $stats['logs'][$stat_type];
-                        $data .= json_encode($opt) . ",";
+                    foreach ($stats['statTypes'] as $statType => $vals) {
+                        $opt = $stats['chartOptions'][$statType];
+                        $opt['data'] = $stats['logs'][$statType];
+                        $data .= json_encode($opt) . ',';
                     }
 
                     $result['data'][] = array(
@@ -789,17 +789,17 @@ if (!class_exists("Admin")) {
             global $chartOptions;
             $dataHelper = [];
             $datas = [
-                'chart_options' => $chartOptions,
+                'chartOptions' => $chartOptions,
                 'dates' => [],
-                'stat_types' => [],
+                'statTypes' => [],
                 'logs' => [],
             ];
 
             if ($stats) {
 
                 // log types arrays
-                foreach ($chartOptions as $log_type => $opt) {
-                    $datas['stat_types'][$log_type] = 0;
+                foreach ($chartOptions as $logType => $opt) {
+                    $datas['statTypes'][$logType] = 0;
                 }
 
                 // dates array
@@ -817,7 +817,7 @@ if (!class_exists("Admin")) {
                 // logs array
                 foreach ($stats as $log) {
                     $date = date('d M', strtotime($log->log_date));
-                    $dataHelper[$date]['logs'] = $datas['stat_types'];
+                    $dataHelper[$date]['logs'] = $datas['statTypes'];
                 }
 
                 // fill log datas
@@ -831,8 +831,8 @@ if (!class_exists("Admin")) {
                 // parse log datas
                 foreach ($dataHelper as $date => $logs) {
                     foreach ($logs as $log) {
-                        foreach ($log as $log_type => $total_count) {
-                            $datas['logs'][$log_type][] = $total_count;
+                        foreach ($log as $logType => $totalCount) {
+                            $datas['logs'][$logType][] = $totalCount;
                         }
                     }
                 }
@@ -885,9 +885,9 @@ if (!class_exists("Admin")) {
             $stats = array();
             $table = $wpdb->prefix . 'speedy_total_logs';
             $logs = array('registration', 'native', 'custom');
-
+            
             if ($logs) {
-
+                
                 foreach ($logs as $log) {
                     $logType = $statTypes[$log];
                     $query = "SELECT SUM(total_count) as total FROM $table WHERE log_type = $logType" .
@@ -896,10 +896,10 @@ if (!class_exists("Admin")) {
                     $stats['totals'][] = "'" . $stats[$log] . "'";
                     $stats['labels'][] = "'" . ucfirst($log) . "'";
                 }
-
+                
                 $stats['labels'] = implode(',', $stats['labels']);
                 $stats['totals'] = implode(',', $stats['totals']);
-
+                
                 $stats['DCR'] = Helpers::getConversionRate($stats['registration'], $stats['native']);
                 $stats['CCR'] = Helpers::getConversionRate($stats['registration'], $stats['custom']);
             }

@@ -25,11 +25,12 @@ if ($stats && $stats['dates']) {
                 labels: <?php echo json_encode($stats['dates']); ?>,
                 datasets: [
                     <?php
-                    foreach ($stats['stat_types'] as $stat_type => $vals) {
-                        $opt = $stats['chart_options'][$stat_type];
-                        $opt['data'] = $stats['logs'][$stat_type];
+                    foreach ($stats['statTypes'] as $statType => $vals) {
+                        $opt = $stats['chartOptions'][$statType];
+                        $opt['data'] = $stats['logs'][$statType];
                         echo json_encode($opt) . ",";
-                    } ?>
+                    }
+                    ?>
                 ]
             },
             // create the options
