@@ -44,7 +44,7 @@ $sp['registration'] = array(
 
 // general settings
 $sp['general'] = array(
-    'sp_registrationType' => 1,
+    'sp_registrationType' => 0,
     'sp_overlay' => 1,
     'sp_helpMessages' => 1,
     'sp_gaEvent' => 0,

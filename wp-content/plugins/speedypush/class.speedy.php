@@ -103,6 +103,8 @@ if (!class_exists('Speedy')) {
                               (%s, %s, %s, %s, %s, %s)";
                     $result = $wpdb->query($wpdb->prepare($query, $subsId, $authId, $p256dh, $createdAt, $createdAt, $ip));
 
+                    $subscriptionId = $wpdb->insert_id;
+
                     if ($result) {
 
                         if ($subscriptionStats) {
@@ -111,7 +113,7 @@ if (!class_exists('Speedy')) {
 
                         $response['status'] = 1;
                         $response['message'] = 'successful';
-                        $response['subsId'] = $wpdb->insert_id;
+                        $response['subsId'] = $subscriptionId;
                     }
                 } elseif ($token->subscription_id != $subsId || $token->auth_id != $authId || $token->p256dh != $p256dh || $token->token_status != 1) {
 

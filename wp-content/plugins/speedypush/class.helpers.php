@@ -22,21 +22,6 @@ if (!class_exists("Helpers")) {
         }
 
         /**
-         * Debug pre method
-         * @param string $value
-         * @param bool $die
-         */
-        public static function pre($value = '', $die = false)
-        {
-            echo '<pre>';
-            print_r($value);
-            echo '</pre>';
-            if ($die) {
-                die();
-            }
-        }
-
-        /**
          * Get manifest.json content
          * @return array|bool|mixed|object
          */
@@ -160,6 +145,21 @@ if (!class_exists("Helpers")) {
         {
             if (get_option('sp_helpMessages') == '1') {
                 echo '<i class="fa fa-info-circle" title="' . $title . '"></i>';
+            }
+        }
+
+        /**
+         * Debug pre method
+         * @param string $value
+         * @param bool $die
+         */
+        public static function pre($value = '', $die = false)
+        {
+            echo '<pre>';
+            print_r($value);
+            echo '</pre>';
+            if ($die) {
+                die();
             }
         }
 

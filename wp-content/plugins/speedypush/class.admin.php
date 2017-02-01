@@ -227,7 +227,7 @@ if (!class_exists("Admin")) {
                         'description' => Helpers::stringLimiter($post->post_content, $sp['limit']['content'], '...'),
                         'url' => get_permalink($post),
                         'date' => date('d M <br> H:i', strtotime($post->post_date)),
-                        'action' => '<button class="button create-push page-title-action">' . __('Create Push') . '</button>',
+                        'action' => '<button class="button create-push page-title-action">' . __('Create Push') . '</button>'
                     );
                 }
             }
@@ -280,7 +280,7 @@ if (!class_exists("Admin")) {
                         'description' => $push->description,
                         'url' => $push->url,
                         'date' => date('d M <br> H:i', strtotime($push->scheduled_at)),
-                        'action' => '',
+                        'action' => ''
                     );
 
                     if ($id != null) {
@@ -411,10 +411,10 @@ if (!class_exists("Admin")) {
                     $stats = self::setStatisticData($data);
                     $data = '';
 
-                    foreach ($stats['stat_types'] as $stat_type => $vals) {
-                        $opt = $stats['chart_options'][$stat_type];
-                        $opt['data'] = $stats['logs'][$stat_type];
-                        $data .= json_encode($opt) . ",";
+                    foreach ($stats['statTypes'] as $statType => $vals) {
+                        $opt = $stats['chartOptions'][$statType];
+                        $opt['data'] = $stats['logs'][$statType];
+                        $data .= json_encode($opt) . ',';
                     }
 
                     $result['data'][] = array(
@@ -427,9 +427,9 @@ if (!class_exists("Admin")) {
                         'Revenue' => ($stats['dates']) ? $stats['total']['Revenue'] : 0,
                         'CTR' => (($stats['dates']) ? $stats['total']['CTR'] : 0) . '%',
                         'SCR' => (($stats['dates']) ? $stats['total']['SCR'] : 0) . '%',
-                        'action' => ($stats['dates']) ? '<button class="button showGraph">' . __('Show Graph') . '</button>' : '',
+                        'action' => ($stats['dates']) ? '<button class="button showChart">' . __('Show Chart') . '</button>' : '',
                         'dates' => ($stats['dates']) ? rawurlencode(json_encode($stats['dates'])) : '',
-                        'stats' => ($stats['dates']) ? rawurlencode('[' . substr($data, 0, -1) . ']') : '',
+                        'stats' => ($stats['dates']) ? rawurlencode('[' . substr($data, 0, -1) . ']') : ''
                     );
                 }
             }
@@ -538,7 +538,7 @@ if (!class_exists("Admin")) {
                         $fields = array('registration_ids' => $subsIds['subsIds']);
                         $headers = array(
                             'Authorization' => ' key=' . $apiKey, // Settings GCM api key
-                            'Content-Type' => 'application/json',
+                            'Content-Type' => 'application/json'
                         );
 
                         $results = wp_remote_post(GCM_URL,
@@ -745,6 +745,7 @@ if (!class_exists("Admin")) {
             if ((!$manifest || !isset($manifest['name']) || !isset($manifest['gcm_sender_id'])) ||
                 ($manifest && ($manifest['name'] != get_option('sp_gcm_project_name') || $manifest['gcm_sender_id'] != get_option('sp_gcm_sender_id')))
             ) {
+                self::createSwFile();
                 self::createManifestJson();
             }
         }
@@ -788,17 +789,17 @@ if (!class_exists("Admin")) {
             global $chartOptions;
             $dataHelper = [];
             $datas = [
-                'chart_options' => $chartOptions,
+                'chartOptions' => $chartOptions,
                 'dates' => [],
-                'stat_types' => [],
+                'statTypes' => [],
                 'logs' => [],
             ];
 
             if ($stats) {
 
                 // log types arrays
-                foreach ($chartOptions as $log_type => $opt) {
-                    $datas['stat_types'][$log_type] = 0;
+                foreach ($chartOptions as $logType => $opt) {
+                    $datas['statTypes'][$logType] = 0;
                 }
 
                 // dates array
@@ -816,7 +817,7 @@ if (!class_exists("Admin")) {
                 // logs array
                 foreach ($stats as $log) {
                     $date = date('d M', strtotime($log->log_date));
-                    $dataHelper[$date]['logs'] = $datas['stat_types'];
+                    $dataHelper[$date]['logs'] = $datas['statTypes'];
                 }
 
                 // fill log datas
@@ -830,8 +831,8 @@ if (!class_exists("Admin")) {
                 // parse log datas
                 foreach ($dataHelper as $date => $logs) {
                     foreach ($logs as $log) {
-                        foreach ($log as $log_type => $total_count) {
-                            $datas['logs'][$log_type][] = $total_count;
+                        foreach ($log as $logType => $totalCount) {
+                            $datas['logs'][$logType][] = $totalCount;
                         }
                     }
                 }
@@ -884,9 +885,9 @@ if (!class_exists("Admin")) {
             $stats = array();
             $table = $wpdb->prefix . 'speedy_total_logs';
             $logs = array('registration', 'native', 'custom');
-
+            
             if ($logs) {
-
+                
                 foreach ($logs as $log) {
                     $logType = $statTypes[$log];
                     $query = "SELECT SUM(total_count) as total FROM $table WHERE log_type = $logType" .
@@ -895,10 +896,10 @@ if (!class_exists("Admin")) {
                     $stats['totals'][] = "'" . $stats[$log] . "'";
                     $stats['labels'][] = "'" . ucfirst($log) . "'";
                 }
-
+                
                 $stats['labels'] = implode(',', $stats['labels']);
                 $stats['totals'] = implode(',', $stats['totals']);
-
+                
                 $stats['DCR'] = Helpers::getConversionRate($stats['registration'], $stats['native']);
                 $stats['CCR'] = Helpers::getConversionRate($stats['registration'], $stats['custom']);
             }
