@@ -1,6 +1,6 @@
 <?php
 
-$arrayPages = ['new-push' => 'New Push', 'existing-post-push' => 'Existing Post Push'];
+$arrayPages = ['new-push' => 'New Push', 'existing-post-push' => 'Existing Posts & Products'];
 $arrayIcons = ['new-push' => 'fa-plus', 'existing-post-push' => 'fa-external-link'];
 $colorScheme = 'success';
 $activeTab = (isset($_GET['tab']) && isset($arrayPages[$_GET['tab']]) ? $_GET['tab'] : 'new-push');
