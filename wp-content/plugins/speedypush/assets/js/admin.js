@@ -225,7 +225,7 @@ var Admin = {
 
             if (tb == "campaign") { /* tab: custom */
 
-                $(document).on('click', 'button.showGraph', function () {
+                $(document).on('click', 'button.showChart', function () {
                     $('.speedy-graph').remove();
                     var index = $(this).closest('tr').index();
                     var dates = JSON.parse(decodeURIComponent($('#stats > tbody > tr:eq('+index+') .dates').html()));
@@ -234,7 +234,7 @@ var Admin = {
                     $('#stats > tbody > tr').eq(index).after(html);
                     setCampaignChart(dates, stats);
                 });
-
+                
                 $statDatatable = $('#stats').DataTable({
                     "processing": true,
                     "serverSide": true,

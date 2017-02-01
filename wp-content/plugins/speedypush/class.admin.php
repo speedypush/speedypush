@@ -227,7 +227,7 @@ if (!class_exists("Admin")) {
                         'description' => Helpers::stringLimiter($post->post_content, $sp['limit']['content'], '...'),
                         'url' => get_permalink($post),
                         'date' => date('d M <br> H:i', strtotime($post->post_date)),
-                        'action' => '<button class="button create-push page-title-action">' . __('Create Push') . '</button>',
+                        'action' => '<button class="button create-push page-title-action">' . __('Create Push') . '</button>'
                     );
                 }
             }
@@ -280,7 +280,7 @@ if (!class_exists("Admin")) {
                         'description' => $push->description,
                         'url' => $push->url,
                         'date' => date('d M <br> H:i', strtotime($push->scheduled_at)),
-                        'action' => '',
+                        'action' => ''
                     );
 
                     if ($id != null) {
@@ -427,9 +427,9 @@ if (!class_exists("Admin")) {
                         'Revenue' => ($stats['dates']) ? $stats['total']['Revenue'] : 0,
                         'CTR' => (($stats['dates']) ? $stats['total']['CTR'] : 0) . '%',
                         'SCR' => (($stats['dates']) ? $stats['total']['SCR'] : 0) . '%',
-                        'action' => ($stats['dates']) ? '<button class="button showGraph">' . __('Show Graph') . '</button>' : '',
+                        'action' => ($stats['dates']) ? '<button class="button showChart">' . __('Show Chart') . '</button>' : '',
                         'dates' => ($stats['dates']) ? rawurlencode(json_encode($stats['dates'])) : '',
-                        'stats' => ($stats['dates']) ? rawurlencode('[' . substr($data, 0, -1) . ']') : '',
+                        'stats' => ($stats['dates']) ? rawurlencode('[' . substr($data, 0, -1) . ']') : ''
                     );
                 }
             }
@@ -538,7 +538,7 @@ if (!class_exists("Admin")) {
                         $fields = array('registration_ids' => $subsIds['subsIds']);
                         $headers = array(
                             'Authorization' => ' key=' . $apiKey, // Settings GCM api key
-                            'Content-Type' => 'application/json',
+                            'Content-Type' => 'application/json'
                         );
 
                         $results = wp_remote_post(GCM_URL,
