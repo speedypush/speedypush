@@ -235,11 +235,11 @@ var speedy = {
             speedy.debugger('Subscribe service worker is ready.');
             reg.pushManager.subscribe({userVisibleOnly: true}).then(function (subscription) {
                 speedy.removeOverlay();
-                speedy.setSubscriptionStat(['default', 'default-allow']);
+                speedy.setSubscriptionStat(['native', 'native-allow']);
                 speedy.sendSubscription(subscription);
                 speedy.debugger('Subscription:', subscription);
             }).catch(function (err) {
-                speedy.setSubscriptionStat(['default', 'default-disallow'], true);
+                speedy.setSubscriptionStat(['native', 'native-disallow'], true);
                 speedy.removeOverlay();
                 speedy.debugger('Subscribe service worker error:', err);
             });
