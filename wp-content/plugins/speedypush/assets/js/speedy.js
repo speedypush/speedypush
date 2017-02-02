@@ -9,11 +9,12 @@ var speedy = {
         }
     },
     showOverlay: function () {
-
-        if (this.options.overlay == '1' && !this.getCookie('speedy_subsId')) {
+        
+        if (this.options.overlay == '1' && !this.getCookie('speedy_subsId') && !this.getCookie('speedy_overlay')) {
             this.debugger('showOverlay');
             jQuery('body').append('<div id="speedy-overlay"></div>');
-            setTimeout(function(){ speedy.removeOverlay(); }, 5000);
+            this.setCookie('speedy_overlay', 1);
+            setTimeout(function(){ speedy.removeOverlay(); }, this.options.overlayTime);
         }
     },
     removeOverlay: function () {
