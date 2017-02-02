@@ -453,7 +453,7 @@ if (!class_exists('Speedy')) {
             $options = array(
                 'version' => SPEEDY_VERSION,
                 'ajaxUrl' => admin_url('admin-ajax.php'),
-                'swUrl' => home_url('/') . 'sw.js',
+                'swUrl' => site_url('/') . 'sw.js',
                 'isPanel' => (is_admin()) ? 1 : 0,
                 'isLoad' => (Helpers::checkManifestJsonFile()) ? 1 : 0,
                 'debug' => Helpers::getSettings('sp_debugMode'),
