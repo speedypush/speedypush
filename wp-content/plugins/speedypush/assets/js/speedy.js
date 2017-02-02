@@ -344,9 +344,9 @@ var speedy = {
         if ('serviceWorker' in navigator) {
             navigator.serviceWorker.register(speedy.options.swUrl).then(function () {
                 
-                if (this.initializeState()) {
-                    this.showOverlay();
-                    this.subscribe();
+                if (speedy.initializeState()) {
+                    speedy.showOverlay();
+                    speedy.subscribe();
                 }
             }).catch(function (err) {
                 speedy.debugger('Register service worker error:', err);
@@ -362,19 +362,19 @@ var speedy = {
         if ('serviceWorker' in navigator) {
             navigator.serviceWorker.register(speedy.options.swUrl).then(function () {
                 
-                if (this.initializeState()) {
+                if (speedy.initializeState()) {
                     
-                    var isRegister = this.getCookie('speedy_registration');
+                    var isRegister = speedy.getCookie('speedy_registration');
                     if (!isRegister) {
                         var opt = document.getElementById("speedy-registration-notification");
                         if (opt) {
                             opt.classList ? opt.classList.add('opened') : opt.className += ' opened';
-                            this.setSubscriptionStat(['custom']);
-                            this.debugger('Speedy custom registration popup append.');
+                            speedy.setSubscriptionStat(['custom']);
+                            speedy.debugger('Speedy custom registration popup append.');
                         }
                     }
                     else if (isRegister == '1') {
-                        this.initRegistration();
+                        speedy.initRegistration();
                     }
                 }
             }).catch(function (err) {
