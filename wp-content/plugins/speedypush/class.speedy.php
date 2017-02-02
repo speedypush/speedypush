@@ -459,6 +459,7 @@ if (!class_exists('Speedy')) {
                 'debug' => Helpers::getSettings('sp_debugMode'),
                 'type' => Helpers::getSettings('sp_registrationType'),
                 'overlay' => Helpers::getSettings('sp_overlay'),
+                'overlayTime' => Helpers::getSettings('sp_overlayTime'),
                 'gaEvent' => Helpers::getSettings('sp_gaEvent'),
                 'allowTime' => Helpers::getSettings('sp_registrationAllowTime'),
                 'disallowTime' => Helpers::getSettings('sp_registrationDisallowTime'),

@@ -9,11 +9,12 @@ var speedy = {
         }
     },
     showOverlay: function () {
-
-        if (this.options.overlay == '1' && !this.getCookie('speedy_subsId')) {
+        
+        if (this.options.overlay == '1' && !this.getCookie('speedy_subsId') && !this.getCookie('speedy_overlay')) {
             this.debugger('showOverlay');
             jQuery('body').append('<div id="speedy-overlay"></div>');
-            setTimeout(function(){ speedy.removeOverlay(); }, 5000);
+            this.setCookie('speedy_overlay', 1);
+            setTimeout(function(){ speedy.removeOverlay(); }, this.options.overlayTime);
         }
     },
     removeOverlay: function () {
@@ -247,17 +248,6 @@ var speedy = {
             });
         });
     },
-    registerServiceWorker: function () {
-
-        if ('serviceWorker' in navigator) {
-            this.debugger('Service Worker is supported.');
-            navigator.serviceWorker.register(speedy.options.swUrl).then(function () {
-                return navigator.serviceWorker.ready;
-            }).catch(function (err) {
-                speedy.debugger('Register service worker error:', err);
-            });
-        }
-    },
     unregisterServiceWorker: function () {
 
         this.setCookie("speedy_registration", 0, -1);
@@ -351,30 +341,48 @@ var speedy = {
     initRegistration: function () {
 
         this.debugger('initRegistration');
-        if (this.initializeState()) {
-            this.showOverlay();
-            this.subscribe();
-            this.registerServiceWorker();
+        
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register(speedy.options.swUrl).then(function () {
+                
+                if (speedy.initializeState()) {
+                    speedy.showOverlay();
+                    speedy.subscribe();
+                }
+            }).catch(function (err) {
+                speedy.debugger('Register service worker error:', err);
+            });
+        } else {
+            this.debugger("Service worker not supported.");
         }
     },
     initCustomRegistration: function () {
 
         this.debugger('initCustomRegistration');
-        if (this.initializeState()) {
-            this.registerServiceWorker();
 
-            var isRegister = this.getCookie('speedy_registration');
-            if (!isRegister) {
-                var opt = document.getElementById("speedy-registration-notification");
-                if (opt) {
-                    opt.classList ? opt.classList.add('opened') : opt.className += ' opened';
-                    this.setSubscriptionStat(['custom']);
-                    this.debugger('Speedy custom registration popup append.');
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register(speedy.options.swUrl).then(function () {
+                
+                if (speedy.initializeState()) {
+                    
+                    var isRegister = speedy.getCookie('speedy_registration');
+                    if (!isRegister) {
+                        var opt = document.getElementById("speedy-registration-notification");
+                        if (opt) {
+                            opt.classList ? opt.classList.add('opened') : opt.className += ' opened';
+                            speedy.setSubscriptionStat(['custom']);
+                            speedy.debugger('Speedy custom registration popup append.');
+                        }
+                    }
+                    else if (isRegister == '1') {
+                        speedy.initRegistration();
+                    }
                 }
-            }
-            else if (isRegister == '1') {
-                this.initRegistration();
-            }
+            }).catch(function (err) {
+                speedy.debugger('Register service worker error:', err);
+            });
+        } else {
+            this.debugger("Service worker not supported.");
         }
     },
     initialize: function (type) {
