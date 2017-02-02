@@ -10,9 +10,10 @@ var speedy = {
     },
     showOverlay: function () {
 
-        if (this.options.overlay == '1') {
+        if (this.options.overlay == '1' && !this.getCookie('speedy_subsId')) {
             this.debugger('showOverlay');
             jQuery('body').append('<div id="speedy-overlay"></div>');
+            setTimeout(function(){ speedy.removeOverlay(); }, 5000);
         }
     },
     removeOverlay: function () {
@@ -73,6 +74,7 @@ var speedy = {
     sender: function (data) {
 
         this.debugger('sender', data);
+        this.removeOverlay();
         jQuery.post(this.options.ajaxUrl, data, function (result) {
             speedy.debugger(data.action, result);
             switch (data.action) {
@@ -277,9 +279,9 @@ var speedy = {
     allowButton: function () {
 
         this.debugger('speedy-registration-allow-button');
-        this.showOverlay();
         this.setSubscriptionStat(['custom-allow']);
         this.setCookie("speedy_registration", 1, this.options.allowTime);
+        this.showOverlay();
         this.subscribe();
         document.getElementById("speedy-registration-notification").remove();
     },
@@ -351,8 +353,8 @@ var speedy = {
         this.debugger('initRegistration');
         if (this.initializeState()) {
             this.showOverlay();
-            this.registerServiceWorker();
             this.subscribe();
+            this.registerServiceWorker();
         }
     },
     initCustomRegistration: function () {

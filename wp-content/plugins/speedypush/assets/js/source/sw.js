@@ -59,6 +59,10 @@ var speedySw = {
     }
 };
 
+self.addEventListener('install', function (event) {
+	event.waitUntil(self.skipWaiting());
+});
+
 self.addEventListener('push', function (event) {
 
     if (typeof speedy != 'undefined' && typeof speedy.options != 'undefined') {
