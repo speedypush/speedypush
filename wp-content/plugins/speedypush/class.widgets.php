@@ -26,7 +26,7 @@ if (!class_exists("Widgets")) {
         /**
          * Register Dashboard Widgets
          */
-        public function registerDashboardWidgets()
+        public static function registerDashboardWidgets()
         {
             wp_add_dashboard_widget('dashboard_widget', 'Speedy Push Statistic', array('Widgets', 'widgetStatistic'));
         }

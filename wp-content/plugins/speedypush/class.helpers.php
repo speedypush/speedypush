@@ -16,7 +16,7 @@ if (!class_exists("Helpers")) {
          * Obtain the path to the admin directory.
          * @return string
          */
-        function getAdminDir()
+        public static function getAdminDir()
         {
         	return str_replace(site_url('/'), ABSPATH, admin_url());
         }
