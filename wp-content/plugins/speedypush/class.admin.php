@@ -405,6 +405,9 @@ if (!class_exists("Admin")) {
 
                 unset($logs);
 
+                $button = '<button class="button showChart">' . __('Show Chart') . '</button>' .
+                        '<button class="button closeChart">' . __('Close Chart') . '</button>';
+
                 foreach ($pushes as $push) {
 
                     $data = (isset($logData[$push->id])) ? $logData[$push->id] : array();
@@ -427,7 +430,7 @@ if (!class_exists("Admin")) {
                         'Revenue' => ($stats['dates']) ? $stats['total']['Revenue'] : 0,
                         'CTR' => (($stats['dates']) ? $stats['total']['CTR'] : 0) . '%',
                         'SCR' => (($stats['dates']) ? $stats['total']['SCR'] : 0) . '%',
-                        'action' => ($stats['dates']) ? '<button class="button showChart">' . __('Show Chart') . '</button>' : '',
+                        'action' => ($stats['dates']) ? $button : '',
                         'dates' => ($stats['dates']) ? rawurlencode(json_encode($stats['dates'])) : '',
                         'stats' => ($stats['dates']) ? rawurlencode('[' . substr($data, 0, -1) . ']') : ''
                     );

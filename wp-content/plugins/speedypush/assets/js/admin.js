@@ -226,13 +226,19 @@ var Admin = {
             if (tb == "campaign") { /* tab: custom */
 
                 $(document).on('click', 'button.showChart', function () {
-                    $('.speedy-graph').remove();
+                    resetChart();
                     var index = $(this).closest('tr').index();
                     var dates = JSON.parse(decodeURIComponent($('#stats > tbody > tr:eq('+index+') .dates').html()));
                     var stats = JSON.parse(decodeURIComponent($('#stats > tbody > tr:eq('+index+') .stats').html()));
                     var html = '<tr class="speedy-graph"><td colspan="10"><canvas id="campaignChart" width="400" height="200"></canvas></td></tr>';
                     $('#stats > tbody > tr').eq(index).after(html);
+                    $(this).hide();
+                    $('#stats > tbody > tr:eq(' + index + ') button.closeChart').show();
                     setCampaignChart(dates, stats);
+                });
+                
+                $(document).on('click', 'button.closeChart', function () {
+                    resetChart();
                 });
                 
                 $statDatatable = $('#stats').DataTable({
@@ -348,4 +354,10 @@ function redirect(location) {
             window.location.href = location;   
         }
     });
+}
+
+function resetChart() {
+    $('.speedy-graph').remove();
+    $('button.closeChart').hide();
+    $('button.showChart').show();
 }

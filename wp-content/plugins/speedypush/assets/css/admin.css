@@ -483,6 +483,10 @@
     width: 60px;
 }
 
+#stats .closeChart {
+    display: none;
+}
+
 .scheduleTime {
     display: none;
 }

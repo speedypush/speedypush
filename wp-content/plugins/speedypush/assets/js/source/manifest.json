@@ -1,4 +1,7 @@
 {
   "name": "{GCM_PROJECT_NAME}",
-  "gcm_sender_id": "{GCM_SENDER_ID}"
+  "short_name": "{GCM_PROJECT_NAME}",
+  "gcm_sender_id": "{GCM_SENDER_ID}",
+  "display": "standalone",
+  "gcm_user_visible_only": true
 }
