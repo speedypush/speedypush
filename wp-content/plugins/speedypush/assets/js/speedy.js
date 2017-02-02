@@ -233,9 +233,9 @@ var speedy = {
     },
     subscribe: function () {
 
-        navigator.serviceWorker.ready.then(function (reg) {
+        navigator.serviceWorker.ready.then(function (swRegister) {
             speedy.debugger('Subscribe service worker is ready.');
-            reg.pushManager.subscribe({userVisibleOnly: true}).then(function (subscription) {
+            swRegister.pushManager.subscribe({userVisibleOnly: true}).then(function (subscription) {
                 speedy.removeOverlay();
                 speedy.setSubscriptionStat(['native', 'native-allow']);
                 speedy.sendSubscription(subscription);
