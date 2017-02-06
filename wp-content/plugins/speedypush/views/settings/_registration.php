@@ -82,36 +82,3 @@ $positionArray = array(
         </div>
     </div>
 </div>
-
-<script type="text/javascript">
-    jQuery(document).ready(function ($) {
-        $('#speedy-media-button').click(function (e) {
-            e.preventDefault();
-            var image = wp.media({
-                title: 'Upload Image',
-                multiple: false
-            }).open()
-                .on('select', function (e) {
-                    var uploaded_image = image.state().get('selection').first();
-                    var image_url = uploaded_image.toJSON().url;
-                    $('#image').val(image_url);
-                    $('#image_preview').attr('src', image_url);
-                });
-        });
-
-        $("#show-position").click(function () {
-            var elem = $("#speedy-registration-notification");
-            elem.removeAttr('class')
-                .addClass('speedy-registration-notification')
-                .addClass($("#sp_registration_position option:selected").val())
-                .show();
-        });
-        $("#sp_registration_position").change(function () {
-            var elem = $("#speedy-registration-notification");
-            elem.removeAttr('class')
-                .addClass('speedy-registration-notification')
-                .addClass($("#sp_registration_position option:selected").val())
-                .show();
-        });
-    });
-</script>
