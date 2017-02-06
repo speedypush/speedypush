@@ -8,9 +8,7 @@ var Admin = {
         var pg = Admin.pageName;
         var tb = Admin.tab;
 
-        if (pg == "speedy-plugin") {  /* page: speedy-plugin */
-
-        } else if (pg == "speedy-new") { /* page: speedy-new */
+        if (pg == "speedy-new") { /* page: speedy-new */
 
             if ($("#swal.notice-error").length) {
                 swal({
@@ -188,7 +186,7 @@ var Admin = {
                 ]
             });
 
-        } else if (pg == "speedy-subscribers") {
+        } else if (pg == "speedy-subscribers") { /* page: speedy-subscribers */
             
             $('#subscriptions').DataTable({
                 "processing": true,
@@ -300,6 +298,38 @@ var Admin = {
 
         } else if (pg == "speedy-settings") { /* page: speedy-settings */
 
+            $(document).ready(function ($) {
+                $('#speedy-media-button').click(function (e) {
+                    e.preventDefault();
+                    var image = wp.media({
+                        title: 'Upload Image',
+                        multiple: false
+                    }).open()
+                        .on('select', function (e) {
+                            var uploaded_image = image.state().get('selection').first();
+                            var image_url = uploaded_image.toJSON().url;
+                            $('#image').val(image_url);
+                            $('#image_preview').attr('src', image_url);
+                        });
+                });
+        
+                $("#show-position").click(function () {
+                    setRegistrationPosition();
+                    $("#speedy-registration-notification").removeAttr('class')
+                        .addClass('speedy-registration-notification')
+                        .addClass($("#sp_registration_position option:selected").val())
+                        .show();
+                });
+                
+                $("#sp_registration_position").change(function () {
+                    setRegistrationPosition();
+                    $("#speedy-registration-notification").removeAttr('class')
+                        .addClass('speedy-registration-notification')
+                        .addClass($("#sp_registration_position option:selected").val())
+                        .show();
+                });
+            });
+
         }
     },
     init: function () {
@@ -360,4 +390,18 @@ function resetChart() {
     $('.speedy-graph').remove();
     $('button.closeChart').hide();
     $('button.showChart').show();
+}
+
+function setRegistrationPosition() {
+    var title = $(".registration-tmp .sp_registration_title").val();
+    var description = $(".registration-tmp .sp_registration_description").val();
+    var allow = $(".registration-tmp .sp_registration_allow").val();
+    var disallow = $(".registration-tmp .sp_registration_disallow").val();
+    var image = $(".registration-tmp #image_preview").attr("src");
+    
+    $(".speedy-registration-notification .speedy-registration-notification-title").html(title);
+    $(".speedy-registration-notification .speedy-registration-notification-description").html(description);
+    $(".speedy-registration-notification .speedy-registration-allow-button").html(allow);
+    $(".speedy-registration-notification .speedy-registration-disallow-button").html(disallow);
+    $(".speedy-registration-notification .speedy-registration-notification-image-container img").attr("src", image);
 }
