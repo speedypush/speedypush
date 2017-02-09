@@ -1,3 +1,13 @@
+<?php if (Helpers::checkManifestJsonFile()) { ?>
+
+    <style>
+        .notice-error {
+            display: none;
+        }
+    </style>
+
+<?php } ?>
+
 <form action="options.php" method="POST">
     <?php settings_fields('sp_setting_gcm'); ?>
     <?php do_settings_sections('sp_setting_gcm'); ?>
