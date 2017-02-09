@@ -308,13 +308,14 @@ var Admin = {
                         .on('select', function (e) {
                             var uploaded_image = image.state().get('selection').first();
                             var image_url = uploaded_image.toJSON().url;
-                            $('#image').val(image_url);
                             $('#image_preview').attr('src', image_url);
+                            $('#image').val(image_url);
+                            setRegistrationPreview();
                         });
                 });
         
                 $("#show-position").click(function () {
-                    setRegistrationPosition();
+                    setRegistrationPreview();
                     $("#speedy-registration-notification").removeAttr('class')
                         .addClass('speedy-registration-notification')
                         .addClass($("#sp_registration_position option:selected").val())
@@ -322,11 +323,15 @@ var Admin = {
                 });
                 
                 $("#sp_registration_position").change(function () {
-                    setRegistrationPosition();
+                    setRegistrationPreview();
                     $("#speedy-registration-notification").removeAttr('class')
                         .addClass('speedy-registration-notification')
                         .addClass($("#sp_registration_position option:selected").val())
                         .show();
+                });
+                
+                $('body').on('change click keyup keydown', ".registration-tmp", function () {
+                    setRegistrationPreview();
                 });
             });
 
@@ -392,7 +397,7 @@ function resetChart() {
     $('button.showChart').show();
 }
 
-function setRegistrationPosition() {
+function setRegistrationPreview() {
     var title = $(".registration-tmp .sp_registration_title").val();
     var description = $(".registration-tmp .sp_registration_description").val();
     var allow = $(".registration-tmp .sp_registration_allow").val();
