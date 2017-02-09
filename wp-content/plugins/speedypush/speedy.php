@@ -2,10 +2,9 @@
 /**
  * @package speedypush
  *
- * /*
  * Plugin Name: Speedy Push
  * Plugin URI: http://speedypush.com/
- * Description: It is a conversion tool in order to increase conversion rate. (up-to-date)
+ * Description: Speedy Push is a browser notification plugin developed for Wordpress & Woocommerce.
  * Version: 1.0
  * Author: speedypush
  * Author URI: http://speedypush.com

@@ -341,6 +341,10 @@
     display: none;
 }
 
+.notice-error {
+    margin: 15px 0 5px 0;
+}
+
 #existing-pushes img {
     display: block;
     max-width: 50px;
