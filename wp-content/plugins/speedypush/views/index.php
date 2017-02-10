@@ -8,21 +8,22 @@
     <div class="tab-container">
         <p>
             Speedy Push is a browser notification plugin developed for Wordpress & Woocommerce. Wordpress site users 
-            who allow to notifications can receive web push notifications on desktop and mobile devices even when 
-            they are not using the your website or while their computer is off.
+            who allow notifications can receive web push notifications on desktop and mobile devices even when
+            they are not using their website or their computer is off.
         </p>
         <p>
             <h4>Key Features</h4>
             <ul>
-                <li>Send realtime or scheduled push notification.</li>
-                <li>Choose different type registration screen.</li>
-                <li>All subscriber IDs are saved in your database.</li>
-                <li>Create push notification so speedy about your old post.</li>
+                <li>Easy to use.</li>
+                <li>Send real time or scheduled push notification.</li>
+                <li>Choose different type registration screens.</li>
+                <li>All subscriber IDs saved in your database.</li>
+                <li>Create push notification so speedy about your old posts & products.</li>
                 <li>Preview push notification before you send notification to all your subscribers.</li>
                 <li>Analyze your success of push notifications on statistics screen with clear graphics.</li>
                 <li>Speedy Push fully integrated with Woocommerce.</li>
                 <li>Choose expire date for notification.</li>
-                <li>Unlimited push notification and unlimited subscriber.</li>
+                <li>Unlimited push notifications and unlimited subscribers.</li>
                 <li>Easy Google Analytics integration.</li>
             </ul>
             
