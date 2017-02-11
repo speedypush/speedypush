@@ -21,6 +21,7 @@
                 <li>Create push notification so speedy about your old posts & products.</li>
                 <li>Preview push notification before you send notification to all your subscribers.</li>
                 <li>Analyze your success of push notifications on statistics screen with clear graphics.</li>
+                <li>Widget for Statistics</li>
                 <li>Speedy Push fully integrated with Woocommerce.</li>
                 <li>Choose expire date for notification.</li>
                 <li>Unlimited push notifications and unlimited subscribers.</li>
