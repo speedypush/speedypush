@@ -28,7 +28,7 @@ if (!class_exists("Widgets")) {
          */
         public static function registerDashboardWidgets()
         {
-            wp_add_dashboard_widget('dashboard_widget', 'Speedy Push Statistic', array('Widgets', 'widgetStatistic'));
+            wp_add_dashboard_widget('dashboard_widget', 'Speedy Push Statistics', array('Widgets', 'widgetStatistic'));
         }
 
         /**
