@@ -81,8 +81,8 @@ if (!class_exists("Admin")) {
             add_menu_page('Speedy', 'Speedy', 'manage_options', 'speedy-plugin', array('Admin', 'pageWelcome'), 'dashicons-image-rotate', '45.2');
             add_submenu_page('speedy-plugin', 'New Push', 'New Push', 'manage_options', 'speedy-new', array('Admin', 'pageNewPush'));
             add_submenu_page('speedy-plugin', 'Pushes', 'Pushes', 'manage_options', 'speedy-pushes', array('Admin', 'pagePushes'));
-            add_submenu_page('speedy-plugin', 'Subscribers', 'Subscribers', 'manage_options', 'speedy-subscribers', array('Admin', 'pageSubscribers'));
             add_submenu_page('speedy-plugin', 'Statistics', 'Statistics', 'manage_options', 'speedy-statistics', array('Admin', 'pageStatistics'));
+            add_submenu_page('speedy-plugin', 'Subscribers', 'Subscribers', 'manage_options', 'speedy-subscribers', array('Admin', 'pageSubscribers'));
             add_submenu_page('speedy-plugin', 'Settings', 'Settings', 'manage_options', 'speedy-settings', array('Admin', 'pageSettings'));
         }
 
