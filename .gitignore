@@ -1,8 +1,9 @@
 *
 !.gitignore
+!wp-login.php
 !wp-admin
 !wp-admin/**
-!wp-includes/
+!wp-includes
 !wp-includes/media-template.php
 !wp-content
 !wp-content/plugins
