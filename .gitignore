@@ -1,5 +1,7 @@
 *
 !.gitignore
+!wp-admin
+!wp-admin/**
 !wp-content
 !wp-content/plugins
 !wp-content/plugins/speedypush
