@@ -10,53 +10,64 @@ $page_dir = 'newpush';
 $status = array_search($activeTab, array_keys($arrayPages));
 
 if (!empty($_POST)) {
-
-    global $wpdb;
-    $hours = $_POST['hours'];
-    $minutes = $_POST['minutes'];
-    $ttl = ($_POST['ttl'] > 0 && $_POST['ttl'] <= 360) ? $_POST['ttl'] : 360;
-    $createdAt = Helpers::getDateNow();
-    $scheduleTime = date('Y-m-d H:i:00', strtotime($createdAt . " +$hours hours +$minutes minutes"));
-    $status = ($scheduleTime > $createdAt) ? 2 : 1;
-    $table = $wpdb->prefix . 'speedy_pushes';
-
-    $query = "INSERT INTO $table (title, description, url, image, send_type, ttl, scheduled_at, updated_at, created_at, ip, status)
-                VALUES 
-              (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)";
-
-    $insert = $wpdb->query(
-        $wpdb->prepare(
-            $query,
-            $_POST['title'],
-            $_POST['description'],
-            $_POST['url'],
-            $_POST['image'],
-            (get_option('sp_pushSendingType') == '1' ? 1 : 0), // 0- non-payload / 1- payload
-            $ttl,
-            $scheduleTime,
-            $createdAt,
-            $createdAt,
-            Helpers::getIp(),
-            $status // 0- completed / 1- send in progress / 2- scheduled
-        )
-    );
-
-    $pushId = $wpdb->insert_id;
-
-    if ($_POST['sendTime'] == 'schedule' && $status == 2) {
-
-        $minutes = ($hours * 60) + $minutes;
-        Admin::sendSchedulePush($pushId, $minutes);
-
-        Admin::addMessage(__('Scheduled push campaign is successfully saved.'), 'noShow notice-success');
+    
+    if (get_option('sp_pushSendingType') == '1' && !extension_loaded('gmp')) {
+        
+        Admin::addMessage(
+            __('<p>Push notifications could not be sent via Payload.</p>
+                <p>Please install gmp package.</p>
+                <p><code>sudo apt-get install php5-gmp</code><p>or</p><code>apt-get install php7.0-gmp</code></p>'
+            ), 'noShow notice-error'
+        );
     } else {
-
-        if (get_option('sp_pushSendingType') == '1') {
-            Admin::sendPayloadPush($pushId, $ttl);
+        
+        global $wpdb;
+        $hours = $_POST['hours'];
+        $minutes = $_POST['minutes'];
+        $ttl = ($_POST['ttl'] > 0 && $_POST['ttl'] <= 360) ? $_POST['ttl'] : 360;
+        $createdAt = Helpers::getDateNow();
+        $scheduleTime = date('Y-m-d H:i:00', strtotime($createdAt . " +$hours hours +$minutes minutes"));
+        $status = ($scheduleTime > $createdAt) ? 2 : 1;
+        $table = $wpdb->prefix . 'speedy_pushes';
+    
+        $query = "INSERT INTO $table (title, description, url, image, send_type, ttl, scheduled_at, updated_at, created_at, ip, status)
+                    VALUES 
+                  (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)";
+    
+        $insert = $wpdb->query(
+            $wpdb->prepare(
+                $query,
+                $_POST['title'],
+                $_POST['description'],
+                $_POST['url'],
+                $_POST['image'],
+                (get_option('sp_pushSendingType') == '1' ? 1 : 0), // 0- non-payload / 1- payload
+                $ttl,
+                $scheduleTime,
+                $createdAt,
+                $createdAt,
+                Helpers::getIp(),
+                $status // 0- completed / 1- send in progress / 2- scheduled
+            )
+        );
+    
+        $pushId = $wpdb->insert_id;
+    
+        if ($_POST['sendTime'] == 'schedule' && $status == 2) {
+    
+            $minutes = ($hours * 60) + $minutes;
+            Admin::sendSchedulePush($pushId, $minutes);
+    
+            Admin::addMessage(__('Scheduled push campaign is successfully saved.'), 'noShow notice-success');
         } else {
-            Admin::sendPush($pushId);
+    
+            if (get_option('sp_pushSendingType') == '1') {
+                Admin::sendPayloadPush($pushId, $ttl);
+            } else {
+                Admin::sendPush($pushId);
+            }
+    
+            Admin::addMessage(__('All notifications sent successfully.'), 'noShow notice-success');
         }
-
-        Admin::addMessage(__('All notifications sent successfully.'), 'noShow notice-success');
     }
 }
