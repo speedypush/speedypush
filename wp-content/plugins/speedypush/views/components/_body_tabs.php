@@ -18,7 +18,7 @@
     <div class="tab-container">
         <?php
         if (isset($arrayPages[$activeTab])) {
-            require_once plugin_dir_path(__FILE__) . "../$page_dir/_$activeTab.php";
+            require_once SPEEDY_PLUGIN_DIR . "views/$page_dir/_$activeTab.php";
         }
         ?>
     </div>
