@@ -36,7 +36,7 @@ if (!class_exists("Widgets")) {
          */
         public static function widgetStatistic()
         {
-            require_once plugin_dir_path(__FILE__) . 'views/widgets/_chart_widget.php';
+            require_once SPEEDY_PLUGIN_DIR . 'views/widgets/_chart_widget.php';
         }
     }
 }

@@ -1,5 +1,5 @@
 <script>
-    $(document).ready(function () {
+    jQuery(document).ready(function () {
         Admin.pageName = '<?php echo @$_GET['page']; ?>';
         Admin.tab = '<?php echo(isset($activeTab) ? $activeTab : ''); ?>';
         Admin.startDate = '<?php echo(isset($_GET['start_date']) ? $_GET['start_date'] : ''); ?>';

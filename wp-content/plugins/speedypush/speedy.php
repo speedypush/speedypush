@@ -22,11 +22,11 @@ define('SPEEDY_VERSION', '1.0');
 define('WP_BASE_DIR', ABSPATH); // If you changed base path, you should change ABSPATH to your own!
 define('SPEEDY_PLUGIN_DIR', plugin_dir_path(__FILE__));
 
-require_once(SPEEDY_PLUGIN_DIR . 'class.helpers.php');
+require_once(SPEEDY_PLUGIN_DIR . 'classes/helpers.php');
 add_action('plugins_loaded', array('Helpers', 'loadTextDomain'));
 
 require_once(SPEEDY_PLUGIN_DIR . 'config.php');
-require_once(SPEEDY_PLUGIN_DIR . 'class.speedy.php');
+require_once(SPEEDY_PLUGIN_DIR . 'classes/speedy.php');
 
 if (class_exists("Speedy")) {
     Speedy::init();
@@ -34,14 +34,14 @@ if (class_exists("Speedy")) {
 }
 
 if (is_admin()) { // If admin is loged in administration panel
-    require_once(SPEEDY_PLUGIN_DIR . 'class.admin.php');
+    require_once(SPEEDY_PLUGIN_DIR . 'classes/admin.php');
     if (class_exists("Admin")) {
         register_activation_hook(__FILE__, array('Admin', 'pluginActivation'));
         register_deactivation_hook(__FILE__, array('Admin', 'pluginDeactivation'));
         add_action('init', array('Admin', 'init'));
     }
 
-    require_once(SPEEDY_PLUGIN_DIR . 'class.widgets.php');
+    require_once(SPEEDY_PLUGIN_DIR . 'classes/widgets.php');
     if (class_exists("Widgets")) {
         add_action('init', array('Widgets', 'init'));
     }

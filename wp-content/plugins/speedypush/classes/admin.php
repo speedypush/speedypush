@@ -23,6 +23,7 @@ if (!class_exists("Admin")) {
             add_action('admin_menu', array('Admin', 'speedyPluginMenu'));
             add_action('admin_init', array('Admin', 'registerSettings'));
             add_action('wp_ajax_ajaxAdmin', array('Admin', 'ajaxAdmin'));
+            add_action('wp_print_scripts', array('Admin', 'getScripts'));
 
             if (!Helpers::checkManifestJsonFile()) {
                 add_action('admin_notices', array('Admin', 'messageSettingsError'));
@@ -32,7 +33,7 @@ if (!class_exists("Admin")) {
         /**
          * Ajax admin direction method
          */
-        public function ajaxAdmin()
+        public static function ajaxAdmin()
         {
             global $sp;
             $startDate = date('Y-m-d', $sp['limit']['startDate']);
@@ -69,6 +70,29 @@ if (!class_exists("Admin")) {
             wp_die();
         }
 
+        public static function getScripts()
+        {
+            wp_enqueue_style('admin-css', SPEEDY_PLUGIN_URL . 'assets/css/admin.css', array(), SPEEDY_VERSION);
+            wp_enqueue_style('font-awesome-css', SPEEDY_PLUGIN_URL . 'assets/library/fontawesome/css/font-awesome.min.css', array(), SPEEDY_VERSION);
+            wp_enqueue_style('bootstrap-css', SPEEDY_PLUGIN_URL . 'assets/library/bootstrap/css/bootstrap.min.css', array(), SPEEDY_VERSION);
+            wp_enqueue_style('daterangepicker-css', SPEEDY_PLUGIN_URL . 'assets/library/daterangepicker/daterangepicker.css', array(), SPEEDY_VERSION);
+            wp_enqueue_style('dataTables-bootstrap-css', SPEEDY_PLUGIN_URL . 'assets/library/datatables/css/dataTables.bootstrap.min.css', array(), SPEEDY_VERSION);
+            wp_enqueue_style('sweetalert-css', SPEEDY_PLUGIN_URL . 'assets/library/sweetalert/sweetalert.css', array(), SPEEDY_VERSION);
+
+            wp_enqueue_script('jquery-3.1.1-js', SPEEDY_PLUGIN_URL . 'assets/library/jquery/jquery-3.1.1.min.js', array(), SPEEDY_VERSION);
+            wp_enqueue_script('bootstrap-js', SPEEDY_PLUGIN_URL . 'assets/library/bootstrap/js/bootstrap.min.js', array(), SPEEDY_VERSION);
+            wp_enqueue_script('chart-js', SPEEDY_PLUGIN_URL . 'assets/library/chartjs/Chart.min.js', array(), SPEEDY_VERSION);
+            wp_enqueue_script('moment-js', SPEEDY_PLUGIN_URL . 'assets/library/momentjs/moment.min.js', array(), SPEEDY_VERSION);
+            wp_enqueue_script('daterangepicker-js', SPEEDY_PLUGIN_URL . 'assets/library/daterangepicker/daterangepicker.js', array(), SPEEDY_VERSION);
+            wp_enqueue_script('dataTables-js', SPEEDY_PLUGIN_URL . 'assets/library/datatables/js/jquery.dataTables.min.js', array(), SPEEDY_VERSION);
+            wp_enqueue_script('dataTables-bootstrap-js', SPEEDY_PLUGIN_URL . 'assets/library/datatables/js/dataTables.bootstrap.min.js', array(), SPEEDY_VERSION);
+            wp_enqueue_script('validate-js', SPEEDY_PLUGIN_URL . 'assets/library/validate/jquery.validate.min.js', array(), SPEEDY_VERSION);
+            wp_enqueue_script('maskedinput-js', SPEEDY_PLUGIN_URL . 'assets/library/maskedinput/jquery.maskedinput.js', array(), SPEEDY_VERSION);
+            wp_enqueue_script('limit-js', SPEEDY_PLUGIN_URL . 'assets/library/limitjs/jQuery.limit.js', array(), SPEEDY_VERSION);
+            wp_enqueue_script('sweetalert-js', SPEEDY_PLUGIN_URL . 'assets/library/sweetalert/sweetalert.min.js', array(), SPEEDY_VERSION);
+            wp_enqueue_script('admin-js', SPEEDY_PLUGIN_URL . 'assets/js/admin.js', array(), SPEEDY_VERSION);
+        }
+
         /**
          * Add menu list to panel
          */
@@ -89,11 +113,10 @@ if (!class_exists("Admin")) {
         /**
          * Welcome page
          */
-        public function pageWelcome()
+        public static function pageWelcome()
         {
-            $path = plugin_dir_path(__FILE__) . 'views/';
+            $path = SPEEDY_PLUGIN_DIR . 'views/';
 
-            require_once $path . 'components/_header.php';
             require_once $path . 'index.php';
             require_once $path . 'components/_footer.php';
         }
@@ -101,16 +124,15 @@ if (!class_exists("Admin")) {
         /**
          * New push page
          */
-        public function pageNewPush()
+        public static function pageNewPush()
         {
             update_option('thumbnail_size_w', 160);
             update_option('thumbnail_size_h', 160);
             update_option('thumbnail_crop', 1);
             wp_enqueue_media();
 
-            $path = plugin_dir_path(__FILE__) . 'views/';
+            $path = SPEEDY_PLUGIN_DIR . 'views/';
 
-            require_once $path . 'components/_header.php';
             require_once $path . 'newpush.php';
             require_once $path . 'components/_body_tabs.php';
             require_once $path . 'components/_footer.php';
@@ -118,42 +140,13 @@ if (!class_exists("Admin")) {
         }
 
         /**
-         * Settings page
-         */
-        public function pageSettings()
-        {
-            wp_enqueue_media();
-
-            $path = plugin_dir_path(__FILE__) . 'views/';
-
-            require_once $path . 'components/_header.php';
-            require_once $path . 'settings.php';
-            require_once $path . 'components/_body_tabs.php';
-            require_once $path . 'components/_footer.php';
-        }
-
-        /**
          * Pushes page (Existing pushes)
          */
-        public function pagePushes()
+        public static function pagePushes()
         {
-            $path = plugin_dir_path(__FILE__) . 'views/';
+            $path = SPEEDY_PLUGIN_DIR . 'views/';
 
-            require_once $path . 'components/_header.php';
             require_once $path . 'pushes.php';
-            require_once $path . 'components/_body_tabs.php';
-            require_once $path . 'components/_footer.php';
-        }
-
-        /**
-         * Subscribers page
-         */
-        public function pageSubscribers()
-        {
-            $path = plugin_dir_path(__FILE__) . 'views/';
-
-            require_once $path . 'components/_header.php';
-            require_once $path . 'subscribers.php';
             require_once $path . 'components/_body_tabs.php';
             require_once $path . 'components/_footer.php';
         }
@@ -161,12 +154,37 @@ if (!class_exists("Admin")) {
         /**
          * Statistics page
          */
-        public function pageStatistics()
+        public static function pageStatistics()
         {
-            $path = plugin_dir_path(__FILE__) . 'views/';
+            $path = SPEEDY_PLUGIN_DIR . 'views/';
 
-            require_once $path . 'components/_header.php';
             require_once $path . 'statistics.php';
+            require_once $path . 'components/_body_tabs.php';
+            require_once $path . 'components/_footer.php';
+        }
+
+        /**
+         * Subscribers page
+         */
+        public static function pageSubscribers()
+        {
+            $path = SPEEDY_PLUGIN_DIR . 'views/';
+
+            require_once $path . 'subscribers.php';
+            require_once $path . 'components/_body_tabs.php';
+            require_once $path . 'components/_footer.php';
+        }
+
+        /**
+         * Settings page
+         */
+        public static function pageSettings()
+        {
+            wp_enqueue_media();
+
+            $path = SPEEDY_PLUGIN_DIR . 'views/';
+
+            require_once $path . 'settings.php';
             require_once $path . 'components/_body_tabs.php';
             require_once $path . 'components/_footer.php';
         }
