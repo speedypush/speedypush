@@ -1,0 +1,421 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title>Speedy Push - Documentation</title>
+    <meta content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" name="viewport">
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.4.0/css/font-awesome.min.css">
+    <link rel="stylesheet" href="https://code.ionicframework.com/ionicons/2.0.1/css/ionicons.min.css">
+    <link rel="stylesheet" href="css/lte.min.css">
+    <link rel="stylesheet" href="css/skins.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <!--[if lt IE 9]>
+    <script src="https://oss.maxcdn.com/html5shiv/3.7.3/html5shiv.min.js"></script>
+    <script src="https://oss.maxcdn.com/respond/1.4.2/respond.min.js"></script>
+    <![endif]-->
+
+    <script src="js/jQuery-2.1.4.min.js"></script>
+    <script src="js/bootstrap.min.js"></script>
+    <script src="js/app.min.js"></script>
+    <script src="js/jquery.slimscroll.min.js"></script>
+    <script src="js/docs.js"></script>
+</head>
+<body class="skin-blue fixed" data-spy="scroll" data-target="#scrollspy">
+
+    <div class="wrapper">
+
+        <header class="main-header">
+            <a href="#" class="logo">
+                <span class="logo-mini"><b>ToC</b></span>
+                <span class="logo-lg"><b>Table of Contents</b></span>
+            </a>
+
+            <nav class="navbar navbar-static-top" role="navigation">
+                <a href="#" class="sidebar-toggle" data-toggle="offcanvas" role="button">
+                    <span class="sr-only">Toggle navigation</span>
+                </a>
+
+                <div class="navbar-custom-menu">
+                    <ul class="nav navbar-nav">
+                        <li><a href="https://speedypush.com/wp-admin">Demo Panel</a></li>
+                        <li><a href="https://speedypush.com/">Demo Site</a></li>
+                        <li><a href="http://codecanyon.net/item/speedy-push-wordpress-notification-plugin/19453745?ref=speedypush">Buy Speedy Push</a></li>
+                    </ul>
+                </div>
+            </nav>
+        </header>
+
+        <aside class="main-sidebar">
+            <div class="slimScrollDiv" style="position: relative; overflow: hidden; width: auto; height: 642px;">
+                <div class="sidebar" id="scrollspy" style="height: 642px; overflow: hidden; width: auto;">
+
+                    <ul class="nav sidebar-menu">
+                        <li class="active">
+                            <a href="#quickstart"><i class="fa fa-circle-o"></i> Quick Start</a>
+                        </li>
+                        <li><a href="#installation"><i class="fa fa-circle-o"></i> Installation</a>
+                        <li><a href="#settings"><i class="fa fa-circle-o"></i> Settings</a>
+                        <li><a href="#createpush"><i class="fa fa-circle-o"></i> Create Push</a>
+                        <li><a href="#pushes"><i class="fa fa-circle-o"></i> Pushes</a>
+                        <li><a href="#statistics"><i class="fa fa-circle-o"></i> Statistics</a>
+                        <li><a href="#subscribers"><i class="fa fa-circle-o"></i> Subscribers</a>
+                        <li><a href="#changelog"><i class="fa fa-circle-o"></i> Changelog</a>
+                    </ul>
+                </div>
+
+                <div class="slimScrollBar"
+                     style="background: rgba(0, 0, 0, 0.2); width: 3px; position: absolute; top: 0px; opacity: 0.4; display: block; border-radius: 7px; z-index: 99; right: 1px; height: 498.988px;"></div>
+                <div class="slimScrollRail"
+                     style="width: 3px; height: 100%; position: absolute; top: 0px; display: none; border-radius: 7px; background: rgb(51, 51, 51); opacity: 0.2; z-index: 90; right: 1px;"></div>
+            </div>
+        </aside>
+
+        <div class="content-wrapper" style="min-height: 700px;">
+            <div class="content-header">
+                <h1>
+                    Speedy Push Documentation
+                    <small>Current version 1.0.0</small>
+                </h1>
+            </div>
+
+            <div class="content body">
+
+                <section id="quickstart">
+                    <h2 class="page-header" style="margin-top: 20px; padding-top: 0;">
+                        <a href="#quickstart">Quick Start</a>
+                    </h2>
+                    <iframe width="672" height="378" src="https://www.youtube.com/embed/aUAnbmmVulk" frameborder="0" allowfullscreen></iframe>
+                </section>
+
+                <!-- ********************* -->
+
+                <section id="installation">
+                    <h2 class="page-header">
+                        <a href="#installation">Installation</a>
+                    </h2>
+                    <p class="lead"></p>
+                    <h4>Requirements:</h4>
+                    <ol>
+                        <li>SSL Certificate</li>
+                        <li>GMP PHP Extension <small><em>(<u>Optional</u>: if Payload is selected for sending type)</em></small></li>
+                    </ol>
+
+                    <h4>Install:</h4>
+                    <ol>
+                        <li>Upload speedypush zip file under <strong>Add New</strong> plugin menu on Wordpress admin panel.</li>
+                        <li>Create <a href="https://console.firebase.google.com" target="_blank">Firebase</a> account and project.</li>
+                        <li>Add Firebase settings under Speedy Push plugin menu.</li>
+                        <em>(For more details watch the video.)</em>
+                    </ol>
+                </section>
+
+                <!-- ********************* -->
+
+                <section id="settings">
+                    <h2 class="page-header"><a href="#settings">Settings</a></h2>
+                    <div class="item-block">
+                        <p>
+                            You can make settings about your push notifications, registration screen and
+                            GCM settings for webpush integration.
+                        </p>
+
+                        <h4>General Settings:</h4>
+                        <p>
+                            In general settings, you can choose type of registration screen for subscribers,
+                            push send method, overlay mode, debug mode, panel help messages and cookie time
+                            of registration screen.
+                        </p>
+
+                        <img src="images/s_11.png" alt="general settings"/>
+
+                        <p style="margin-top: 15px;">
+                            Registration screen​ is important for get a permission from subscribers.
+                            If you choose native registration screen, your visitors will be seen Google's
+                            default registration screen.
+                        </p>
+
+                        <img src="images/s_12.png" alt="native registration"/>
+
+                        <div style="margin-left: 195px"><small><em>(Native registration screen)</em></small></div>
+
+                        <p style="margin-top: 15px;">
+                            If you choose custom your visitors, first of all will be seen a custom screen
+                            which created by you. If user click to OK button, after than will seen Google's
+                            default registration screen.
+                        </p>
+
+                        <img src="images/s_13.png" alt="custom registration"/>
+
+                        <div style="margin-left: 125px"><small><em>(Custom registration screen)</em></small></div>
+
+                        <p style="margin-top: 15px;">
+                            To use custom registration screen is not required but it helps to
+                            increasing your conversion rate.
+                        </p>
+
+                        <p>
+                            In ​"push sending type" ​you have two choices how can you send push notifications to
+                            your subscribers. These are; ​payload ​and ​simple method​. Simple method is classic
+                            way to send push notification. This method is faster than payload but it is not
+                            successful and security for delivery more than payload. Payload needs to HTTPS
+                            certificate and Google Chrome 50+ version. For extra information, read
+                            <a href="https://developers.google.com/web/updates/2016/03/web-push-encryption" target="_blank">Google payload push notification</a>
+                            document. With ​overlay​, you can show black screen behind of the registration screen.
+                            User can focus on the registration screen.
+                        </p>
+
+                        <p>
+                            When ​debug mode​ is open, when you create campaign or click to button you can see
+                            console log. You can understand do you have any problem or is your system works very well.
+                        </p>
+
+                        <p>
+                            In the same time, if help messages are disturb you while using panel, you can make
+                            disabled all of them with "Panel Help Messages" settings.
+                        </p>
+
+                        <p>
+                            With these settings, you can define of cookie time of registration screens.
+                            For example you wrote 365 on first box and 2 on second box. When you click
+                            to registration screen as disallow button, You will this screen after than 2 days.
+                            If you click as a allow to registration screen you can see again this screen
+                            after than 365 days.
+                        </p>
+
+                        <img src="images/s_14.png" alt="registration settings"/>
+
+                        <p style="margin-top: 15px;">
+                            <strong>Be careful!</strong> This time settings only work with custom registration screen.
+                            You cannot change time to show again of native registration screen. If user
+                            click to native screen as allow or disallow it won't be never see again this screen.
+                        </p>
+
+                        <h4>Custom Registration:</h4>
+
+                        <img src="images/s_15.png" alt="registration screen"/>
+
+                        <p style="margin-top: 15px;">
+                            In custom registration step, you can edit your custom registration screen.
+                            You can edit only texts with all of languages and add an image. After than you can
+                            change position of this screen on the page.Temporarily you cannot edit design.
+                            In next releases, you can change design and you will see ready registration screen templates.
+                            Finally, you can see preview this screen with click to <strong>"Show Preview"</strong> button.
+                        </p>
+
+                        <img src="images/s_16.png" alt="registration screen show"/>
+
+                        <h4>Firebase Integration Settings:</h4>
+                        <p>
+                            Google Chrome Browser uses Google's Cloud Messaging Service for sending push notifications.
+                            To be able to send and receive notifications via Google Chrome, we need to obtain a
+                            Google Server API Key and Google Project Number. For this step, you will find extra
+                            information about integration documentation.
+                        </p>
+
+                        <img src="images/s_17.png" alt="firebase settings"/>
+
+                    </div>
+
+                </section>
+
+                <!-- ********************* -->
+
+                <section id="createpush">
+                    <h2 class="page-header"><a href="#createpush">Create Push</a></h2>
+                    <div class="item-block">
+                        <p>
+                            In speedy push, you can create two types of push notification.
+                            First one is typical push notification which you can write your title
+                            and content of notification and give target URL. Second one is very special
+                            and speedy push notification which you can create via your existing posts or
+                            products automatically.
+                        </p>
+
+                        <img src="images/s_01.png" alt="create push"/>
+
+                        <h4>Steps:</h4>
+                        <ol>
+                            <li>Click Speedy on WordPress main menu</li>
+                            <li>Click New Push</li>
+                            <li>On the design screen, compose push content (title, description and url are required but image not)</li>
+                            <li>When you fill in the content, you can see a preview of push notification on the right side</li>
+                            <li>After then you can choose <strong>​send now</strong>​ or <strong>​send on​</strong> mode</li>
+                            <li>You can choose <strong>​time to live</strong> of your push notification</li>
+                            <li>Finally, click <strong>​Send Push</strong></li>
+                        </ol>
+
+                        <p>
+                            If you send push notification with ​<strong>send now​</strong> mode, your notification will be sent
+                            to your subscribers in a few minutes. If you choose <strong>​send on</strong> mode, you can send
+                            at scheduled time.
+                        </p>
+
+                        <p>
+                            At the same time, you can create speedy push notification with your existing posts.
+                            Click ​<strong>"Existing Posts & Products"</strong>​ to create push notification
+                            with your existing post like in screen shot.
+                        </p>
+
+                        <img src="images/s_02.png" alt="existing posts"/>
+
+                        <p style="margin-top: 15px;">
+                            On this tab, you will see a list of your existing posts with create push button.
+                            When you choose a post and click <strong>"Create Push"</strong> ​button, you will
+                            see your content as a push notification preview.
+                        </p>
+
+                        <img src="images/s_03.png" alt="existing push"/>
+
+                        <p style="margin-top: 15px;">
+                            If you want to change something you can edit your push notification like title, URL, description
+                            or image. You can change ​push <strong>time to live</strong> ​or ​<strong>send time</strong>.
+                        </p>
+
+                        <strong>
+                            Finally, you can follow your statistics of push notifications on statistics page.
+                        </strong>
+                        <ol>
+                            <li>
+                                <strong>Push time to live:</strong> ​Time to live stands for the maximum time between the push
+                                is sent and a user receives it. It is useful when the content is a time limited offer.
+                            </li>
+                            <li>
+                                <strong>Send On Mode:</strong> Send on mode is to send push at scheduled time.
+                            </li>
+                        </ol>
+                    </div>
+                </section>
+
+                <!-- ********************* -->
+
+                <section id="pushes">
+                    <h2 class="page-header"><a href="#pushes">Pushes</a></h2>
+                    <div class="item-block">
+                        <p>
+                            In Pushes page, a user can see status of created push notifications. When the user
+                            sends a notification with the send now option, push notification will be sent to
+                            subscribers but it may take some time to deliver to all users. This time depends on
+                            the number of subscribers. It generally takes only a few minutes. During sending process,
+                            web push will be seen in <strong>​processing</strong> ​tab.
+                        </p>
+
+                        <p>
+                            When sending process ends, it will be seen in completed tab. All previous and
+                            newly completed pushes will be under the​ <strong>completed​</strong> tab.
+                        </p>
+
+                        <p>
+                            If the user sends a push notification with <strong>​send on</strong>​ option, this push
+                            notification will be on ​<strong>scheduled​</strong> tab until push is sent.
+                        </p>
+
+                        <img src="images/s_04.png" alt="pushes"/>
+
+                        <p style="margin-top: 15px;">
+                            On this table, you will see all information about your push notification like create date,
+                            title, push id, description and URL.
+                        </p>
+
+                        <p>
+                            If you have a lot of push notification content, you can use search bar to find
+                            your push notification.
+                        </p>
+                    </div>
+                </section>
+
+                <!-- ********************* -->
+
+                <section id="statistics">
+                    <h2 class="page-header"><a href="#statistics">Statistics</a></h2>
+                    <div class="item-block">
+                        <p>
+                            On ​<strong>statistic</strong> ​page, you can analyze your campaigns and permission statistics.
+                            On first tab, you can see statistics which are impression, click, engage, sales,
+                            revenue, CTR and SCR of each campaigns. At the e​nd of the this document, you will
+                            find extra information about all statistics types.
+                        </p>
+
+                        <img src="images/s_05.png" alt="statistics"/>
+
+                        <p style="margin-top: 15px;">
+                            When you click one of the ​<strong>show graph​</strong> buttons, you will see a graphic about campaign.
+                        </p>
+
+                        <img src="images/s_06.png" alt="graph​"/>
+
+                        <p style="margin-top: 15px;">
+                            In​ the ​<strong>registration stats​</strong>​ tab, you can find statistics about your subscribed users on a graphic.
+                        </p>
+
+                        <img src="images/s_07.png" alt="registration stats​"/>
+
+                        <p style="margin-top: 15px;">
+                            In this graph, you can see how many people see your custom registration screen or native
+                            registration screen and how many people allow you to push notifications. Under the graph,
+                            there is a table about <strong>conversion rates</strong>​ of registration screens.
+                        </p>
+
+                        <img src="images/s_08.png" alt="conversion rates​"/>
+
+                        <p style="margin-top: 15px;">
+                            On the last tab, ​<strong>total stats</strong>​​ about your campaigns, like how many impression, click,
+                            engage, sales, etc. you have, are given. This graphic shows the last 90 days as a default.
+                            You can change this period by using date picker.
+                        </p>
+
+                        <img src="images/s_09.png" alt="total stats​"/>
+
+                        <h4>Log Types:</h4>
+                        <ul>
+                            <li><strong>Impression</strong>:​ ​Total number of sent push notifications.</li>
+                            <li><strong>Engage</strong>:​ ​Total number of page visit that push notification has.</li>
+                            <li><strong>Sales</strong>:​ ​Total number of sales that push notification has.</li>
+                            <li><strong>Revenue</strong>:​ Total amount you earned by push notifications.</li>
+                            <li><strong>CTR</strong>:​ ​Click through rate of push notifications.</li>
+                            <li><strong>SCR</strong>:​ ​Sales conversion rate of push notifications</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <!-- ********************* -->
+
+                <section id="subscribers">
+                    <h2 class="page-header"><a href="#subscribers">Subscribers</a></h2>
+                    <div class="item-block">
+                        <p>
+                            On ​subscribers ​page, you can see token of subscribers whether they are active or passive.
+                            While you can send push notification to active users, you cannot send push notification
+                            to passive users. An the same time, you can set your subscribers as an active or passive
+                            subscriber via clicking active/passive button.
+                        </p>
+
+                        <img src="images/s_10.png" alt="total stats​"/>
+                    </div>
+                </section>
+
+                <!-- ********************* -->
+
+                <section id="changelog" style="margin-bottom: 20px;">
+                    <h2 class="page-header"><a href="#changelog">Changelog</a></h2>
+
+                    <h4>15/02/2017 - v1.0.0</h4>
+                    - Initial release
+                </section>
+
+            </div>
+        </div>
+
+        <footer class="main-footer">
+            Copyright © 2017 <strong>Speedy Push</strong>. All rights reserved.
+        </footer>
+
+        <div style="position: fixed; bottom: 20px; right: 25px; width: 40px; height: 40px; color: rgb(238, 238, 238); line-height: 40px; text-align: center; background-color: rgb(34, 45, 50); cursor: pointer; border-radius: 5px; z-index: 99999; opacity: 0.7; display: none;">
+            <i class="fa fa-chevron-up"></i>
+        </div>
+    
+    </div>
+
+</body>
+</html>
