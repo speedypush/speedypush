@@ -478,7 +478,7 @@ if (!class_exists('Speedy')) {
         public function addHeader()
         {
             if (get_option('sp_gcm_project_name') && get_option('sp_gcm_sender_id')) {
-                $path = plugins_url('assets/js/', __FILE__);
+                $path = SPEEDY_PLUGIN_URL . 'assets/js/';
                 echo '<link rel="manifest" href="' . $path . 'manifest.json">';
             }
         }
