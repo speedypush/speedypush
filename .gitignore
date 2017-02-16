@@ -1,5 +1,7 @@
 *
 !.gitignore
+!docs
+!docs/**
 !wp-login.php
 !wp-admin
 !wp-admin/**
