@@ -2,7 +2,7 @@
 
 //update settings after saved
 if (@$_GET['settings-updated']) {
-    Admin::checkManifestJson();
+    Admin::updateManifestJson();
 }
 
 if (get_option('sp_registrationType') == '2') {
