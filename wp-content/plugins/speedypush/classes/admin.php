@@ -758,17 +758,12 @@ if (!class_exists("Admin")) {
         }
 
         /**
-         * Control manifest.json file
+         * Update manifest.json file
          */
-        public static function checkManifestJson()
+        public static function updateManifestJson()
         {
-            $manifest = Helpers::getManifestJsonFile();
-            if ((!$manifest || !isset($manifest['name']) || !isset($manifest['gcm_sender_id'])) ||
-                ($manifest && ($manifest['name'] != get_option('sp_gcm_project_name') || $manifest['gcm_sender_id'] != get_option('sp_gcm_sender_id')))
-            ) {
-                self::createSwFile();
-                self::createManifestJson();
-            }
+            self::createSwFile();
+            self::createManifestJson();
         }
 
         /**
