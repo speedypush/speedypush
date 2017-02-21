@@ -3,7 +3,7 @@
 $push = array(
     'title' => '',
     'description' => '',
-    'url' => '',
+    'url' => site_url(),
     'src' => SPEEDY_PLUGIN_URL . 'assets/images/default-80-white.png',
     'previewTitle' => __('Title'),
     'previewDesc' => __('Description'),
@@ -22,7 +22,18 @@ if (!empty($_GET['id'])) {
     }
 }
 
+if (!isset($_COOKIE['speedy_subsId'])) {
+
 ?>
+
+<div class="bs-callout bs-callout-warning speedy-extra-info">
+    <h4><?php _e('Firstly, you should subscribe via registration screen to get notifications.'); ?></h4>
+</div>
+
+<?php
+}
+?>
+
 
 <form id="bulkPushForm" method="POST">
     <div class="bulk-push-wr">
