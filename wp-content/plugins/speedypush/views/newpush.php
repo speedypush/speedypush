@@ -9,6 +9,9 @@ $page_link = 'speedy-new';
 $page_dir = 'newpush';
 $status = array_search($activeTab, array_keys($arrayPages));
 
+$url = '<a href="' . site_url() . '">' . __('registration screen') . '</a>';
+$message = sprintf(__('Firstly, you should subscribe via %s to get notifications!'), $url);
+
 if (!empty($_POST)) {
     
     if (get_option('sp_pushSendingType') == '1' && !extension_loaded('gmp')) {

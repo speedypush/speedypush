@@ -1,7 +1,7 @@
 <?php if (!isset($_COOKIE['speedy_subsId'])) { ?>
 
-<div class="bs-callout bs-callout-warning speedy-extra-info">
-    <h4><?php _e('Firstly, you should subscribe via registration screen to get notifications.'); ?></h4>
+<div class="bs-callout bs-callout-danger speedy-extra-info">
+    <h4><?php _e($message); ?></h4>
 </div>
 
 <?php } ?>
