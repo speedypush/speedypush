@@ -21,6 +21,24 @@ if (!class_exists("Helpers")) {
         	return str_replace(site_url('/'), ABSPATH, admin_url());
         }
 
+        
+        /**
+         * Check is plugin page or not
+         * @return boolean
+         */
+        public static function isPluginPage()
+        {
+            $status = false;
+            $pages = array('speedy-plugin', 'speedy-new', 'speedy-pushes', 'speedy-statistics', 'speedy-subscribers', 'speedy-settings');
+            $page = (isset($_GET['page'])) ? $_GET['page'] : null;
+            
+            if (in_array($page, $pages)) {
+                $status = true;
+            }
+            
+            return $status;
+        }
+
         /**
          * Get manifest.json content
          * @return array|bool|mixed|object
