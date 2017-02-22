@@ -9,7 +9,7 @@ if (!class_exists("Helpers")) {
          */
         public static function loadTextDomain()
         {
-            load_plugin_textdomain('speedypush', false, dirname(plugin_basename(__FILE__)) . '/lang/');
+            load_plugin_textdomain('speedypush', false, SPEEDY_PLUGIN_DIR . 'lang/');
         }
         
         /**
