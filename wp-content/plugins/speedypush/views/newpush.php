@@ -8,6 +8,7 @@ $page_title = __('New Push');
 $page_link = 'speedy-new';
 $page_dir = 'newpush';
 $status = array_search($activeTab, array_keys($arrayPages));
+Speedy::addHeader();
 
 if (!empty($_POST)) {
     
@@ -24,7 +25,7 @@ if (!empty($_POST)) {
         global $wpdb;
         $hours = $_POST['hours'];
         $minutes = $_POST['minutes'];
-        $ttl = ($_POST['ttl'] > 0 && $_POST['ttl'] <= 360) ? $_POST['ttl'] : 360;
+        $ttl = (isset($_POST['ttl']) && $_POST['ttl'] > 0 && $_POST['ttl'] <= 360) ? $_POST['ttl'] : 360;
         $createdAt = Helpers::getDateNow();
         $scheduleTime = date('Y-m-d H:i:00', strtotime($createdAt . " +$hours hours +$minutes minutes"));
         $status = ($scheduleTime > $createdAt) ? 2 : 1;

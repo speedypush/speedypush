@@ -455,6 +455,7 @@ if (!class_exists('Speedy')) {
                 'ajaxUrl' => admin_url('admin-ajax.php'),
                 'swUrl' => site_url('/') . 'sw.js',
                 'isPanel' => (is_admin()) ? 1 : 0,
+                'isTest' => 0,
                 'isLoad' => (Helpers::checkManifestJsonFile()) ? 1 : 0,
                 'debug' => Helpers::getSettings('sp_debugMode'),
                 'type' => Helpers::getSettings('sp_registrationType'),
@@ -475,7 +476,7 @@ if (!class_exists('Speedy')) {
         /**
          * Add manifest.json file to header
          */
-        public function addHeader()
+        public static function addHeader()
         {
             if (get_option('sp_gcm_project_name') && get_option('sp_gcm_sender_id')) {
                 $path = SPEEDY_PLUGIN_URL . 'assets/js/';

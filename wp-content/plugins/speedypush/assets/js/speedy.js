@@ -389,7 +389,8 @@ var speedy = {
         //Firstly init
         this.debugger('Speedy Version: ' + this.options.version);
 
-        if (this.options.isPanel != '1' && this.options.isLoad == '1' && this.checkBrowser('Chrome')) {
+        if ((this.options.isPanel != '1' || this.options.isTest == '1') &&
+            this.options.isLoad == '1' && this.checkBrowser('Chrome')) {
 
             var isExpire = true;
 
@@ -413,7 +414,9 @@ var speedy = {
                 }
             }
 
-            this.initStats();
+            if (this.options.isTest == '0') {
+                this.initStats();
+            }
         }
     }
 };

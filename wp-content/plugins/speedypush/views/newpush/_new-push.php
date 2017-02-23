@@ -48,7 +48,8 @@ if (!empty($_GET['id'])) {
                     <div class="input-box">
                         <div class="label"><?php _e('Description'); ?></div>
                         <textarea id="bulkDescription" name="description" placeholder="Description" minlength="5"
-                                  maxlength="100" class="large desc" required><?php echo $push['description']; ?></textarea>
+                                  maxlength="100" class="large desc"
+                                  required><?php echo $push['description']; ?></textarea>
                         <span id="bulkDescriptionLimit" class="limit"></span>
                     </div>
                     <div class="input-box">
@@ -81,7 +82,8 @@ if (!empty($_GET['id'])) {
                                 <?php _e('Send push after'); ?>
                                 <input type="number" name="hours" min="0"
                                        max="<?php echo(get_option('sp_pushSendingType') == "1" ? '119' : '23'); ?>"
-                                       class="xSmall hours" value="0" minlength="1" maxlength="3" required/> <?php _e('hour(s)'); ?>
+                                       class="xSmall hours" value="0" minlength="1" maxlength="3"
+                                       required/> <?php _e('hour(s)'); ?>
                                 <input type="number" name="minutes" min="0" max="59" class="xSmall minutes" value="0"
                                        minlength="1" maxlength="2" required/>
                                 <?php _e('minute(s)'); ?>.
@@ -92,8 +94,10 @@ if (!empty($_GET['id'])) {
                         <?php Helpers::showInfo(__('Time to live stands for the maximum time between the push is sent and a user received it. It is useful when the content is a time limited offer.')); ?>
                         <?php _e('Push time to live'); ?>
                         <label class="input-box">
-                            <input type="number" name="ttl" min="1" max="360" class="xSmall" value="360" minlength="1" maxlength="3"
-                                <?php echo(get_option('sp_pushSendingType') != "1" ? 'disabled' : ''); ?> required/></label>
+                            <input type="number" name="ttl" min="1" max="360" class="xSmall" value="360" minlength="1"
+                                   maxlength="3"
+                                <?php echo(get_option('sp_pushSendingType') != "1" ? 'disabled' : ''); ?>
+                                   required/></label>
                         <?php _e('hour(s)'); ?>.
                     </div>
                 </div>
@@ -117,6 +121,7 @@ if (!empty($_GET['id'])) {
 
         </div>
     </div>
+    <input type="button" id="testPush" class="button button-warning alignright" value="<?php _e('Test Push'); ?>"/>
     <input type="submit" name="submit" id="submit" class="button button-primary alignright"
            value="<?php _e('Send Push'); ?>" disabled/>
 </form>
