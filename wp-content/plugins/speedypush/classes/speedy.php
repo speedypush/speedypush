@@ -31,7 +31,7 @@ if (!class_exists('Speedy')) {
             add_action('wp_ajax_saveStats', array($this, 'saveStats'));
             add_action('wp_ajax_nopriv_saveStats', array($this, 'saveStats'));
             add_action('wp_head', array($this, 'addHeader'));
-            add_action('wp_print_scripts', array($this, 'getScripts'));
+            add_action('wp_print_scripts', array($this, 'getScriptsAndStyles'));
             add_action('woocommerce_thankyou', array($this, 'woocommerceSalesComplete'));
             add_action('wp_footer', array($this, 'addFooter'));
         }
@@ -445,7 +445,7 @@ if (!class_exists('Speedy')) {
         /*
          * Initialize js and css files
          */
-        public function getScripts()
+        public function getScriptsAndStyles()
         {
             wp_register_script('speedy-js', SPEEDY_PLUGIN_URL . 'assets/js/speedy.js', array('jquery'), SPEEDY_VERSION, true);
             wp_enqueue_style('speedy-css', SPEEDY_PLUGIN_URL . 'assets/css/speedy.css', array(), SPEEDY_VERSION);
