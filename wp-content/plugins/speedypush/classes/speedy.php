@@ -52,7 +52,7 @@ if (!class_exists('Speedy')) {
 
                 if ($push && $push->scheduled_at <= SpeedyHelpers::getDateNow()) {
 
-                    require_once(SPEEDY_PLUGIN_DIR . 'class.admin.php');
+                    require_once(SPEEDY_PLUGIN_DIR . 'classes/admin.php');
 
                     if ($push->send_type == 1) {
                         SpeedyAdmin::sendPayloadPush($pushId, $push->ttl, true);
