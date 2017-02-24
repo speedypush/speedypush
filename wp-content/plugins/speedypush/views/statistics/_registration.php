@@ -21,8 +21,8 @@ if ($stats) {
     <canvas id="registrationChart" width="400" height="200"></canvas>
 
     <script>
-        Admin.startDate = '<?php echo $start; ?>';
-        Admin.endDate = '<?php echo $end; ?>';
+        speedyAdmin.startDate = '<?php echo $start; ?>';
+        speedyAdmin.endDate = '<?php echo $end; ?>';
         var ctx = document.getElementById("registrationChart");
         var registrationChart = new Chart(ctx, {
             type: 'bar',

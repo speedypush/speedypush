@@ -21,8 +21,8 @@ if ($stats && count($stats['logs'][1]) > 0) {
     <canvas id="totalChart" width="400" height="200"></canvas>
 
     <script>
-        Admin.startDate = '<?php echo $start; ?>';
-        Admin.endDate = '<?php echo $end; ?>';
+        speedyAdmin.startDate = '<?php echo $start; ?>';
+        speedyAdmin.endDate = '<?php echo $end; ?>';
         var ctx = document.getElementById("totalChart");
         var totalChart = new Chart(ctx, {
             type: 'line',

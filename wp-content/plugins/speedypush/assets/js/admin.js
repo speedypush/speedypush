@@ -1,12 +1,12 @@
 /* Panel js */
-var Admin = {
+var speedyAdmin = {
     pageName: 'speedy-plugin',
     tab: null,
     date: null,
     afterLoadingPage: function () {
 
-        var pg = Admin.pageName;
-        var tb = Admin.tab;
+        var pg = speedyAdmin.pageName;
+        var tb = speedyAdmin.tab;
 
         if (pg == 'speedy-new') { /* page: speedy-new */
 
@@ -100,7 +100,7 @@ var Admin = {
                 var minutes = jQuery('.minutes').val();
 
                 var total = (parseInt(hours) * 60) + parseInt(minutes);
-                var result = 'Send approximately: ' + setFormat(addMinutes(new Date(Admin.date), total));
+                var result = 'Send approximately: ' + setFormat(addMinutes(new Date(speedyAdmin.date), total));
                 jQuery('.scheduleTime').html(result);
                 jQuery('.scheduleTime').show();
             });
@@ -355,7 +355,7 @@ var Admin = {
     },
     init: function () {
 
-        Admin.afterLoadingPage();
+        speedyAdmin.afterLoadingPage();
     }
 };
 
@@ -368,7 +368,7 @@ function setFormat(time) {
         {
             year: 'numeric', month: 'short', hour12: false,
             day: 'numeric', hour: '2-digit', minute: '2-digit',
-            timeZone: Admin.timezone
+            timeZone: speedyAdmin.timezone
         }
     );
 }
