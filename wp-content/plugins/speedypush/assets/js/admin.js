@@ -60,7 +60,7 @@ var speedyAdmin = {
                     if (isValid) {
                         speedy.options.isTest = '1';
                         speedy.options.type = '1';
-                        speedy.initRegistration();
+                        speedy.initialize();
                     }
                 });
             });
@@ -347,8 +347,13 @@ var speedyAdmin = {
 
         }
     },
-    sendTestPush: function () {
-        var data = {'action': 'sendTestPush'};
+    sendTestPush: function (subsId) {
+        var data = {action: 'sendTestPush', subsId: subsId};
+        data.title = jQuery('#bulkTitle').val();
+        data.description = jQuery('#bulkDescription').val();
+        data.url = jQuery('#bulkUrl').val();
+        data.image = jQuery('#image').val();
+        
         jQuery.post(ajaxurl, data, function (result) {
             console.log(result);
         });
@@ -359,6 +364,7 @@ var speedyAdmin = {
     }
 };
 
+/* TODO: @optimizations speedyAdmin objesi altına topla */
 function addMinutes(date, minutes) {
     return new Date(date.getTime() + (minutes * 60000));
 }

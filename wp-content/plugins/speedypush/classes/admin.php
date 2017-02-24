@@ -77,9 +77,83 @@ if (!class_exists("Admin")) {
 
         public static function sendTestPush()
         {
-            $result['success'] = 'success';
-
-            echo json_encode($result);
+            $response['status'] = 0;
+            $response['message'] = 'unsuccessful';
+    
+            $subsId = isset($_POST['subsId']) ? $_POST['subsId'] : null;
+            $apiKey = get_option('sp_gcm_api_key');
+    
+            if ($subsId && $subsId > 0 && $apiKey) {
+    
+                $pushId = rand(10000, 100000);
+                $url = isset($_POST['url']) ? $_POST['url'] : $sp['notification']['sp_notification_url'];
+                $urlValidate = parse_url($url, PHP_URL_QUERY);
+                $url = ($urlValidate) ? ($url . '&testPushId=' . $pushId) : ($url . '?testPushId=' . $pushId);
+    
+                $data['notification'] = array(
+                    'title' => isset($_POST['title']) ? $_POST['title'] : $sp['notification']['sp_notification_title'],
+                    'description' => isset($_POST['description']) ? $_POST['description'] : $sp['notification']['sp_notification_description'],
+                    'icon' => isset($_POST['image']) ? $_POST['image'] : $sp['notification']['sp_notification_icon_url'],
+                    'tag' => 'tag_test_' . $pushId,
+                    'url' => $url,
+                    'status' => 1,
+                    'date' => Helpers::getDateNow()
+                );
+    
+                $pushData = json_encode($data['notification']);
+    
+                if (get_option('sp_pushSendingType') == '1') { //Payload
+                    
+                	require_once(SPEEDY_PLUGIN_DIR . 'vendor/autoload.php');
+                	$auth = array('GCM' => $apiKey);
+                	$webPush = new Minishlink\WebPush\WebPush($auth, array('TTL' => 1000));
+                    
+                    $subsIds = self::getSubscribers('payload', 1, 0, $subsId);
+                	
+                	if ($subsIds) {
+                	    
+                        foreach ($subsIds as $subscriber) {
+                        	$url = GCM_URL . '/' . $subscriber['subscriptionId'];
+                        	$result = $webPush->sendNotification($url, $pushData, $subscriber['p256dh'], $subscriber['authId'], true);
+                        }
+                        
+                        $response['status'] = 1;
+                        $response['message'] = 'successful';
+                	}
+                } else { //Simple
+                
+                    $result = Helpers::addSetting('sp_testPush', $pushData);
+                    if ($result) {
+                
+                        $subsIds = self::getSubscribers(null, 1, 0, $subsId);
+                    
+                        if ($subsIds) {
+                            
+                            $fields = array('registration_ids' => $subsIds['subsIds']);
+                            $headers = array(
+                                'Authorization' => ' key=' . $apiKey, // Settings GCM api key
+                                'Content-Type' => 'application/json'
+                            );
+        
+                            $results = wp_remote_post(GCM_URL,
+                                array(
+                                    'method' => 'POST',
+                                    'headers' => $headers,
+                                    'httpversion' => '1.0',
+                                    'sslverify' => false,
+                                    'body' => json_encode($fields)
+                                )
+                            );
+                        
+                            $response['status'] = 1;
+                            $response['message'] = 'successful';
+                            $response['subsIds'] = $subsIds['subsIds'];
+                        }
+                    }
+                }
+            }
+    
+            echo json_encode($response);
             wp_die();
         }
 
@@ -574,7 +648,7 @@ if (!class_exists("Admin")) {
 
                 while (!$isFinish) {
 
-                    $subsIds = self::getSubscribers(null, 250, $lastId); // 250 tokens at once
+                    $subsIds = self::getSubscribers(null, 100, $lastId); // 100 tokens at once
 
                     if ($subsIds) {
 
@@ -665,17 +739,25 @@ if (!class_exists("Admin")) {
          * @param int $from
          * @return array
          */
-        private static function getSubscribers($type = null, $limit = 100, $from = 0)
+        private static function getSubscribers($type = null, $limit = 100, $from = 0, $id = 0)
         {
             global $wpdb;
             $subsIds = array();
             $table = $wpdb->prefix . 'speedy_subscribers';
 
-            $query = "SELECT * FROM $table 
-                      WHERE id > $from AND token_status = 1 AND status = 1
-                      ORDER BY id ASC LIMIT $limit";
-            $subscribers = $wpdb->get_results($query);
-
+            if (!$id) {
+                
+                $query = "SELECT * FROM $table 
+                          WHERE id > $from AND token_status = 1 AND status = 1
+                          ORDER BY id ASC LIMIT $limit";
+                $subscribers = $wpdb->get_results($query);
+            } else {
+                
+                $query = "SELECT * FROM $table WHERE id = $id LIMIT 1";
+                $subscribers = $wpdb->get_results($query);
+            }
+            
+            
             if ($subscribers) {
 
                 foreach ($subscribers as $subscriber) {
@@ -764,6 +846,7 @@ if (!class_exists("Admin")) {
             global $wpdb;
             $collation = ($wpdb->has_cap('collation')) ? $wpdb->get_charset_collate() : '';
             $tables = array(
+                'speedy_settings',
                 'speedy_pushes',
                 'speedy_subscribers',
                 'speedy_stat_logs',

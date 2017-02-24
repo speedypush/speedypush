@@ -191,6 +191,45 @@ if (!class_exists("Helpers")) {
                 die();
             }
         }
+        
+        public static function getSetting($name)
+        {
+            global $wpdb;
+            $table = $wpdb->prefix . 'speedy_settings';
+            
+            $query = "SELECT id, name, value FROM $table WHERE name = %s LIMIT 1";
+            return $wpdb->get_row($wpdb->prepare($query, $name));
+        }
+        
+        public static function addSetting($name, $value)
+        {
+            global $wpdb;
+            $table = $wpdb->prefix . 'speedy_settings';
+            $createdAt = self::getDateNow();
+            $ip = self::getIp();
+            
+            $setting = self::getSetting($name);
+                
+            if (!$setting) {
+                
+                $query = "INSERT INTO $table (name, value, updated_at, created_at, ip, status)
+                            VALUES
+                          (%s, %s, %s, %s, %s, %s)";
+                $result = $wpdb->query(
+                    $wpdb->prepare($query, $name, $value, $createdAt, $createdAt, $ip, '1')
+                );
+            } else {
+                
+                $query = "UPDATE $table SET
+                              value = %s,
+                              updated_at = %s,
+                              ip = %s
+                            WHERE name = %s LIMIT 1";
+                $result = $wpdb->query($wpdb->prepare($query, $value, $createdAt, $ip, $name));
+            }
+            
+            return $result;
+        }
 
     }
 }

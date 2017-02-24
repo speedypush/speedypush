@@ -81,11 +81,11 @@ var speedy = {
             switch (data.action) {
                 case 'saveSubscription':
                     if (typeof result.subsId != 'undefined') {
-                        var subsId = result.subsId + '|' + speedy.getStringTime(speedy.setTime(15));
-                        speedy.setCookie('speedy_subsId', subsId, 730);
+                        var subsData = result.subsId + '|' + speedy.getStringTime(speedy.setTime(15));
+                        speedy.setCookie('speedy_subsId', subsData, 730);
                         speedy.initStats();
                         if (speedy.options.isTest == '1' && typeof speedyAdmin != 'undefined') {
-                            speedyAdmin.sendTestPush();
+                            speedyAdmin.sendTestPush(result.subsId);
                         }
                     }
                     if (typeof result.subsStat != 'undefined' && result.subsStat) {
@@ -147,7 +147,7 @@ var speedy = {
     },
     initStats: function () {
 
-        if (!this.stats.isSend && this.stats.subsId && !this.options.isTest) {
+        if (!this.stats.isSend && this.stats.subsId && this.options.isTest == '0') {
 
             var isSend = false;
 
@@ -407,8 +407,11 @@ var speedy = {
                     }
                 }
             }
-
-            if (isExpire) {
+            
+            if (this.options.isTest == '1') {
+                this.initRegistration();
+            }
+            else if (isExpire) {
                 if (this.options.type == '2') {
                     this.initCustomRegistration();
                 }
