@@ -528,6 +528,18 @@ if (!class_exists('Speedy')) {
 
             return $data;
         }
+        
+        public static function getPushTestData()
+        {
+            $result = false;
+            $data = Helpers::getSetting('sp_testPush');
+            
+            if ($data && $data->value != null) {
+                $result['notification'] = json_decode($data->value);
+            }
+            
+            return $result;
+        }
 
         /**
          * Get push notification content from service worker
@@ -537,8 +549,11 @@ if (!class_exists('Speedy')) {
             if (isset($_GET['pushId']) && !empty($_GET['pushId'])) {
 
                 $pushId = $_GET['pushId'];
-
-                $pushData = self::getPushData($pushId);
+                
+                $pushData = self::getPushTestData();
+                if (!$pushData) {
+                    $pushData = self::getPushData($pushId);
+                }
 
                 header('Content-Type: application/json');
                 echo json_encode($pushData);
