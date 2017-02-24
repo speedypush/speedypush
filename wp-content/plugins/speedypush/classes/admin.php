@@ -1,8 +1,8 @@
 <?php
 
-if (!class_exists("Admin")) {
+if (!class_exists("SpeedyAdmin")) {
 
-    class Admin
+    class SpeedyAdmin
     {
         private static $initiated = false;
 
@@ -20,18 +20,18 @@ if (!class_exists("Admin")) {
         {
             self::$initiated = true;
 
-            add_action('admin_menu', array('Admin', 'speedyPluginMenu'));
-            add_action('admin_init', array('Admin', 'registerSettings'));
-            add_action('wp_ajax_ajaxAdmin', array('Admin', 'ajaxAdmin'));
-            add_action('wp_ajax_sendTestPush', array('Admin', 'sendTestPush'));
+            add_action('admin_menu', array('SpeedyAdmin', 'speedyPluginMenu'));
+            add_action('admin_init', array('SpeedyAdmin', 'registerSettings'));
+            add_action('wp_ajax_ajaxAdmin', array('SpeedyAdmin', 'ajaxAdmin'));
+            add_action('wp_ajax_sendTestPush', array('SpeedyAdmin', 'sendTestPush'));
             
-            if (Helpers::isPluginPage()) {
-                add_action('admin_head', array('Admin', 'addHeader'));
-                add_action('wp_print_scripts', array('Admin', 'getScriptsAndStyles'));
+            if (SpeedyHelpers::isPluginPage()) {
+                add_action('admin_head', array('SpeedyAdmin', 'addHeader'));
+                add_action('wp_print_scripts', array('SpeedyAdmin', 'getScriptsAndStyles'));
             }
 
-            if (!Helpers::checkManifestJsonFile()) {
-                add_action('admin_notices', array('Admin', 'messageSettingsError'));
+            if (!SpeedyHelpers::checkManifestJsonFile()) {
+                add_action('admin_notices', array('SpeedyAdmin', 'messageSettingsError'));
             }
         }
 
@@ -75,6 +75,9 @@ if (!class_exists("Admin")) {
             wp_die();
         }
 
+        /**
+         * Send test push from admin panel
+         */
         public static function sendTestPush()
         {
             $response['status'] = 0;
@@ -97,7 +100,7 @@ if (!class_exists("Admin")) {
                     'tag' => 'tag_test_' . $pushId,
                     'url' => $url,
                     'status' => 1,
-                    'date' => Helpers::getDateNow()
+                    'date' => SpeedyHelpers::getDateNow()
                 );
     
                 $pushData = json_encode($data['notification']);
@@ -122,7 +125,7 @@ if (!class_exists("Admin")) {
                 	}
                 } else { //Simple
                 
-                    $result = Helpers::addSetting('sp_testPush', $pushData);
+                    $result = SpeedyHelpers::addSetting('sp_testPush', $pushData);
                     if ($result) {
                 
                         $subsIds = self::getSubscribers(null, 1, 0, $subsId);
@@ -162,7 +165,7 @@ if (!class_exists("Admin")) {
          */
         public static function addHeader()
         {
-            Helpers::setManifestJsonFile();
+            SpeedyHelpers::setManifestJsonFile();
         }
 
         /*
@@ -170,7 +173,7 @@ if (!class_exists("Admin")) {
          */
         public static function getScriptsAndStyles()
         {
-            wp_enqueue_style('admin-css', SPEEDY_PLUGIN_URL . 'assets/css/admin.css', array(), SPEEDY_VERSION);
+            wp_enqueue_style('admin-css', SPEEDY_PLUGIN_URL . 'assets/css/speedy.admin.css', array(), SPEEDY_VERSION);
             wp_enqueue_style('font-awesome-css', SPEEDY_PLUGIN_URL . 'assets/library/fontawesome/css/font-awesome.min.css', array(), SPEEDY_VERSION);
             wp_enqueue_style('bootstrap-css', SPEEDY_PLUGIN_URL . 'assets/library/bootstrap/css/bootstrap.min.css', array(), SPEEDY_VERSION);
             wp_enqueue_style('daterangepicker-css', SPEEDY_PLUGIN_URL . 'assets/library/daterangepicker/daterangepicker.css', array(), SPEEDY_VERSION);
@@ -188,7 +191,7 @@ if (!class_exists("Admin")) {
             wp_enqueue_script('maskedinput-js', SPEEDY_PLUGIN_URL . 'assets/library/maskedinput/jquery.maskedinput.js', array(), SPEEDY_VERSION);
             wp_enqueue_script('limit-js', SPEEDY_PLUGIN_URL . 'assets/library/limitjs/jQuery.limit.js', array(), SPEEDY_VERSION);
             wp_enqueue_script('sweetalert-js', SPEEDY_PLUGIN_URL . 'assets/library/sweetalert/sweetalert.min.js', array(), SPEEDY_VERSION);
-            wp_enqueue_script('admin-js', SPEEDY_PLUGIN_URL . 'assets/js/admin.js', array(), SPEEDY_VERSION);
+            wp_enqueue_script('admin-js', SPEEDY_PLUGIN_URL . 'assets/js/speedy.admin.js', array(), SPEEDY_VERSION);
         }
 
         /**
@@ -200,12 +203,12 @@ if (!class_exists("Admin")) {
 
             $menu['45.1'] = array('', 'read', 'separator-speedy', '', 'wp-menu-separator');
 
-            add_menu_page('Speedy', 'Speedy', 'manage_options', 'speedy-plugin', array('Admin', 'pageWelcome'), 'dashicons-image-rotate', '45.2');
-            add_submenu_page('speedy-plugin', 'New Push', 'New Push', 'manage_options', 'speedy-new', array('Admin', 'pageNewPush'));
-            add_submenu_page('speedy-plugin', 'Pushes', 'Pushes', 'manage_options', 'speedy-pushes', array('Admin', 'pagePushes'));
-            add_submenu_page('speedy-plugin', 'Statistics', 'Statistics', 'manage_options', 'speedy-statistics', array('Admin', 'pageStatistics'));
-            add_submenu_page('speedy-plugin', 'Subscribers', 'Subscribers', 'manage_options', 'speedy-subscribers', array('Admin', 'pageSubscribers'));
-            add_submenu_page('speedy-plugin', 'Settings', 'Settings', 'manage_options', 'speedy-settings', array('Admin', 'pageSettings'));
+            add_menu_page('Speedy', 'Speedy', 'manage_options', 'speedy-plugin', array('SpeedyAdmin', 'pageWelcome'), 'dashicons-image-rotate', '45.2');
+            add_submenu_page('speedy-plugin', 'New Push', 'New Push', 'manage_options', 'speedy-new', array('SpeedyAdmin', 'pageNewPush'));
+            add_submenu_page('speedy-plugin', 'Pushes', 'Pushes', 'manage_options', 'speedy-pushes', array('SpeedyAdmin', 'pagePushes'));
+            add_submenu_page('speedy-plugin', 'Statistics', 'Statistics', 'manage_options', 'speedy-statistics', array('SpeedyAdmin', 'pageStatistics'));
+            add_submenu_page('speedy-plugin', 'Subscribers', 'Subscribers', 'manage_options', 'speedy-subscribers', array('SpeedyAdmin', 'pageSubscribers'));
+            add_submenu_page('speedy-plugin', 'Settings', 'Settings', 'manage_options', 'speedy-settings', array('SpeedyAdmin', 'pageSettings'));
         }
 
         /**
@@ -339,8 +342,8 @@ if (!class_exists("Admin")) {
                     $result['data'][] = array(
                         'id' => $post->ID,
                         'image' => (has_post_thumbnail() ? get_the_post_thumbnail(null, 'thumbnail', '') : ''),
-                        'title' => Helpers::stringLimiter($post->post_title, $sp['limit']['title'], '...'),
-                        'description' => Helpers::stringLimiter($post->post_content, $sp['limit']['content'], '...'),
+                        'title' => SpeedyHelpers::stringLimiter($post->post_title, $sp['limit']['title'], '...'),
+                        'description' => SpeedyHelpers::stringLimiter($post->post_content, $sp['limit']['content'], '...'),
                         'url' => get_permalink($post),
                         'date' => date('d M <br> H:i', strtotime($post->post_date)),
                         'action' => '<button class="button create-push page-title-action">' . __('Create Push') . '</button>'
@@ -408,7 +411,7 @@ if (!class_exists("Admin")) {
                         $rawData['action'] = '<a href="' . $url . '" class="button">' . __('Create Push') . '</a>';
                     } elseif ($status == '2') {
                         $url = "'" . $urlSchedule . $push->id . "'";
-                        $rawData['action'] = '<button onclick="return redirect(' . $url . ');" class="button">' . __('Cancel Push') . '</button>';
+                        $rawData['action'] = '<button onclick="return speedyAdmin.redirect(' . $url . ');" class="button">' . __('Cancel Push') . '</button>';
                     }
 
                     $result['data'][] = $rawData;
@@ -455,9 +458,9 @@ if (!class_exists("Admin")) {
                 foreach ($subscriptions as $subscription) {
                     $result['data'][] = array(
                         'id' => $subscription->id,
-                        'subscription_id' => Helpers::stringLimiter($subscription->subscription_id, $sp['limit']['subscription'], '...'),
+                        'subscription_id' => SpeedyHelpers::stringLimiter($subscription->subscription_id, $sp['limit']['subscription'], '...'),
                         'auth_id' => $subscription->auth_id,
-                        'p256dh' => Helpers::stringLimiter($subscription->p256dh, $sp['limit']['p256dh'], '...'),
+                        'p256dh' => SpeedyHelpers::stringLimiter($subscription->p256dh, $sp['limit']['p256dh'], '...'),
                         'date' => date('d M <br> H:i', strtotime($subscription->created_at)),
                         'action' => '<a href="' . $url . $subscription->id . '" class="button">' . $btn . '</a>'
                     );
@@ -610,7 +613,7 @@ if (!class_exists("Admin")) {
                                 'subsId' => $subscriber['id'],
                                 'count' => $status,
                                 'status' => $status,
-                                'date' => Helpers::getDateNow()
+                                'date' => SpeedyHelpers::getDateNow()
                             );
                             Speedy::increaseSubscription($stat);
                         }
@@ -685,7 +688,7 @@ if (!class_exists("Admin")) {
                                         'subsId' => $subsIds['ids'][$key],
                                         'count' => $status,
                                         'status' => $status,
-                                        'date' => Helpers::getDateNow()
+                                        'date' => SpeedyHelpers::getDateNow()
                                     );
                                     Speedy::increaseSubscription($stat);
                                 }
@@ -720,10 +723,10 @@ if (!class_exists("Admin")) {
          * @param $status
          * @return false|int
          */
-        private static function updatePushStatus($pushId, $status)
+        public static function updatePushStatus($pushId, $status)
         {
             global $wpdb;
-            $updatedAt = Helpers::getDateNow();
+            $updatedAt = SpeedyHelpers::getDateNow();
             $table = $wpdb->prefix . 'speedy_pushes';
 
             $query = "UPDATE $table SET status = %d, updated_at = %s WHERE id = %d LIMIT 1";
@@ -796,8 +799,8 @@ if (!class_exists("Admin")) {
                 'logType' => $logType,
                 'log' => $log,
                 'count' => $count,
-                'date' => Helpers::getDateNow(),
-                'ip' => Helpers::getIp()
+                'date' => SpeedyHelpers::getDateNow(),
+                'ip' => SpeedyHelpers::getIp()
             );
             return Speedy::statActions($stat);
         }
@@ -964,8 +967,8 @@ if (!class_exists("Admin")) {
                     $datas['total'][$log['label']] = (isset($datas['logs'][$logId])) ? array_sum($datas['logs'][$logId]) : 0;
                 }
 
-                $datas['total']['CTR'] = Helpers::getConversionRate($datas['total']['Click'], $datas['total']['Impression']);
-                $datas['total']['SCR'] = Helpers::getConversionRate($datas['total']['Sales'], $datas['total']['Impression']);
+                $datas['total']['CTR'] = SpeedyHelpers::getConversionRate($datas['total']['Click'], $datas['total']['Impression']);
+                $datas['total']['SCR'] = SpeedyHelpers::getConversionRate($datas['total']['Sales'], $datas['total']['Impression']);
             }
 
             return $datas;
@@ -1023,8 +1026,8 @@ if (!class_exists("Admin")) {
                 $stats['labels'] = implode(',', $stats['labels']);
                 $stats['totals'] = implode(',', $stats['totals']);
                 
-                $stats['DCR'] = Helpers::getConversionRate($stats['registration'], $stats['native']);
-                $stats['CCR'] = Helpers::getConversionRate($stats['registration'], $stats['custom']);
+                $stats['DCR'] = SpeedyHelpers::getConversionRate($stats['registration'], $stats['native']);
+                $stats['CCR'] = SpeedyHelpers::getConversionRate($stats['registration'], $stats['custom']);
             }
 
             return $stats;

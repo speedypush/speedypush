@@ -50,14 +50,14 @@ if (!class_exists('Speedy')) {
                 $query = "SELECT * FROM $table WHERE id = %d AND status = %s LIMIT 1";
                 $push = $wpdb->get_row($wpdb->prepare($query, $pushId, '2'));
 
-                if ($push && $push->scheduled_at <= Helpers::getDateNow()) {
+                if ($push && $push->scheduled_at <= SpeedyHelpers::getDateNow()) {
 
                     require_once(SPEEDY_PLUGIN_DIR . 'class.admin.php');
 
                     if ($push->send_type == 1) {
-                        Admin::sendPayloadPush($pushId, $push->ttl, true);
+                        SpeedyAdmin::sendPayloadPush($pushId, $push->ttl, true);
                     } else {
-                        Admin::sendPush($pushId, true);
+                        SpeedyAdmin::sendPush($pushId, true);
                     }
                 }
             }
@@ -80,8 +80,8 @@ if (!class_exists('Speedy')) {
                 $subsId = $subs->subscriptionId;
                 $authId = $subs->authId;
                 $p256dh = $subs->p256dh;
-                $ip = Helpers::getIp();
-                $createdAt = Helpers::getDateNow();
+                $ip = SpeedyHelpers::getIp();
+                $createdAt = SpeedyHelpers::getDateNow();
                 $table = $wpdb->prefix . 'speedy_subscribers';
 
                 if ($subs->subsId > 0) {
@@ -170,8 +170,8 @@ if (!class_exists('Speedy')) {
                         'logType' => $logType,
                         'log' => $log,
                         'count' => 1,
-                        'date' => Helpers::getDateNow(),
-                        'ip' => Helpers::getIp()
+                        'date' => SpeedyHelpers::getDateNow(),
+                        'ip' => SpeedyHelpers::getIp()
                     );
 
                     $result = self::statActions($stat);
@@ -216,8 +216,8 @@ if (!class_exists('Speedy')) {
                                     'logRevenue' => (in_array($log, array('sales', 'revenue'))) ? $statTypes['revenue'] : null,
                                     'count' => 1,
                                     'spend' => $spend,
-                                    'date' => Helpers::getDateNow(),
-                                    'ip' => Helpers::getIp()
+                                    'date' => SpeedyHelpers::getDateNow(),
+                                    'ip' => SpeedyHelpers::getIp()
                                 );
 
                                 $result = self::statActions($stat);
@@ -456,14 +456,14 @@ if (!class_exists('Speedy')) {
                 'swUrl' => site_url('/') . 'sw.js',
                 'isPanel' => (is_admin()) ? 1 : 0,
                 'isTest' => 0,
-                'isLoad' => (Helpers::checkManifestJsonFile()) ? 1 : 0,
-                'debug' => Helpers::getSettings('sp_debugMode'),
-                'type' => Helpers::getSettings('sp_registrationType'),
-                'overlay' => Helpers::getSettings('sp_overlay'),
-                'overlayTime' => Helpers::getSettings('sp_overlayTime'),
-                'gaEvent' => Helpers::getSettings('sp_gaEvent'),
-                'allowTime' => Helpers::getSettings('sp_registrationAllowTime'),
-                'disallowTime' => Helpers::getSettings('sp_registrationDisallowTime'),
+                'isLoad' => (SpeedyHelpers::checkManifestJsonFile()) ? 1 : 0,
+                'debug' => SpeedyHelpers::getSettings('sp_debugMode'),
+                'type' => SpeedyHelpers::getSettings('sp_registrationType'),
+                'overlay' => SpeedyHelpers::getSettings('sp_overlay'),
+                'overlayTime' => SpeedyHelpers::getSettings('sp_overlayTime'),
+                'gaEvent' => SpeedyHelpers::getSettings('sp_gaEvent'),
+                'allowTime' => SpeedyHelpers::getSettings('sp_registrationAllowTime'),
+                'disallowTime' => SpeedyHelpers::getSettings('sp_registrationDisallowTime'),
                 'spend' => time()
             );
 
@@ -478,7 +478,7 @@ if (!class_exists('Speedy')) {
          */
         public static function addHeader()
         {
-            Helpers::setManifestJsonFile();
+            SpeedyHelpers::setManifestJsonFile();
         }
 
         /*
@@ -532,7 +532,7 @@ if (!class_exists('Speedy')) {
         public static function getPushTestData()
         {
             $result = false;
-            $data = Helpers::getSetting('sp_testPush');
+            $data = SpeedyHelpers::getSetting('sp_testPush');
             
             if ($data && $data->value != null) {
                 $result['notification'] = json_decode($data->value);

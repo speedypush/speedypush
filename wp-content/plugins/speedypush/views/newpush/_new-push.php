@@ -12,7 +12,7 @@ $push = array(
 
 if (!empty($_GET['id'])) {
     $params = array('status' => 0, 'search' => null, 'start' => 0, 'limit' => 1, 'order' => 'ASC');
-    $result = Admin::getPushes($params, array(), $_GET['id']);
+    $result = SpeedyAdmin::getPushes($params, array(), $_GET['id']);
 
     if (isset($result['data'])) {
         $push = $result['data']['0'];
@@ -60,7 +60,7 @@ if (!empty($_GET['id'])) {
                     <div class="h15"></div>
                     <div class="option">
                         <div>
-                            <?php Helpers::showInfo(__('Your local time and server time can be different.')); ?>
+                            <?php SpeedyHelpers::showInfo(__('Your local time and server time can be different.')); ?>
                             <?php _e('Server time is'); ?> <?php echo date('M j, Y'); ?>,
                             <u><?php echo date('H:i'); ?></u>.
                         </div>
@@ -73,7 +73,7 @@ if (!empty($_GET['id'])) {
                                     <input type="radio" name="sendTime" value="now" checked> <?php _e('Send Now'); ?>
                                 </label>
                                 <label>
-                                    <?php Helpers::showInfo(__('You can send your push notification  schedule it for a future time.')); ?>
+                                    <?php SpeedyHelpers::showInfo(__('You can send your push notification  schedule it for a future time.')); ?>
                                     <input type="radio" name="sendTime" value="schedule"> <?php _e('Send On'); ?>
                                 </label>
                             </div>
@@ -89,7 +89,7 @@ if (!empty($_GET['id'])) {
                         </div>
                     </div>
                     <div class="option">
-                        <?php Helpers::showInfo(__('Time to live stands for the maximum time between the push is sent and a user received it. It is useful when the content is a time limited offer.')); ?>
+                        <?php SpeedyHelpers::showInfo(__('Time to live stands for the maximum time between the push is sent and a user received it. It is useful when the content is a time limited offer.')); ?>
                         <?php _e('Push time to live'); ?>
                         <label class="input-box">
                             <input type="number" name="ttl" min="1" max="360" class="xSmall" value="360" minlength="1" maxlength="3"

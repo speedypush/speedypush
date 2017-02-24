@@ -5,7 +5,7 @@
 
 CREATE TABLE IF NOT EXISTS `{wp_prefix}speedy_settings` (
   `id` int(11) UNSIGNED NOT NULL AUTO_INCREMENT,
-  `name` varchar(255) NOT NULL,
+  `name` varchar(100) NOT NULL,
   `value` text NOT NULL,
   `updated_at` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
   `created_at` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
