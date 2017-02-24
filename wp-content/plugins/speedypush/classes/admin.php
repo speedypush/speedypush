@@ -137,8 +137,8 @@ if (!class_exists("SpeedyAdmin")) {
                                 'Authorization' => ' key=' . $apiKey, // Settings GCM api key
                                 'Content-Type' => 'application/json'
                             );
-        
-                            $results = wp_remote_post(GCM_URL,
+
+                            $result = wp_remote_post(GCM_URL,
                                 array(
                                     'method' => 'POST',
                                     'headers' => $headers,

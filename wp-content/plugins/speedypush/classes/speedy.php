@@ -528,7 +528,11 @@ if (!class_exists('Speedy')) {
 
             return $data;
         }
-        
+
+        /**
+         * Get test push notification content from service worker
+         * @return bool
+         */
         public static function getPushTestData()
         {
             $result = false;
