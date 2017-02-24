@@ -75,6 +75,17 @@ if (!class_exists("Helpers")) {
         }
 
         /**
+         * Add manifest.json file to header
+         */
+        public static function setManifestJsonFile()
+        {
+            if (get_option('sp_gcm_project_name') && get_option('sp_gcm_sender_id')) {
+                $path = SPEEDY_PLUGIN_URL . 'assets/js/';
+                echo '<link rel="manifest" href="' . $path . 'manifest.json">';
+            }
+        }
+
+        /**
          * Get current datetime
          * @return false|string
          */

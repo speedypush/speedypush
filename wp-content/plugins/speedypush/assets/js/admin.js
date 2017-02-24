@@ -347,6 +347,12 @@ var Admin = {
 
         }
     },
+    sendTestPush: function () {
+        var data = {'action': 'sendTestPush'};
+        jQuery.post(ajaxurl, data, function (result) {
+            console.log(result);
+        });
+    },
     init: function () {
 
         Admin.afterLoadingPage();

@@ -23,8 +23,10 @@ if (!class_exists("Admin")) {
             add_action('admin_menu', array('Admin', 'speedyPluginMenu'));
             add_action('admin_init', array('Admin', 'registerSettings'));
             add_action('wp_ajax_ajaxAdmin', array('Admin', 'ajaxAdmin'));
+            add_action('wp_ajax_sendTestPush', array('Admin', 'sendTestPush'));
             
             if (Helpers::isPluginPage()) {
+                add_action('admin_head', array('Admin', 'addHeader'));
                 add_action('wp_print_scripts', array('Admin', 'getScriptsAndStyles'));
             }
 
@@ -73,6 +75,25 @@ if (!class_exists("Admin")) {
             wp_die();
         }
 
+        public static function sendTestPush()
+        {
+            $result['success'] = 'success';
+
+            echo json_encode($result);
+            wp_die();
+        }
+
+        /**
+         * Add manifest.json file to header
+         */
+        public static function addHeader()
+        {
+            Helpers::setManifestJsonFile();
+        }
+
+        /*
+         * Initialize js and css files
+         */
         public static function getScriptsAndStyles()
         {
             wp_enqueue_style('admin-css', SPEEDY_PLUGIN_URL . 'assets/css/admin.css', array(), SPEEDY_VERSION);
@@ -710,7 +731,7 @@ if (!class_exists("Admin")) {
                 wp_die();
             } else {
                 self::createSwFile();
-                self::createManifestJson();
+                self::createManifestJsonFile();
                 self::createTables();
             }
         }
@@ -763,10 +784,10 @@ if (!class_exists("Admin")) {
         /**
          * Update manifest.json file
          */
-        public static function updateManifestJson()
+        public static function updateManifestJsonFile()
         {
             self::createSwFile();
-            self::createManifestJson();
+            self::createManifestJsonFile();
         }
 
         /**
@@ -782,7 +803,7 @@ if (!class_exists("Admin")) {
         /**
          * Create manifest.json file
          */
-        public static function createManifestJson()
+        public static function createManifestJsonFile()
         {
             $content = file_get_contents(SPEEDY_PLUGIN_DIR . 'assets/js/source/manifest.json');
             $content = str_replace('{GCM_PROJECT_NAME}', get_option('sp_gcm_project_name'), $content);

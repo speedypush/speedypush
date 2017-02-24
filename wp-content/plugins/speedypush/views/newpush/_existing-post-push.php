@@ -90,6 +90,7 @@
 
         </div>
     </div>
+    <input type="button" id="testPush" class="button button-warning alignright" value="<?php _e('Test Push'); ?>"/>
     <input type="submit" name="submit" id="submit" class="button button-primary alignright"
            value="<?php _e('Send Push'); ?>" disabled/>
 </form>

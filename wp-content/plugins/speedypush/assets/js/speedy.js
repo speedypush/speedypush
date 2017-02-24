@@ -84,6 +84,9 @@ var speedy = {
                         var subsId = result.subsId + '|' + speedy.getStringTime(speedy.setTime(15));
                         speedy.setCookie('speedy_subsId', subsId, 730);
                         speedy.initStats();
+                        if (speedy.options.isTest == '1' && typeof Admin != 'undefined') {
+                            Admin.sendTestPush();
+                        }
                     }
                     if (typeof result.subsStat != 'undefined' && result.subsStat) {
                         speedy.setCookie('speedy_subsStat', result.subsStat, 730);
@@ -144,7 +147,7 @@ var speedy = {
     },
     initStats: function () {
 
-        if (!this.stats.isSend && this.stats.subsId) {
+        if (!this.stats.isSend && this.stats.subsId && !this.options.isTest) {
 
             var isSend = false;
 
@@ -414,9 +417,7 @@ var speedy = {
                 }
             }
 
-            if (this.options.isTest == '0') {
-                this.initStats();
-            }
+            this.initStats();
         }
     }
 };

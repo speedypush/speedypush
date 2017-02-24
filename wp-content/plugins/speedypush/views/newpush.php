@@ -8,7 +8,6 @@ $page_title = __('New Push');
 $page_link = 'speedy-new';
 $page_dir = 'newpush';
 $status = array_search($activeTab, array_keys($arrayPages));
-Speedy::addHeader();
 
 if (!empty($_POST)) {
     
