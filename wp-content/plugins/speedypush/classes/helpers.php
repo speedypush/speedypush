@@ -1,8 +1,8 @@
 <?php
 
-if (!class_exists("Helpers")) {
+if (!class_exists("SpeedyHelpers")) {
 
-    class Helpers
+    class SpeedyHelpers
     {
         /**
          * Initialize language file
@@ -191,7 +191,12 @@ if (!class_exists("Helpers")) {
                 die();
             }
         }
-        
+
+        /**
+         * Get setting value by name
+         * @param $name
+         * @return mixed
+         */
         public static function getSetting($name)
         {
             global $wpdb;
@@ -200,7 +205,13 @@ if (!class_exists("Helpers")) {
             $query = "SELECT id, name, value FROM $table WHERE name = %s LIMIT 1";
             return $wpdb->get_row($wpdb->prepare($query, $name));
         }
-        
+
+        /**
+         * Add or update setting value by name
+         * @param $name
+         * @param $value
+         * @return false|int
+         */
         public static function addSetting($name, $value)
         {
             global $wpdb;

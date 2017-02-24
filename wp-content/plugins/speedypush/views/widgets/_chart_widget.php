@@ -1,6 +1,6 @@
 <?php
 
-$stats = Admin::getTotalStatistics();
+$stats = SpeedyAdmin::getTotalStatistics();
 
 if ($stats && $stats['dates']) {
 

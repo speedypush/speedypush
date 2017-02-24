@@ -1,4 +1,4 @@
-<?php if (Helpers::checkManifestJsonFile()) { ?>
+<?php if (SpeedyHelpers::checkManifestJsonFile()) { ?>
 
     <style>
         .notice-error {

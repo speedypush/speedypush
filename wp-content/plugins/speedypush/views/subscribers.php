@@ -13,7 +13,7 @@ if (!empty($_GET['id'])) {
     global $wpdb;
     $id = $_GET['id'];
     $status = ($activeTab == 'active-subscribers') ? 0 : 1;
-    $updatedAt = Helpers::getDateNow();
+    $updatedAt = SpeedyHelpers::getDateNow();
     $table = $wpdb->prefix . 'speedy_subscribers';
 
     $query = "UPDATE $table SET status = %s, updated_at = %s WHERE id = %d";

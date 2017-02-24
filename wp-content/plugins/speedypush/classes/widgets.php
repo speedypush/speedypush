@@ -1,8 +1,8 @@
 <?php
 
-if (!class_exists("Widgets")) {
+if (!class_exists("SpeedyWidgets")) {
 
-    class Widgets extends WP_Widget
+    class SpeedyWidgets extends WP_Widget
     {
 
         private static $initiated = false;
@@ -20,7 +20,7 @@ if (!class_exists("Widgets")) {
         private static function initHooks()
         {
             self::$initiated = true;
-            add_action('wp_dashboard_setup', array('Widgets', 'registerDashboardWidgets'));
+            add_action('wp_dashboard_setup', array('SpeedyWidgets', 'registerDashboardWidgets'));
         }
 
         /**
@@ -28,7 +28,7 @@ if (!class_exists("Widgets")) {
          */
         public static function registerDashboardWidgets()
         {
-            wp_add_dashboard_widget('dashboard_widget', 'Speedy Push Statistics', array('Widgets', 'widgetStatistic'));
+            wp_add_dashboard_widget('dashboard_widget', 'Speedy Push Statistics', array('SpeedyWidgets', 'widgetStatistic'));
         }
 
         /**

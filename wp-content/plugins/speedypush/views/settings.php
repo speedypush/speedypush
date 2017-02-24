@@ -2,7 +2,7 @@
 
 //update settings after saved
 if (@$_GET['settings-updated']) {
-    Admin::updateManifestJsonFile();
+    SpeedyAdmin::updateManifestJsonFile();
 }
 
 if (get_option('sp_registrationType') == '2') {
