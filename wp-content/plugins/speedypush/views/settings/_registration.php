@@ -9,11 +9,20 @@ $positionArray = array(
     'bottomLeft' => 'Bottom Left'
 );
 
+//TODO: Taşıma işlemini yap !!!!!!!
+
+if ($_POST){
+    global $wpdb;
+    $table = $wpdb->prefix . 'options';
+    $name = 'sp_gaEvent';
+
+    $query = "DELETE FROM $table WHERE option_name = %s";
+    $result = $wpdb->query($wpdb->prepare($query, $name));
+}
+
 ?>
 
-<form action="options.php" method="POST">
-    <?php settings_fields('sp_setting_registration'); ?>
-    <?php do_settings_sections('sp_setting_registration'); ?>
+<form method="POST">
 
     <div class="registration-tmp">
         <img id="image_preview"
@@ -35,28 +44,89 @@ $positionArray = array(
 
     <table class="form-table">
         <tbody>
-        <tr>
-            <th scope="row" class="custom-position"><?php _e('Window Position'); ?></th>
-            <td>
-                <fieldset>
-                    <legend class="screen-reader-text"><span><?php _e('Default'); ?></span></legend>
-                    <select id="sp_registration_position" name="sp_registration_position">
-                        <?php
-                        foreach ($positionArray as $position => $text) {
-                            echo '<option value="' . $position . '" ' .
-                                (get_option('sp_registration_position') ?
-                                    (get_option('sp_registration_position') == $position ? 'selected' : '') :
-                                    ($position == 'topCenter') ? 'selected' : '') .
-                                '>' . $text . '</option>';
-                        }
-                        ?>
-                    </select>
-                    <a id="show-position" class="button"><?php _e('Show Preview'); ?></a>
-                </fieldset>
-            </td>
-        </tr>
+            <tr>
+                <th class="custom-position"><?php _e('Window Position'); ?></th>
+                <td>
+                    <fieldset>
+                        <legend class="screen-reader-text"><span><?php _e('Default'); ?></span></legend>
+                        <select id="sp_registration_position" name="sp_registration_position">
+                            <?php
+                            foreach ($positionArray as $position => $text) {
+                                echo '<option value="' . $position . '" ' .
+                                    (get_option('sp_registration_position') ?
+                                        (get_option('sp_registration_position') == $position ? 'selected' : '') :
+                                        ($position == 'topCenter') ? 'selected' : '') .
+                                    '>' . $text . '</option>';
+                            }
+                            ?>
+                        </select>
+                        <a id="show-position" class="button"><?php _e('Show Preview'); ?></a>
+                        <a id="advance-settings" class="button">
+                            <?php _e('Advance Settings'); ?>
+                            <i class="fa fa-caret-down" aria-hidden="true"></i>
+                        </a>
+                    </fieldset>
+                </td>
+            </tr>
         </tbody>
     </table>
+
+    <div class="custom-registration-settings">
+        <table class="table table-striped custom-registration-settings-table">
+            <thead>
+                <tr>
+                    <th></th>
+                    <th><?php _e('Window'); ?></th>
+                    <th><?php _e('Title'); ?></th>
+                    <th><?php _e('Description'); ?></th>
+                    <th><?php _e('Allow'); ?></th>
+                    <th><?php _e('Disallow'); ?></th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><?php _e('Font Color'); ?></td>
+                    <td></td>
+                    <td><input type="text" name="font-color-title" class="custom-color" value="ff0000" maxlength="6" /></td>
+                    <td><input type="text" name="font-color-description" class="custom-color" value="ff0000" maxlength="6" /></td>
+                    <td><input type="text" name="font-color-allow" class="custom-color" value="ff0000" maxlength="6" /></td>
+                    <td><input type="text" name="font-color-disallow" class="custom-color" value="ff0000" maxlength="6" /></td>
+                </tr>
+                <tr>
+                    <td><?php _e('Border Color'); ?></td>
+                    <td><input type="text" name="border-color-window" class="custom-color" value="ff0000" maxlength="6" /></td>
+                    <td></td>
+                    <td></td>
+                    <td><input type="text" name="border-color-allow" class="custom-color" value="ff0000" maxlength="6" /></td>
+                    <td><input type="text" name="border-color-disallow" class="custom-color" value="ff0000" maxlength="6" /></td>
+                </tr>
+                <tr>
+                    <td><?php _e('Background'); ?></td>
+                    <td><input type="text" name="background-color-window" class="custom-color" value="ff0000" maxlength="6" /></td>
+                    <td></td>
+                    <td></td>
+                    <td><input type="text" name="background-color-allow" class="custom-color" value="ff0000" maxlength="6" /></td>
+                    <td><input type="text" name="background-color-disallow" class="custom-color" value="ff0000" maxlength="6" /></td>
+                </tr>
+                <tr>
+                    <td><?php _e('Font Size'); ?></td>
+                    <td></td>
+                    <td><input type="number" name="font-size-title" class="custom-number" value="14" min="10" max="24" /></td>
+                    <td><input type="number" name="font-size-description" class="custom-number" value="12" min="10" max="18" /></td>
+                    <td><input type="number" name="font-size-allow" class="custom-number" value="12" min="8" max="16" /></td>
+                    <td><input type="number" name="font-size-disallow" class="custom-number" value="12" min="8" max="16" /></td>
+                </tr>
+                <tr>
+                    <td><?php _e('Border Size'); ?></td>
+                    <td><input type="number" name="border-size-window" class="custom-number" value="1" min="1" max="10" /></td>
+                    <td></td>
+                    <td></td>
+                    <td><input type="number" name="border-size-allow" class="custom-number" value="1" min="1" max="10" /></td>
+                    <td><input type="number" name="border-size-disallow" class="custom-number" value="1" min="1" max="10" /></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
 
     <?php echo submit_button(); ?>
 </form>

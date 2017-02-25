@@ -1056,6 +1056,64 @@ if (!class_exists("SpeedyAdmin")) {
             printf('<div id="swal" class="%1$s">%2$s</div>', $class, $message);
         }
 
-    }
+        /**
+         * Update speedy version
+         */
+        public static function updateVersion()
+        {
+            global $wpdb;
+            global $sp;
 
+            //Firstly create tables
+            self::createTables();
+
+            $settingsTable = $wpdb->prefix . 'speedy_settings';
+            $optionsTable = $wpdb->prefix . 'options';
+            $createAt = SpeedyHelpers::getDateNow();
+            $ip = SpeedyHelpers::getIp();
+
+            $query = "SELECT * FROM $settingsTable WHERE name = %s LIMIT 1";
+            $version = $wpdb->query($wpdb->prepare($query, 'sp_version'));
+
+            if (!$version || $version->value != SPEEDY_VERSION) { //Control version
+
+                //Move settings (delete old and create new table)
+                $settings = array();
+
+                foreach ($sp['general'] as $key => $name) {
+                    $settings['sp_general'][$key] = get_option($key, $name);
+                }
+
+                $keys = array(
+                    'sp_registration_title', 'sp_registration_description',
+                    'sp_registration_allow', 'sp_registration_disallow',
+                    'sp_registration_image_url', 'sp_registration_position'
+                );
+                foreach ($keys as $key) {
+                    $settings['sp_registration'][$key] = get_option($key, '');
+                }
+
+                $keys = array('sp_gcm_project_name', 'sp_gcm_sender_id', 'sp_gcm_api_key');
+                foreach ($keys as $key) {
+                    $settings['sp_gcm'][$key] = get_option($key, '');
+                }
+
+                foreach ($settings as $name => $data) {
+
+                    $json = json_encode($data);
+
+                    SpeedyHelpers::addSetting($name, $json);
+
+                    foreach ($data as $key => $value) {
+                        $query = "DELETE FROM $optionsTable WHERE option_name = %s";
+                        $wpdb->query($wpdb->prepare($query, $key));
+                    }
+                }
+
+                //Add last version
+                SpeedyHelpers::addSetting('sp_version', SPEEDY_VERSION);
+            }
+        }
+
+    }
 }

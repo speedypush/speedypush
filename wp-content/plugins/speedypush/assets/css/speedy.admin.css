@@ -320,7 +320,7 @@
 }
 
 .bulkPush .option label.error:before {
-    content: "( ";
+   content: "( ";
 }
 .bulkPush .option label.error:after {
     content: " )";
@@ -510,6 +510,8 @@
 
 .registration-tmp #speedy-media-button {
     padding: 0 4px 0 2px;
+    font-size: 12px;
+    left: 8px;
 }
 
 .form-table #sp_registration_position {
@@ -522,6 +524,33 @@
 
 .form-table .registration-screen-number {
     width: 60px;
+}
+
+.custom-registration-settings {
+    display: none;
+}
+
+.custom-registration-settings-table thead tr th {
+    text-align: center;
+    padding: 2px 0;
+}
+
+.custom-registration-settings-table tbody tr td {
+    text-align: center;
+    padding: 5px;
+}
+
+.custom-registration-settings-table tbody tr td:first-child {
+    text-align: left;
+    font-weight: bold;
+}
+
+.custom-color, .custom-number {
+    width: 70px;
+}
+
+#advance-settings {
+    margin-left: 10px;
 }
 
 #stats .closeChart {

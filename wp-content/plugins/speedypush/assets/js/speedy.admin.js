@@ -395,6 +395,10 @@ var speedyAdmin = {
                     speedyAdmin.setRegistrationPreview();
                 });
 
+                jQuery('#advance-settings').click(function () {
+                    jQuery(".custom-registration-settings").toggle();
+                });
+
                 jQuery('.custom-color').ColorPicker({
                     onSubmit: function(hsb, hex, rgb, el) {
                         jQuery(el).val(hex);
