@@ -84,10 +84,15 @@ if (!class_exists("SpeedyAdmin")) {
             $response['message'] = 'unsuccessful';
     
             $subsId = isset($_POST['subsId']) ? $_POST['subsId'] : null;
-            $apiKey = get_option('sp_gcm_api_key');
+            $gcm = SpeedyHelpers::getSetting('sp_gcm');
+            $gcm = ($gcm && $gcm->value != null) ? json_decode($gcm->value) : null;
+            $apiKey = SpeedyHelpers::getOption('sp_gcm_api_key', $gcm);
     
-            if ($subsId && $subsId > 0 && $apiKey) {
-    
+            if ($subsId && $subsId > 0 && $apiKey != null) {
+
+                global $sp;
+                $setting = SpeedyHelpers::getSetting('sp_general');
+                $setting = ($setting && $setting->value != null) ? json_decode($setting->value) : null;
                 $pushId = rand(10000, 100000);
                 $url = isset($_POST['url']) ? $_POST['url'] : $sp['notification']['sp_notification_url'];
                 $urlValidate = parse_url($url, PHP_URL_QUERY);
@@ -105,7 +110,7 @@ if (!class_exists("SpeedyAdmin")) {
     
                 $pushData = json_encode($data['notification']);
     
-                if (get_option('sp_pushSendingType') == '1') { //Payload
+                if (SpeedyHelpers::getOption('sp_pushSendingType', $setting) == '1') { //Payload
                     
                 	require_once(SPEEDY_PLUGIN_DIR . 'vendor/autoload.php');
                 	$auth = array('GCM' => $apiKey);
@@ -572,11 +577,13 @@ if (!class_exists("SpeedyAdmin")) {
         {
             $results = array();
             $isFinish = false;
-            $apiKey = get_option('sp_gcm_api_key');
+            $gcm = SpeedyHelpers::getSetting('sp_gcm');
+            $gcm = ($gcm && $gcm->value != null) ? json_decode($gcm->value) : null;
+            $apiKey = SpeedyHelpers::getOption('sp_gcm_api_key', $gcm);
             $lastId = 0;
             $ttl = ($ttl <= 360) ? ($ttl * 3600) : $ttl; // seconds
 
-            if ($pushId && $apiKey) {
+            if ($pushId && $apiKey != null) {
 
                 $data = Speedy::getPushData($pushId);
                 $pushData = json_encode($data['notification']);
@@ -642,10 +649,12 @@ if (!class_exists("SpeedyAdmin")) {
         {
             $results = array();
             $isFinish = false;
-            $apiKey = get_option('sp_gcm_api_key');
+            $gcm = SpeedyHelpers::getSetting('sp_gcm');
+            $gcm = ($gcm && $gcm->value != null) ? json_decode($gcm->value) : null;
+            $apiKey = SpeedyHelpers::getOption('sp_gcm_api_key', $gcm);
             $lastId = 0;
 
-            if ($pushId && $apiKey) {
+            if ($pushId && $apiKey != null) {
 
                 if ($isSchedule) {
                     self::updatePushStatus($pushId, 1);
@@ -893,9 +902,11 @@ if (!class_exists("SpeedyAdmin")) {
          */
         public static function createManifestJsonFile()
         {
+            $gcm = SpeedyHelpers::getSetting('sp_gcm');
+            $gcm = ($gcm && $gcm->value != null) ? json_decode($gcm->value) : null;
             $content = file_get_contents(SPEEDY_PLUGIN_DIR . 'assets/js/source/manifest.json');
-            $content = str_replace('{GCM_PROJECT_NAME}', get_option('sp_gcm_project_name'), $content);
-            $content = str_replace('{GCM_SENDER_ID}', get_option('sp_gcm_sender_id'), $content);
+            $content = str_replace('{GCM_PROJECT_NAME}', SpeedyHelpers::getOption('sp_gcm_project_name', $gcm), $content);
+            $content = str_replace('{GCM_SENDER_ID}', SpeedyHelpers::getOption('sp_gcm_sender_id', $gcm), $content);
             self::copyFile($content, SPEEDY_PLUGIN_DIR . 'assets/js/', 'manifest.json');
         }
 
@@ -1069,8 +1080,6 @@ if (!class_exists("SpeedyAdmin")) {
 
             $settingsTable = $wpdb->prefix . 'speedy_settings';
             $optionsTable = $wpdb->prefix . 'options';
-            $createAt = SpeedyHelpers::getDateNow();
-            $ip = SpeedyHelpers::getIp();
 
             $query = "SELECT * FROM $settingsTable WHERE name = %s LIMIT 1";
             $version = $wpdb->query($wpdb->prepare($query, 'sp_version'));
@@ -1079,34 +1088,24 @@ if (!class_exists("SpeedyAdmin")) {
 
                 //Move settings (delete old and create new table)
                 $settings = array();
+                $options = array('sp_general', 'sp_registration', 'sp_gcm');
 
-                foreach ($sp['general'] as $key => $name) {
-                    $settings['sp_general'][$key] = get_option($key, $name);
-                }
-
-                $keys = array(
-                    'sp_registration_title', 'sp_registration_description',
-                    'sp_registration_allow', 'sp_registration_disallow',
-                    'sp_registration_image_url', 'sp_registration_position'
-                );
-                foreach ($keys as $key) {
-                    $settings['sp_registration'][$key] = get_option($key, '');
-                }
-
-                $keys = array('sp_gcm_project_name', 'sp_gcm_sender_id', 'sp_gcm_api_key');
-                foreach ($keys as $key) {
-                    $settings['sp_gcm'][$key] = get_option($key, '');
+                foreach ($options as $option) {
+                    foreach ($sp[$option] as $key => $name) {
+                        $settings[$option][$key] = get_option($key, $name);
+                    }
                 }
 
                 foreach ($settings as $name => $data) {
-
                     $json = json_encode($data);
+                    $result = SpeedyHelpers::addSetting($name, $json);
 
-                    SpeedyHelpers::addSetting($name, $json);
+                    if ($result) {
 
-                    foreach ($data as $key => $value) {
-                        $query = "DELETE FROM $optionsTable WHERE option_name = %s";
-                        $wpdb->query($wpdb->prepare($query, $key));
+                        foreach ($data as $key => $value) {
+                            $query = "DELETE FROM $optionsTable WHERE option_name = %s";
+                            $wpdb->query($wpdb->prepare($query, $key));
+                        }
                     }
                 }
 

@@ -447,6 +447,9 @@ if (!class_exists('Speedy')) {
          */
         public function getScriptsAndStyles()
         {
+            $setting = SpeedyHelpers::getSetting('sp_general');
+            $setting = ($setting && $setting->value != null) ? json_decode($setting->value) : null;
+
             wp_register_script('speedy-js', SPEEDY_PLUGIN_URL . 'assets/js/speedy.js', array('jquery'), SPEEDY_VERSION, true);
             wp_enqueue_style('speedy-css', SPEEDY_PLUGIN_URL . 'assets/css/speedy.css', array(), SPEEDY_VERSION);
 
@@ -457,13 +460,13 @@ if (!class_exists('Speedy')) {
                 'isPanel' => (is_admin()) ? 1 : 0,
                 'isTest' => 0,
                 'isLoad' => (SpeedyHelpers::checkManifestJsonFile()) ? 1 : 0,
-                'debug' => SpeedyHelpers::getSettings('sp_debugMode'),
-                'type' => SpeedyHelpers::getSettings('sp_registrationType'),
-                'overlay' => SpeedyHelpers::getSettings('sp_overlay'),
-                'overlayTime' => SpeedyHelpers::getSettings('sp_overlayTime'),
-                'gaEvent' => SpeedyHelpers::getSettings('sp_gaEvent'),
-                'allowTime' => SpeedyHelpers::getSettings('sp_registrationAllowTime'),
-                'disallowTime' => SpeedyHelpers::getSettings('sp_registrationDisallowTime'),
+                'debug' => SpeedyHelpers::getOption('sp_debugMode', $setting),
+                'type' => SpeedyHelpers::getOption('sp_registrationType', $setting),
+                'overlay' => SpeedyHelpers::getOption('sp_overlay', $setting),
+                'overlayTime' => SpeedyHelpers::getOption('sp_overlayTime', $setting),
+                'gaEvent' => SpeedyHelpers::getOption('sp_gaEvent', $setting),
+                'allowTime' => SpeedyHelpers::getOption('sp_registrationAllowTime', $setting),
+                'disallowTime' => SpeedyHelpers::getOption('sp_registrationDisallowTime', $setting),
                 'spend' => time()
             );
 

@@ -5,7 +5,10 @@ if (@$_GET['settings-updated']) {
     SpeedyAdmin::updateManifestJsonFile();
 }
 
-if (get_option('sp_registrationType') == '2') {
+$setting = SpeedyHelpers::getSetting('sp_general');
+$setting = ($setting && $setting->value != null) ? json_decode($setting->value) : null;
+
+if ($setting && SpeedyHelpers::getOption('sp_registrationType', $setting) == '2') {
     $arrayPages = ['general' => 'General', 'registration' => 'Custom Registration', 'firebase' => 'Firebase'];
     $arrayIcons = ['general' => 'fa fa-cog', 'registration' => 'fa fa-magic', 'firebase' => 'fa-cloud'];
 } else {

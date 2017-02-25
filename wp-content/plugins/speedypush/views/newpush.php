@@ -8,10 +8,14 @@ $page_title = __('New Push');
 $page_link = 'speedy-new';
 $page_dir = 'newpush';
 $status = array_search($activeTab, array_keys($arrayPages));
+$setting = SpeedyHelpers::getSetting('sp_general');
+$setting = ($setting && $setting->value != null) ? json_decode($setting->value) : null;
 
 if (!empty($_POST)) {
-    
-    if (get_option('sp_pushSendingType') == '1' && !extension_loaded('gmp')) {
+
+    $sendingType = SpeedyHelpers::getOption('sp_pushSendingType', $setting);
+
+    if ($sendingType == '1' && !extension_loaded('gmp')) {
         
         SpeedyAdmin::addMessage(
             __('<p>Push notifications could not be sent via Payload.</p>
@@ -45,7 +49,7 @@ if (!empty($_POST)) {
                     $_POST['description'],
                     $_POST['url'],
                     $_POST['image'],
-                    (get_option('sp_pushSendingType') == '1' ? 1 : 0), // 0- non-payload / 1- payload
+                    ($sendingType == '1' ? 1 : 0), // 0- non-payload / 1- payload
                     $ttl,
                     $scheduleTime,
                     $createdAt,
@@ -65,7 +69,7 @@ if (!empty($_POST)) {
                 SpeedyAdmin::addMessage(__('Scheduled push campaign is successfully saved.'), 'noShow notice-success');
             } else {
         
-                if (get_option('sp_pushSendingType') == '1') {
+                if ($sendingType == '1') {
                     SpeedyAdmin::sendPayloadPush($pushId, $ttl);
                 } else {
                     SpeedyAdmin::sendPush($pushId);
