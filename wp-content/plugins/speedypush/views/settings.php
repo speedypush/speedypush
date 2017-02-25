@@ -1,12 +1,12 @@
 <?php
 
-//update settings after saved
-if (@$_GET['settings-updated']) {
+if ($_POST) {
     SpeedyAdmin::updateManifestJsonFile();
+    $type = (isset($_POST['type'])) ? $_POST['type'] : null;
+    SpeedyAdmin::updateSettings($type);
 }
 
-$setting = SpeedyHelpers::getSetting('sp_general');
-$setting = ($setting && $setting->value != null) ? json_decode($setting->value) : null;
+$setting = SpeedyHelpers::getSettingOptions('sp_general');
 
 if ($setting && SpeedyHelpers::getOption('sp_registrationType', $setting) == '2') {
     $arrayPages = ['general' => 'General', 'registration' => 'Custom Registration', 'firebase' => 'Firebase'];

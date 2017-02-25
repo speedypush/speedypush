@@ -1,7 +1,6 @@
 <?php
 
-$registration = SpeedyHelpers::getSetting('sp_registration');
-$registration = ($registration && $registration->value != null) ? json_decode($registration->value) : null;
+$registration = SpeedyHelpers::getSettingOptions('sp_registration');
 
 $positionArray = array(
     'topLeft' => 'Top Left',
@@ -12,19 +11,9 @@ $positionArray = array(
     'bottomLeft' => 'Bottom Left'
 );
 
-if ($_POST) {
-    global $wpdb;
-    $table = $wpdb->prefix . 'options';
-    $name = 'sp_gaEvent';
-
-    $query = "DELETE FROM $table WHERE option_name = %s";
-    $result = $wpdb->query($wpdb->prepare($query, $name));
-}
-
 ?>
 
 <form method="POST">
-
     <div class="registration-tmp">
         <img id="image_preview"
              src="<?php echo SpeedyHelpers::getOption('sp_registration_image_url', $registration) ? SpeedyHelpers::getOption('sp_registration_image_url', $registration) : SPEEDY_PLUGIN_URL . 'assets/images/default-80.png'; ?>" width="80" height="80">
@@ -129,6 +118,7 @@ if ($_POST) {
         </table>
     </div>
 
+    <input type="hidden" name="type" value="sp_registration" />
     <?php echo submit_button(); ?>
 </form>
 

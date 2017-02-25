@@ -7,5 +7,4 @@ $activeTab = (isset($_GET['tab']) && isset($arrayPages[$_GET['tab']]) ? $_GET['t
 $page_title = __('Campaign Statistics');
 $page_link = 'speedy-statistics';
 $page_dir = 'statistics';
-$setting = SpeedyHelpers::getSetting('sp_general');
-$setting = ($setting && $setting->value != null) ? json_decode($setting->value) : null;
+$setting = SpeedyHelpers::getSettingOptions('sp_general');

@@ -1,37 +1,31 @@
-<?php
-
-?>
-
-<form action="options.php" method="POST">
-    <?php settings_fields('sp_setting_general'); ?>
-    <?php do_settings_sections('sp_setting_general'); ?>
+<form method="POST">
     <table class="form-table">
         <tbody>
-        <tr>
-            <th scope="row">
-                <?php SpeedyHelpers::showInfo(__('You can choose custom or native Google registration screen with this setting. If you want to use custom screen, you can create custom screen in Custom Registration tab in the settings.'), $setting); ?>
-                <?php _e('Registration Screen'); ?>
-            </th>
-            <td>
-                <fieldset>
-                    <label title="active">
-                        <input type="radio" name="sp_registrationType"
-                               value="0" <?php echo SpeedyHelpers::getOption('sp_registrationType', $setting) == 0 ? 'checked="checked"' : ''; ?> />
-                        <?php _e('Disabled (Off)'); ?>
-                    </label><br>
-                    <label title="active">
-                        <input type="radio" name="sp_registrationType"
-                               value="1" <?php echo SpeedyHelpers::getOption('sp_registrationType', $setting) == 1 ? 'checked="checked"' : ''; ?> />
-                        <?php _e('Native Registration'); ?>
-                    </label><br>
-                    <label title="active">
-                        <input type="radio" name="sp_registrationType"
-                               value="2" <?php echo SpeedyHelpers::getOption('sp_registrationType', $setting) == 2 ? 'checked="checked"' : ''; ?> />
-                        <?php _e('Custom Registration'); ?>
-                    </label><br>
-                </fieldset>
-            </td>
-        </tr>
+            <tr>
+                <th scope="row">
+                    <?php SpeedyHelpers::showInfo(__('You can choose custom or native Google registration screen with this setting. If you want to use custom screen, you can create custom screen in Custom Registration tab in the settings.'), $setting); ?>
+                    <?php _e('Registration Screen'); ?>
+                </th>
+                <td>
+                    <fieldset>
+                        <label title="active">
+                            <input type="radio" name="sp_registrationType"
+                                   value="0" <?php echo SpeedyHelpers::getOption('sp_registrationType', $setting) == 0 ? 'checked="checked"' : ''; ?> />
+                            <?php _e('Disabled (Off)'); ?>
+                        </label><br>
+                        <label title="active">
+                            <input type="radio" name="sp_registrationType"
+                                   value="1" <?php echo SpeedyHelpers::getOption('sp_registrationType', $setting) == 1 ? 'checked="checked"' : ''; ?> />
+                            <?php _e('Native Registration'); ?>
+                        </label><br>
+                        <label title="active">
+                            <input type="radio" name="sp_registrationType"
+                                   value="2" <?php echo SpeedyHelpers::getOption('sp_registrationType', $setting) == 2 ? 'checked="checked"' : ''; ?> />
+                            <?php _e('Custom Registration'); ?>
+                        </label><br>
+                    </fieldset>
+                </td>
+            </tr>
         <tr>
             <th scope="row">
                 <?php SpeedyHelpers::showInfo(__('You can add overlay behind the Google native registration screen.'), $setting); ?>
@@ -169,5 +163,6 @@
         </tbody>
     </table>
 
+    <input type="hidden" name="type" value="sp_general" />
     <?php echo submit_button(); ?>
 </form>

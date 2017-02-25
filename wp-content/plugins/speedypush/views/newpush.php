@@ -8,8 +8,7 @@ $page_title = __('New Push');
 $page_link = 'speedy-new';
 $page_dir = 'newpush';
 $status = array_search($activeTab, array_keys($arrayPages));
-$setting = SpeedyHelpers::getSetting('sp_general');
-$setting = ($setting && $setting->value != null) ? json_decode($setting->value) : null;
+$setting = SpeedyHelpers::getSettingOptions('sp_general');
 
 if (!empty($_POST)) {
 

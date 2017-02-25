@@ -447,8 +447,7 @@ if (!class_exists('Speedy')) {
          */
         public function getScriptsAndStyles()
         {
-            $setting = SpeedyHelpers::getSetting('sp_general');
-            $setting = ($setting && $setting->value != null) ? json_decode($setting->value) : null;
+            $setting = SpeedyHelpers::getSettingOptions('sp_general');
 
             wp_register_script('speedy-js', SPEEDY_PLUGIN_URL . 'assets/js/speedy.js', array('jquery'), SPEEDY_VERSION, true);
             wp_enqueue_style('speedy-css', SPEEDY_PLUGIN_URL . 'assets/css/speedy.css', array(), SPEEDY_VERSION);

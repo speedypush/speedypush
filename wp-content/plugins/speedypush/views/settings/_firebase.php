@@ -1,7 +1,6 @@
 <?php
 
-$gcm = SpeedyHelpers::getSetting('sp_gcm');
-$gcm = ($gcm && $gcm->value != null) ? json_decode($gcm->value) : null;
+$gcm = SpeedyHelpers::getSettingOptions('sp_gcm');
 
 ?>
 
@@ -15,9 +14,7 @@ $gcm = ($gcm && $gcm->value != null) ? json_decode($gcm->value) : null;
 
 <?php } ?>
 
-<form action="options.php" method="POST">
-    <?php settings_fields('sp_setting_gcm'); ?>
-    <?php do_settings_sections('sp_setting_gcm'); ?>
+<form method="POST">
     <table class="form-table">
         <tbody>
         <tr>
@@ -40,5 +37,6 @@ $gcm = ($gcm && $gcm->value != null) ? json_decode($gcm->value) : null;
         </tbody>
     </table>
 
+    <input type="hidden" name="type" value="sp_gcm" />
     <?php echo submit_button(); ?>
 </form>

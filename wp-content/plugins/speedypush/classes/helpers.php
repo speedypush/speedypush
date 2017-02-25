@@ -79,8 +79,7 @@ if (!class_exists("SpeedyHelpers")) {
          */
         public static function setManifestJsonFile()
         {
-            $gcm = SpeedyHelpers::getSetting('sp_gcm');
-            $gcm = ($gcm && $gcm->value != null) ? json_decode($gcm->value) : null;
+            $gcm = SpeedyHelpers::getSettingOptions('sp_gcm');
 
             if ($gcm && SpeedyHelpers::getOption('sp_gcm_sender_id', $gcm)) {
                 $path = SPEEDY_PLUGIN_URL . 'assets/js/';
@@ -106,8 +105,8 @@ if (!class_exists("SpeedyHelpers")) {
          */
         public static function getOption($name, $data, $type = 'sp_general')
         {
-            $value = ($data) ? $data->$name : null;
-            if ($value == null || $value == false) {
+            $value = ($data) ? $data[$name] : null;
+            if ($value == null || $value === false) {
 
                 global $sp;
                 $value = $sp[$type][$name];
@@ -243,6 +242,19 @@ if (!class_exists("SpeedyHelpers")) {
             }
             
             return $result;
+        }
+
+        /**
+         * Get setting items
+         * @param $type
+         * @return array|mixed|null|object
+         */
+        public static function getSettingOptions($type)
+        {
+            $options = self::getSetting($type);
+            $options = ($options && $options->value != null) ? json_decode($options->value, true) : null;
+
+            return $options;
         }
 
     }

@@ -14,7 +14,7 @@ $stats = SpeedyAdmin::getTotalStatistics($start, $end);
 
 <?php
 
-if ($stats && count($stats['logs'][1]) > 0) {
+if ($stats && $stats['logs'] && count($stats['logs'][1]) > 0) {
     ?>
 
     <!-- line chart canvas element -->

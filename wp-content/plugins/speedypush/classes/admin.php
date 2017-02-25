@@ -84,15 +84,13 @@ if (!class_exists("SpeedyAdmin")) {
             $response['message'] = 'unsuccessful';
     
             $subsId = isset($_POST['subsId']) ? $_POST['subsId'] : null;
-            $gcm = SpeedyHelpers::getSetting('sp_gcm');
-            $gcm = ($gcm && $gcm->value != null) ? json_decode($gcm->value) : null;
+            $gcm = SpeedyHelpers::getSettingOptions('sp_gcm');
             $apiKey = SpeedyHelpers::getOption('sp_gcm_api_key', $gcm);
     
             if ($subsId && $subsId > 0 && $apiKey != null) {
 
                 global $sp;
-                $setting = SpeedyHelpers::getSetting('sp_general');
-                $setting = ($setting && $setting->value != null) ? json_decode($setting->value) : null;
+                $setting = SpeedyHelpers::getSettingOptions('sp_general');
                 $pushId = rand(10000, 100000);
                 $url = isset($_POST['url']) ? $_POST['url'] : $sp['notification']['sp_notification_url'];
                 $urlValidate = parse_url($url, PHP_URL_QUERY);
@@ -577,8 +575,7 @@ if (!class_exists("SpeedyAdmin")) {
         {
             $results = array();
             $isFinish = false;
-            $gcm = SpeedyHelpers::getSetting('sp_gcm');
-            $gcm = ($gcm && $gcm->value != null) ? json_decode($gcm->value) : null;
+            $gcm = SpeedyHelpers::getSettingOptions('sp_gcm');
             $apiKey = SpeedyHelpers::getOption('sp_gcm_api_key', $gcm);
             $lastId = 0;
             $ttl = ($ttl <= 360) ? ($ttl * 3600) : $ttl; // seconds
@@ -649,8 +646,7 @@ if (!class_exists("SpeedyAdmin")) {
         {
             $results = array();
             $isFinish = false;
-            $gcm = SpeedyHelpers::getSetting('sp_gcm');
-            $gcm = ($gcm && $gcm->value != null) ? json_decode($gcm->value) : null;
+            $gcm = SpeedyHelpers::getSettingOptions('sp_gcm');
             $apiKey = SpeedyHelpers::getOption('sp_gcm_api_key', $gcm);
             $lastId = 0;
 
@@ -902,8 +898,7 @@ if (!class_exists("SpeedyAdmin")) {
          */
         public static function createManifestJsonFile()
         {
-            $gcm = SpeedyHelpers::getSetting('sp_gcm');
-            $gcm = ($gcm && $gcm->value != null) ? json_decode($gcm->value) : null;
+            $gcm = SpeedyHelpers::getSettingOptions('sp_gcm');
             $content = file_get_contents(SPEEDY_PLUGIN_DIR . 'assets/js/source/manifest.json');
             $content = str_replace('{GCM_PROJECT_NAME}', SpeedyHelpers::getOption('sp_gcm_project_name', $gcm), $content);
             $content = str_replace('{GCM_SENDER_ID}', SpeedyHelpers::getOption('sp_gcm_sender_id', $gcm), $content);
@@ -1065,6 +1060,25 @@ if (!class_exists("SpeedyAdmin")) {
         public static function addMessage($message, $class)
         {
             printf('<div id="swal" class="%1$s">%2$s</div>', $class, $message);
+        }
+
+        /**
+         * Update setting for settings pages
+         * @param $type
+         * @return array|bool
+         */
+        public static function updateSettings($type)
+        {
+            global $sp;
+            $data = array();
+
+            foreach ($sp[$type] as $key => $value) {
+                $data[$key] = isset($_POST[$key]) ? $_POST[$key] : $value;
+            }
+
+            $result = SpeedyHelpers::addSetting($type, json_encode($data));
+
+            return ($result) ? $data : false;
         }
 
         /**

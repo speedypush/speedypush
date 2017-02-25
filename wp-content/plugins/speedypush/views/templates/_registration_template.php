@@ -1,7 +1,6 @@
 <?php
 
-$registration = SpeedyHelpers::getSetting('sp_registration');
-$registration = ($registration && $registration->value != null) ? json_decode($registration->value) : null;
+$registration = SpeedyHelpers::getSettingOptions('sp_registration');
 
 ?>
 
