@@ -266,7 +266,7 @@
     height: 18px;
     vertical-align: text-top;
     margin: 0 2px;
-    background: 0 0
+    background: 0 0;
 }
 
 .bulkPush .leftSide .add_media span.wp-media-buttons-icon:before,
@@ -320,7 +320,7 @@
 }
 
 .bulkPush .option label.error:before {
-   content: "( ";
+    content: "( ";
 }
 .bulkPush .option label.error:after {
     content: " )";
@@ -374,8 +374,34 @@
     height: 110px;
 }
 
+.custom-edit-area {
+    min-height: 150px;
+}
+
+.custom-edit-fonts, .custom-edit-backgrounds, .custom-edit-borders {
+    float: left;
+    min-width: 200px;
+    margin-left: 25px;
+    margin-top: 5px;
+}
+
+.custom-edit-backgrounds, .custom-edit-borders {
+    margin-left: 0;
+}
+
+.custom-edit-fonts span, .custom-edit-backgrounds span, .custom-edit-borders span {
+    width: 85px;
+    display: inline-block;
+    font-weight: bold;
+}
+
+.custom-position {
+    width: 135px !important;
+}
+
 .registration-tmp {
     position: relative;
+    float: left;
     width: 380px;
     min-height: 150px;
     padding: 0;
@@ -544,7 +570,7 @@
 }
 
 .tab-container #table-conversion {
-	margin-top: 30px;
+    margin-top: 30px;
 }
 
 .nav > li > a:not(.active) {
@@ -1879,13 +1905,13 @@ h1[id] {
 }
 
 #table-conversion th, #table-conversion td {
-	width: 12%;
-	text-align: center;
+    width: 12%;
+    text-align: center;
 }
 
 #table-conversion th:nth-child(6), #table-conversion td:nth-child(6),
 #table-conversion th:nth-child(7), #table-conversion td:nth-child(7) {
-	width: 20%;
+    width: 20%;
 }
 
 /*
