@@ -15,7 +15,7 @@ $positionArray = array(
     <?php settings_fields('sp_setting_registration'); ?>
     <?php do_settings_sections('sp_setting_registration'); ?>
 
-    <div class="registration-tmp">
+    <div class="registration-tmp" style="float: left;">
         <img id="image_preview"
              src="<?php echo get_option('sp_registration_image_url') ? get_option('sp_registration_image_url') : SPEEDY_PLUGIN_URL . 'assets/images/default-80.png'; ?>" width="80" height="80">
         <input type="hidden" name="sp_registration_image_url" id="image"
@@ -32,6 +32,27 @@ $positionArray = array(
         <input name="sp_registration_allow" type="text" class="sp_registration_allow"
                value="<?php echo get_option('sp_registration_allow'); ?>" maxlength="20">
     </div>
+
+    <div style="float: left; margin-left: 30px; padding-top: 5px;">
+        <p><span style="width: 80px; display: inline-block">Background:</span> <input type="text" maxlength="6" size="6" id="custom-bcakground" value="00ff00" /></p>
+        <p><span style="width: 80px; display: inline-block">Border:</span> <input type="text" maxlength="6" size="6" id="custom-border" value="0000ff" /></p>
+        <p><span style="width: 80px; display: inline-block">Allow:</span> <input type="text" maxlength="6" size="6" id="custom-allow" value="ff0000" /></p>
+        <p><span style="width: 80px; display: inline-block">Disallow:</span> <input type="text" maxlength="6" size="6" id="custom-disallow" value="ff0000" /></p>
+    </div>
+
+    <script>
+        $('#colorpickerField1, #colorpickerField2, #colorpickerField3, #colorpickerField4').ColorPicker({
+            onSubmit: function(hsb, hex, rgb, el) {
+                $(el).val(hex);
+                $(el).ColorPickerHide();
+            },
+            onBeforeShow: function () {
+                $(this).ColorPickerSetColor(this.value);
+            }
+        }).bind('keyup', function(){
+            $(this).ColorPickerSetColor(this.value);
+        });
+    </script>
 
     <table class="form-table">
         <tbody>
