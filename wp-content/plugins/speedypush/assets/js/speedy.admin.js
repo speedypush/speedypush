@@ -106,6 +106,12 @@ var speedyAdmin = {
                         speedy.options.isTest = '1';
                         speedy.options.type = '1';
                         speedy.initialize();
+                        setTimeout(function () {
+                            jQuery('#testPush').attr('disabled', true);
+                            setTimeout(function () {
+                                jQuery('#testPush').attr('disabled', false);
+                            }, 3000);
+                        }, 200);
                     }
                 });
             });
