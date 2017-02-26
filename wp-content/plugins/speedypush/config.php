@@ -26,7 +26,7 @@ $sp['limit'] = array(
 
 // notification settings
 $sp['notification'] = array(
-    'sp_notification_icon_url' => SPEEDY_PLUGIN_URL . 'assets/images/default-80-white.png',
+    'sp_notification_icon_url' => SPEEDY_PLUGIN_URL . 'assets/images/empty-80.png',
     'sp_notification_title' => __('Default notification title'),
     'sp_notification_description' => __('Default notification message'),
     'sp_notification_url' => site_url()
