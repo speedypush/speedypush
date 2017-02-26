@@ -1,7 +1,9 @@
 <?php
 
-if ($_POST)
+if ($_POST) {
+    SpeedyAdmin::customizeRegistrationScreen();
     SpeedyHelpers::pre($_POST, true);
+}
 
 $type = 'sp_registration';
 $registration = SpeedyHelpers::getSettingOptions($type);
@@ -78,46 +80,18 @@ $positionArray = array(
                 </tr>
             </thead>
             <tbody>
-                <tr>
-                    <td><?php _e('Font Color'); ?></td>
-                    <td></td>
-                    <td><input type="text" name="font-color-title" class="custom-color" value="ff0000" maxlength="6" /></td>
-                    <td><input type="text" name="font-color-description" class="custom-color" value="ff0000" maxlength="6" /></td>
-                    <td><input type="text" name="font-color-allow" class="custom-color" value="ff0000" maxlength="6" /></td>
-                    <td><input type="text" name="font-color-disallow" class="custom-color" value="ff0000" maxlength="6" /></td>
-                </tr>
-                <tr>
-                    <td><?php _e('Border Color'); ?></td>
-                    <td><input type="text" name="border-color-window" class="custom-color" value="ff0000" maxlength="6" /></td>
-                    <td></td>
-                    <td></td>
-                    <td><input type="text" name="border-color-allow" class="custom-color" value="ff0000" maxlength="6" /></td>
-                    <td><input type="text" name="border-color-disallow" class="custom-color" value="ff0000" maxlength="6" /></td>
-                </tr>
-                <tr>
-                    <td><?php _e('Background'); ?></td>
-                    <td><input type="text" name="background-color-window" class="custom-color" value="ff0000" maxlength="6" /></td>
-                    <td></td>
-                    <td></td>
-                    <td><input type="text" name="background-color-allow" class="custom-color" value="ff0000" maxlength="6" /></td>
-                    <td><input type="text" name="background-color-disallow" class="custom-color" value="ff0000" maxlength="6" /></td>
-                </tr>
-                <tr>
-                    <td><?php _e('Font Size'); ?></td>
-                    <td></td>
-                    <td><input type="number" name="font-size-title" class="custom-number" value="14" min="10" max="24" /></td>
-                    <td><input type="number" name="font-size-description" class="custom-number" value="12" min="10" max="18" /></td>
-                    <td><input type="number" name="font-size-allow" class="custom-number" value="12" min="8" max="16" /></td>
-                    <td><input type="number" name="font-size-disallow" class="custom-number" value="12" min="8" max="16" /></td>
-                </tr>
-                <tr>
-                    <td><?php _e('Border Size'); ?></td>
-                    <td><input type="number" name="border-size-window" class="custom-number" value="1" min="1" max="10" /></td>
-                    <td></td>
-                    <td></td>
-                    <td><input type="number" name="border-size-allow" class="custom-number" value="1" min="1" max="10" /></td>
-                    <td><input type="number" name="border-size-disallow" class="custom-number" value="1" min="1" max="10" /></td>
-                </tr>
+                <?php foreach (SpeedyAdmin::customizeDefaultData() as $default) { ?>
+                    <tr>
+                        <td><?php echo $default['name']; ?></td>
+                        <?php foreach ($default['data'] as $key => $data) { ?>
+                            <td>
+                                <?php if ($data != null) { ?>
+                                    <input type="text" name="<?php echo $data['name']; ?>" value="<?php echo $data['default']; ?>" class="custom-color" maxlength="6" />
+                                <?php } ?>
+                            </td>
+                        <?php } ?>
+                    </tr>
+                <?php } ?>
             </tbody>
         </table>
     </div>

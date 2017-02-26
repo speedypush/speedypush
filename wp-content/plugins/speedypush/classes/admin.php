@@ -1128,32 +1128,95 @@ if (!class_exists("SpeedyAdmin")) {
             }
         }
 
-        public static function customizeRegistrationScreen()
+        public static function customizeDefaultData()
         {
             $customRegistration = array(
-                'color' => array(
-                    'font-color-title' => array('speedy-registration-notification-title' => '#000000'),
-                    'font-color-description' => array('speedy-registration-notification-description' => '#000000'),
-                    'font-color-allow' => array('speedy-registration-allow-button' => '#ffffff', 'replace' => '#ffffff !important'),
-                    'font-color-disallow' => array('speedy-registration-disallow-button' => '#000000', 'replace' => '#000000 !important'),
-                    'border-color-window' => array('speedy-registration-notification' => '#bababa'),
-                    'border-color-allow' => array('speedy-registration-allow-button' => '#059833'),
-                    'border-color-disallow' => array('speedy-registration-disallow-button' => '#bababa'),
-                    'background-color-window' => array('speedy-registration-notification' => '#fbfbfb'),
-                    'background-color-allow' => array('speedy-registration-allow-button' => '#00C33D', 'replace' => '#00C33D !important'),
-                    'background-color-disallow' => array('speedy-registration-disallow-button' => '#f9f9f9', 'replace' => '#f9f9f9 !important'),
+                array('name' => 'Font Color', 'numeric' => false, 'prefix' => '#', 'suffix' => '', 'type' => 'color',
+                    'data' => array(
+                        null,
+                        'font-color-title' => array('name' => 'speedy-registration-notification-title', 'default' => '#000000', 'important' => false),
+                        'font-color-description' => array('name' => 'speedy-registration-notification-description', 'default' => '#000000', 'important' => false),
+                        'font-color-allow' => array('name' => 'speedy-registration-allow-button', 'default' => '#ffffff', 'important' => true),
+                        'font-color-disallow' => array('name' => 'speedy-registration-disallow-button', 'default' => '#000000', 'important' => true),
+                    )
                 ),
-                'size' => array(
-                    'font-size-title' => array('speedy-registration-notification-title' => 14),
-                    'font-size-description' => array('speedy-registration-notification-description' => 12),
-                    'font-size-allow' => array('speedy-registration-allow-button' => 12),
-                    'font-size-disallow' => array('speedy-registration-disallow-button' => 12),
-                    'border-size-window' => array('speedy-registration-notification' => 1),
-                    'border-size-allow' => array('speedy-registration-allow-button' => 1),
-                    'border-size-disallow' => array('speedy-registration-disallow-button' => 1),
-                )
+                array('name' => 'Border Color', 'numeric' => false, 'prefix' => '#', 'suffix' => '', 'type' => 'border-color',
+                    'data' => array(
+                        'border-color-window' => array('name' => 'speedy-registration-notification', 'default' => '#bababa', 'important' => false),
+                        null,
+                        null,
+                        'border-color-allow' => array('name' => 'speedy-registration-allow-button', 'default' => '#059833', 'important' => false),
+                        'border-color-disallow' => array('name' => 'speedy-registration-disallow-button', 'default' => '#bababa', 'important' => false),
+                    )
+                ),
+                array('name' => 'Background', 'numeric' => false, 'prefix' => '#', 'suffix' => '', 'type' => 'background-color',
+                    'data' => array(
+                        'background-color-window' => array('name' => 'speedy-registration-notification', 'default' => '#fbfbfb', 'important' => false),
+                        null,
+                        null,
+                        'background-color-allow' => array('name' => 'speedy-registration-allow-button', 'default' => '#00C33D', 'important' => true),
+                        'background-color-disallow' => array('name' => 'speedy-registration-disallow-button', 'default' => '#f9f9f9', 'important' => true),
+                    )
+                ),
+                array('name' => 'Font Size', 'numeric' => true, 'prefix' => '', 'suffix' => 'px', 'type' => 'font-size',
+                    'data' => array(
+                        null,
+                        'font-size-title' => array('name' => 'speedy-registration-notification-title', 'default' => 14, 'important' => false),
+                        'font-size-description' => array('name' => 'speedy-registration-notification-description', 'default' => 12, 'important' => false),
+                        'font-size-allow' => array('name' => 'speedy-registration-allow-button', 'default' => 12, 'important' => false),
+                        'font-size-disallow' => array('name' => 'speedy-registration-disallow-button', 'default' => 12, 'important' => false),
+                    )
+                ),
+                array('name' => 'Border Width', 'numeric' => true, 'prefix' => '', 'suffix' => 'px', 'type' => 'border-width',
+                    'data' => array(
+                        'border-width-window' => array('name' => 'speedy-registration-notification', 'default' => 1, 'important' => false),
+                        null,
+                        null,
+                        'border-width-allow' => array('name' => 'speedy-registration-allow-button', 'default' => 1, 'important' => false),
+                        'border-width-disallow' => array('name' => 'speedy-registration-disallow-button', 'default' => 1, 'important' => false),
+                    )
+                ),
             );
+
+            return $customRegistration;
+        }
+
+        public static function customizeRegistrationScreen()
+        {
+            $css = array();
+            $customRegistration = self::customizeDefaultData();
+
+            foreach ($customRegistration as $custom) {
+                foreach ($custom['data'] as $key => $data) {
+                    if ($data != null) {
+
+                        $value = (isset($_POST[$key])) ? $_POST[$key] : null;
+                        $value = ($value != null) ? $value : $data['default'];
+
+                        if ($custom['numeric']) {
+                            $value = (is_numeric($value)) ? $value : $data['default'];
+                        }
+
+                        $value = $custom['prefix'] . $value . $custom['suffix'];
+                        $value .= ($data['important']) ? ' !important' : '';
+                        $css[] = '.' . $data['name'] . '{' . $custom['type'] . ':' . $value . ';}';
+                    }
+                }
+            }
+
+            /*
+            echo "<pre>";
+            print_r($css);
+            die();
+            */
+
+            $cssData = implode('', $css);
+            echo $cssData;
+            die();
+            //TODO: add result to css file
         }
 
     }
 }
+
+//TODO: http://tutorialzine.com/2014/12/you-dont-need-icons-here-are-100-unicode-symbols-that-you-can-use/

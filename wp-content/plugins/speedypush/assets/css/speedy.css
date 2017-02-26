@@ -175,7 +175,6 @@
     z-index: 16777269;
 }
 
-
 /* Should be end because overwrite speedy notification screen style on mobile devices */
 @media all and (max-width: 421px) {
     .speedy-registration-notification {
