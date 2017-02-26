@@ -1128,5 +1128,32 @@ if (!class_exists("SpeedyAdmin")) {
             }
         }
 
+        public static function customizeRegistrationScreen()
+        {
+            $customRegistration = array(
+                'color' => array(
+                    'font-color-title' => array('speedy-registration-notification-title' => '#000000'),
+                    'font-color-description' => array('speedy-registration-notification-description' => '#000000'),
+                    'font-color-allow' => array('speedy-registration-allow-button' => '#ffffff', 'replace' => '#ffffff !important'),
+                    'font-color-disallow' => array('speedy-registration-disallow-button' => '#000000', 'replace' => '#000000 !important'),
+                    'border-color-window' => array('speedy-registration-notification' => '#bababa'),
+                    'border-color-allow' => array('speedy-registration-allow-button' => '#059833'),
+                    'border-color-disallow' => array('speedy-registration-disallow-button' => '#bababa'),
+                    'background-color-window' => array('speedy-registration-notification' => '#fbfbfb'),
+                    'background-color-allow' => array('speedy-registration-allow-button' => '#00C33D', 'replace' => '#00C33D !important'),
+                    'background-color-disallow' => array('speedy-registration-disallow-button' => '#f9f9f9', 'replace' => '#f9f9f9 !important'),
+                ),
+                'size' => array(
+                    'font-size-title' => array('speedy-registration-notification-title' => 14),
+                    'font-size-description' => array('speedy-registration-notification-description' => 12),
+                    'font-size-allow' => array('speedy-registration-allow-button' => 12),
+                    'font-size-disallow' => array('speedy-registration-disallow-button' => 12),
+                    'border-size-window' => array('speedy-registration-notification' => 1),
+                    'border-size-allow' => array('speedy-registration-allow-button' => 1),
+                    'border-size-disallow' => array('speedy-registration-disallow-button' => 1),
+                )
+            );
+        }
+
     }
 }

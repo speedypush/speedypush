@@ -1,5 +1,8 @@
 <?php
 
+if ($_POST)
+    SpeedyHelpers::pre($_POST, true);
+
 $type = 'sp_registration';
 $registration = SpeedyHelpers::getSettingOptions($type);
 
