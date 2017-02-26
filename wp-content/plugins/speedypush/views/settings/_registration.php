@@ -1,6 +1,7 @@
 <?php
 
-$registration = SpeedyHelpers::getSettingOptions('sp_registration');
+$type = 'sp_registration';
+$registration = SpeedyHelpers::getSettingOptions($type);
 
 $positionArray = array(
     'topLeft' => 'Top Left',
@@ -16,20 +17,20 @@ $positionArray = array(
 <form method="POST">
     <div class="registration-tmp">
         <img id="image_preview"
-             src="<?php echo SpeedyHelpers::getOption('sp_registration_image_url', $registration) ? SpeedyHelpers::getOption('sp_registration_image_url', $registration) : SPEEDY_PLUGIN_URL . 'assets/images/default-80.png'; ?>" width="80" height="80">
+             src="<?php echo SpeedyHelpers::getOption('sp_registration_image_url', $registration, $type) ? SpeedyHelpers::getOption('sp_registration_image_url', $registration, $type) : SPEEDY_PLUGIN_URL . 'assets/images/default-80.png'; ?>" width="80" height="80">
         <input type="hidden" name="sp_registration_image_url" id="image"
-               value="<?php echo SpeedyHelpers::getOption('sp_registration_image_url', $registration); ?>">
+               value="<?php echo SpeedyHelpers::getOption('sp_registration_image_url', $registration, $type); ?>">
         <button type="button" id="speedy-media-button" class="button add_media"
                 data-editor="content"><span class="wp-media-buttons-icon"></span> <?php _e('Add Image'); ?>
         </button>
         <textarea name="sp_registration_title" class="sp_registration_title"
-                  maxlength="80"><?php echo SpeedyHelpers::getOption('sp_registration_title', $registration); ?></textarea>
+                  maxlength="80"><?php echo SpeedyHelpers::getOption('sp_registration_title', $registration, $type); ?></textarea>
         <textarea name="sp_registration_description" class="sp_registration_description"
-                  maxlength="100"><?php echo SpeedyHelpers::getOption('sp_registration_description', $registration); ?></textarea>
+                  maxlength="100"><?php echo SpeedyHelpers::getOption('sp_registration_description', $registration, $type); ?></textarea>
         <input name="sp_registration_disallow" type="text" class="sp_registration_disallow"
-               value="<?php echo SpeedyHelpers::getOption('sp_registration_disallow', $registration); ?>" maxlength="20">
+               value="<?php echo SpeedyHelpers::getOption('sp_registration_disallow', $registration, $type); ?>" maxlength="20">
         <input name="sp_registration_allow" type="text" class="sp_registration_allow"
-               value="<?php echo SpeedyHelpers::getOption('sp_registration_allow', $registration); ?>" maxlength="20">
+               value="<?php echo SpeedyHelpers::getOption('sp_registration_allow', $registration, $type); ?>" maxlength="20">
     </div>
 
     <table class="form-table">
@@ -43,8 +44,8 @@ $positionArray = array(
                             <?php
                             foreach ($positionArray as $position => $text) {
                                 echo '<option value="' . $position . '" ' .
-                                    (SpeedyHelpers::getOption('sp_registration_position', $registration) ?
-                                        (SpeedyHelpers::getOption('sp_registration_position', $registration) == $position ? 'selected' : '') :
+                                    (SpeedyHelpers::getOption('sp_registration_position', $registration, $type) ?
+                                        (SpeedyHelpers::getOption('sp_registration_position', $registration, $type) == $position ? 'selected' : '') :
                                         ($position == 'topCenter') ? 'selected' : '') .
                                     '>' . $text . '</option>';
                             }
@@ -126,18 +127,18 @@ $positionArray = array(
      onclick="this.style.display = 'none';" style="display: none;" >
     <div class="speedy-registration-notification-inner-container">
         <div class="speedy-registration-notification-image-container">
-            <img src="<?php echo SpeedyHelpers::getOption('sp_registration_image_url', $registration); ?>" class="speedy-registration-notification-image" width="80" height="80"></div>
+            <img src="<?php echo SpeedyHelpers::getOption('sp_registration_image_url', $registration, $type); ?>" class="speedy-registration-notification-image" width="80" height="80"></div>
         <div class="speedy-registration-notification-text-container">
-            <div class="speedy-registration-notification-title"><?php echo SpeedyHelpers::getOption('sp_registration_title', $registration); ?></div>
-            <div class="speedy-registration-notification-description"><?php echo SpeedyHelpers::getOption('sp_registration_description', $registration); ?>
+            <div class="speedy-registration-notification-title"><?php echo SpeedyHelpers::getOption('sp_registration_title', $registration, $type); ?></div>
+            <div class="speedy-registration-notification-description"><?php echo SpeedyHelpers::getOption('sp_registration_description', $registration, $type); ?>
             </div>
         </div>
         <div style="clear: both;">
             <div class="speedy-registration-notification-button-container">
                 <button
-                    class="speedy-registration-notification-button speedy-registration-disallow-button"><?php echo SpeedyHelpers::getOption('sp_registration_disallow', $registration); ?></button>
+                    class="speedy-registration-notification-button speedy-registration-disallow-button"><?php echo SpeedyHelpers::getOption('sp_registration_disallow', $registration, $type); ?></button>
                 <button
-                    class="speedy-registration-notification-button speedy-registration-allow-button"><?php echo SpeedyHelpers::getOption('sp_registration_allow', $registration); ?></button>
+                    class="speedy-registration-notification-button speedy-registration-allow-button"><?php echo SpeedyHelpers::getOption('sp_registration_allow', $registration, $type); ?></button>
             </div>
             <div style="clear: both;"></div>
         </div>
