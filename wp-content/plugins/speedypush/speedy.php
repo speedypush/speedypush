@@ -18,7 +18,7 @@ if (!function_exists('add_action')) {
     exit;
 }
 
-define('SPEEDY_VERSION', '1.0.1');
+define('SPEEDY_VERSION', '1.1.0');
 define('WP_BASE_DIR', ABSPATH); // If you changed base path, you should change ABSPATH to your own!
 define('SPEEDY_PLUGIN_DIR', plugin_dir_path(__FILE__));
 

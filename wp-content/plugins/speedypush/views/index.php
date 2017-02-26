@@ -1,4 +1,5 @@
 <?php if (isset($_GET['update'])) SpeedyAdmin::updateVersion(); ?>
+<?php $version = SpeedyHelpers::getSetting('sp_version'); ?>
 
 <div class="speedy-container page-welcome">
     <div class="bs-docs-section">
@@ -8,13 +9,17 @@
     </div>
 
     <div class="tab-container">
-        <p>
-            <form method="POST">
-                <span>Now new version alive. </span>
-                <a href="admin.php?page=speedy-plugin&update=<?php _e(SPEEDY_VERSION); ?>">Update</a>
-                Speedy Push now.
-            </form>
-        </p>
+        <?php if (!$version) { ?>
+            <p>
+                <div class="bs-callout bs-callout-info speedy-extra-info">
+                    <form method="POST">
+                        <span>Speedy Push Wordpress plugin new version alive. </span>
+                        <a href="admin.php?page=speedy-plugin&update=<?php _e(SPEEDY_VERSION); ?>">Update</a>
+                        Speedy Push now.
+                    </form>
+                </div>
+            </p>
+        <?php } ?>
 
         <p>
             Speedy Push is a browser notification plugin developed for Wordpress & Woocommerce. Wordpress site users
