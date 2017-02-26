@@ -392,6 +392,11 @@ var speedy = {
         //Firstly init
         this.debugger('Speedy Version: ' + this.options.version);
 
+        if (typeof jQuery == 'undefined') {
+            this.debugger('jQuery is undefined error.');
+            return;
+        }
+
         if ((this.options.isPanel != '1' || this.options.isTest == '1') &&
             this.options.isLoad == '1' && this.checkBrowser('Chrome')) {
 
