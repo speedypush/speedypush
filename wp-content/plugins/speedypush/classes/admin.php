@@ -484,7 +484,6 @@ if (!class_exists("SpeedyAdmin")) {
         public static function getStats($params, $result)
         {
             global $wpdb;
-            global $chartOptions;
             $search = $params['search'];
             $start = $params['start'];
             $limit = $params['limit'];
@@ -766,8 +765,7 @@ if (!class_exists("SpeedyAdmin")) {
                 $query = "SELECT * FROM $table WHERE id = $id LIMIT 1";
                 $subscribers = $wpdb->get_results($query);
             }
-            
-            
+
             if ($subscribers) {
 
                 foreach ($subscribers as $subscriber) {
@@ -822,6 +820,7 @@ if (!class_exists("SpeedyAdmin")) {
                 echo $message;
                 wp_die();
             } else {
+                self::createCustomCssFile();
                 self::createSwFile();
                 self::createManifestJsonFile();
                 self::createTables();
@@ -833,6 +832,7 @@ if (!class_exists("SpeedyAdmin")) {
          * @param $content
          * @param $fileDir
          * @param $fileName
+         * @return mixed
          */
         public static function copyFile($content, $fileDir, $fileName)
         {
@@ -845,7 +845,9 @@ if (!class_exists("SpeedyAdmin")) {
 
             $targetDir = $wp_filesystem->find_folder($fileDir);
             $targetFile = trailingslashit($targetDir) . $fileName;
-            $wp_filesystem->put_contents($targetFile, $content, FS_CHMOD_FILE);
+            $result = $wp_filesystem->put_contents($targetFile, $content, FS_CHMOD_FILE);
+
+            return $result;
         }
 
         /**
@@ -879,8 +881,20 @@ if (!class_exists("SpeedyAdmin")) {
          */
         public static function updateManifestJsonFile()
         {
+            self::createCustomCssFile();
             self::createSwFile();
             self::createManifestJsonFile();
+        }
+
+        /**
+         * Create speedy.css file
+         * @param string $customCss
+         */
+        public static function createCustomCssFile($customCss = '')
+        {
+            $content = file_get_contents(SPEEDY_PLUGIN_DIR . 'assets/css/source/speedy.css');
+            $content = str_replace('/* {{SPEEDY_CUSTOM_CSS}} */', $customCss, $content);
+            self::copyFile($content, SPEEDY_PLUGIN_DIR . 'assets/css/', 'speedy.css');
         }
 
         /**
@@ -1080,7 +1094,11 @@ if (!class_exists("SpeedyAdmin")) {
 
             return ($result) ? $data : false;
         }
-        
+
+        /**
+         * Update speedy rady to use status
+         * @return false|int
+         */
         public static function updateLoadStatus()
         {
             $general = SpeedyHelpers::getSettingOptions('sp_general');
@@ -1140,7 +1158,11 @@ if (!class_exists("SpeedyAdmin")) {
             }
         }
 
-        public static function customizeDefaultData()
+        /**
+         * Custom registration screen inputs
+         * @return array
+         */
+        public static function customRegistrationDefaultData()
         {
             $customRegistration = array(
                 array('name' => 'Font Color', 'numeric' => false, 'prefix' => '#', 'suffix' => '', 'type' => 'color',
@@ -1187,18 +1209,21 @@ if (!class_exists("SpeedyAdmin")) {
                         'border-width-allow' => array('name' => 'speedy-registration-allow-button', 'default' => 1, 'important' => false),
                         'border-width-disallow' => array('name' => 'speedy-registration-disallow-button', 'default' => 1, 'important' => false),
                     )
-                ),
+                )
             );
 
             return $customRegistration;
         }
 
-        public static function customizeRegistrationScreen()
+        /**
+         * Create custom registration screen css
+         */
+        public static function createCustomRegistrationCss()
         {
             $css = array();
-            $customRegistration = self::customizeDefaultData();
+            $default = self::customRegistrationDefaultData();
 
-            foreach ($customRegistration as $custom) {
+            foreach ($default as $custom) {
                 foreach ($custom['data'] as $key => $data) {
                     if ($data != null) {
 
@@ -1216,19 +1241,13 @@ if (!class_exists("SpeedyAdmin")) {
                 }
             }
 
-            /*
-            echo "<pre>";
-            print_r($css);
-            die();
-            */
-
-            $cssData = implode('', $css);
-            echo $cssData;
-            die();
-            // TODO: add result to css file
+            if ($css) {
+                $cssData = implode('', $css);
+                self::createCustomCssFile($cssData);
+            }
         }
 
     }
 }
 
-// TODO: http://tutorialzine.com/2014/12/you-dont-need-icons-here-are-100-unicode-symbols-that-you-can-use/
+// TODO: Emoji - http://tutorialzine.com/2014/12/you-dont-need-icons-here-are-100-unicode-symbols-that-you-can-use/

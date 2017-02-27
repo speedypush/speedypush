@@ -640,4 +640,3 @@ if (!class_exists('Speedy')) {
     }
 
 }
-

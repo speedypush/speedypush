@@ -38,5 +38,6 @@ if (!class_exists("SpeedyWidgets")) {
         {
             require_once SPEEDY_PLUGIN_DIR . 'views/widgets/_chart_widget.php';
         }
+
     }
 }

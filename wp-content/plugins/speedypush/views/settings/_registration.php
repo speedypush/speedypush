@@ -1,8 +1,7 @@
 <?php
 
 if ($_POST) {
-    SpeedyAdmin::customizeRegistrationScreen();
-    SpeedyHelpers::pre($_POST, true);
+    SpeedyAdmin::createCustomRegistrationCss();
 }
 
 $type = 'sp_registration';
@@ -80,13 +79,13 @@ $positionArray = array(
                 </tr>
             </thead>
             <tbody>
-                <?php foreach (SpeedyAdmin::customizeDefaultData() as $default) { ?>
+                <?php foreach (SpeedyAdmin::customRegistrationDefaultData() as $default) { ?>
                     <tr>
                         <td><?php echo $default['name']; ?></td>
                         <?php foreach ($default['data'] as $key => $data) { ?>
                             <td>
                                 <?php if ($data != null) { ?>
-                                    <input type="text" name="<?php echo $data['name']; ?>" value="<?php echo $data['default']; ?>" class="custom-color" maxlength="6" />
+                                    <input type="text" name="<?php echo $key; ?>" value="<?php echo $data['default']; ?>" class="custom-color" maxlength="6" />
                                 <?php } ?>
                             </td>
                         <?php } ?>
