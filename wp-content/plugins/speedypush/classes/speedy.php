@@ -501,6 +501,7 @@ if (!class_exists('Speedy')) {
             global $wpdb;
             global $sp;
             $table = $wpdb->prefix . 'speedy_pushes';
+            $push = false;
 
             if ($pushId > 0) {
 
@@ -508,7 +509,7 @@ if (!class_exists('Speedy')) {
                 $push = $wpdb->get_row($wpdb->prepare($query, $pushId));
             }
 
-            if ($pushId < 1 || !$push) {
+            if (!$push) {
 
                 $query = "SELECT * FROM $table ORDER BY id DESC LIMIT 1";
                 $push = $wpdb->get_row($query);
@@ -541,7 +542,10 @@ if (!class_exists('Speedy')) {
             $data = SpeedyHelpers::getSetting('sp_testPush');
             
             if ($data && $data->value != null) {
-                $result['notification'] = json_decode($data->value);
+                $notification = json_decode($data->value);
+                $notification->title = stripslashes($notification->title);
+                $notification->description = stripslashes($notification->description);
+                $result['notification'] = $notification;
             }
             
             return $result;
@@ -555,8 +559,14 @@ if (!class_exists('Speedy')) {
             if (isset($_GET['pushId']) && !empty($_GET['pushId'])) {
 
                 $pushId = $_GET['pushId'];
+                $pushData = false;
                 
-                $pushData = self::getPushTestData();
+                if (!($pushId > 0)) {
+                    $pushData = self::getPushTestData();
+                }
+                
+                //TODO: test push zaman kontrol max 1-2 dk
+                
                 if (!$pushData) {
                     $pushData = self::getPushData($pushId);
                 }
