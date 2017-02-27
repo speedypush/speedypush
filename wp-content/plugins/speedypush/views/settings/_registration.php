@@ -6,6 +6,7 @@ if ($_POST) {
 
 $type = 'sp_registration';
 $registration = SpeedyHelpers::getSettingOptions($type);
+$customCss = SpeedyAdmin::getCustomRegistrationCss();
 
 $positionArray = array(
     'topLeft' => 'Top Left',
@@ -18,10 +19,23 @@ $positionArray = array(
 
 ?>
 
+<style>
+<?php
+foreach ($customCss as $custom) {
+    foreach ($custom['data'] as $key => $data) {
+        if ($data != null) {
+            $value = $custom['prefix'] . $data['default'] . $custom['suffix'];
+            echo '.' . $data['panel'] . '{' . $custom['type'] . ':' . $value . ';}';
+        }
+    }
+}
+?>
+</style>
+
 <form method="POST">
-    <div class="registration-tmp">
+    <div class="registration-template">
         <img id="image_preview"
-             src="<?php echo SpeedyHelpers::getOption('sp_registration_image_url', $registration, $type) ? SpeedyHelpers::getOption('sp_registration_image_url', $registration, $type) : SPEEDY_PLUGIN_URL . 'assets/images/default-80.png'; ?>" width="80" height="80">
+             src="<?php echo SpeedyHelpers::getOption('sp_registration_image_url', $registration, $type) ? SpeedyHelpers::getOption('sp_registration_image_url', $registration, $type) : SPEEDY_PLUGIN_URL . 'assets/images/default-80.png'; ?>">
         <input type="hidden" name="sp_registration_image_url" id="image"
                value="<?php echo SpeedyHelpers::getOption('sp_registration_image_url', $registration, $type); ?>">
         <button type="button" id="speedy-media-button" class="button add_media"
@@ -79,7 +93,7 @@ $positionArray = array(
                 </tr>
             </thead>
             <tbody>
-                <?php foreach (SpeedyAdmin::getCustomRegistrationCss() as $default) { ?>
+                <?php foreach ($customCss as $default) { ?>
                     <tr>
                         <td><?php echo $default['name']; ?></td>
                         <?php foreach ($default['data'] as $key => $data) { ?>
@@ -109,18 +123,25 @@ $positionArray = array(
      onclick="this.style.display = 'none';" style="display: none;" >
     <div class="speedy-registration-notification-inner-container">
         <div class="speedy-registration-notification-image-container">
-            <img src="<?php echo SpeedyHelpers::getOption('sp_registration_image_url', $registration, $type); ?>" class="speedy-registration-notification-image" width="80" height="80"></div>
+            <img src="<?php echo SpeedyHelpers::getOption('sp_registration_image_url', $registration, $type); ?>"
+                 class="speedy-registration-notification-image" width="80" height="80">
+        </div>
         <div class="speedy-registration-notification-text-container">
-            <div class="speedy-registration-notification-title"><?php echo SpeedyHelpers::getOption('sp_registration_title', $registration, $type); ?></div>
-            <div class="speedy-registration-notification-description"><?php echo SpeedyHelpers::getOption('sp_registration_description', $registration, $type); ?>
+            <div class="speedy-registration-notification-title">
+                <?php echo SpeedyHelpers::getOption('sp_registration_title', $registration, $type); ?>
+            </div>
+            <div class="speedy-registration-notification-description">
+                <?php echo SpeedyHelpers::getOption('sp_registration_description', $registration, $type); ?>
             </div>
         </div>
         <div style="clear: both;">
             <div class="speedy-registration-notification-button-container">
-                <button
-                    class="speedy-registration-notification-button speedy-registration-disallow-button"><?php echo SpeedyHelpers::getOption('sp_registration_disallow', $registration, $type); ?></button>
-                <button
-                    class="speedy-registration-notification-button speedy-registration-allow-button"><?php echo SpeedyHelpers::getOption('sp_registration_allow', $registration, $type); ?></button>
+                <button class="speedy-registration-notification-button speedy-registration-disallow-button">
+                    <?php echo SpeedyHelpers::getOption('sp_registration_disallow', $registration, $type); ?>
+                </button>
+                <button class="speedy-registration-notification-button speedy-registration-allow-button">
+                    <?php echo SpeedyHelpers::getOption('sp_registration_allow', $registration, $type); ?>
+                </button>
             </div>
             <div style="clear: both;"></div>
         </div>

@@ -1168,46 +1168,46 @@ if (!class_exists("SpeedyAdmin")) {
                 array('name' => 'Font Color', 'numeric' => false, 'prefix' => '#', 'suffix' => '', 'type' => 'color',
                     'data' => array(
                         null,
-                        'font-color-title' => array('name' => 'speedy-registration-notification-title', 'default' => '000000', 'important' => false),
-                        'font-color-description' => array('name' => 'speedy-registration-notification-description', 'default' => '000000', 'important' => false),
-                        'font-color-allow' => array('name' => 'speedy-registration-allow-button', 'default' => 'ffffff', 'important' => true),
-                        'font-color-disallow' => array('name' => 'speedy-registration-disallow-button', 'default' => '000000', 'important' => true),
+                        'font-color-title' => array('name' => 'speedy-registration-notification-title', 'default' => '000000', 'important' => false, 'panel' => 'sp_registration_title'),
+                        'font-color-description' => array('name' => 'speedy-registration-notification-description', 'default' => '000000', 'important' => false, 'panel' => 'sp_registration_description'),
+                        'font-color-allow' => array('name' => 'speedy-registration-allow-button', 'default' => 'ffffff', 'important' => true, 'panel' => 'sp_registration_allow'),
+                        'font-color-disallow' => array('name' => 'speedy-registration-disallow-button', 'default' => '000000', 'important' => true, 'panel' => 'sp_registration_disallow'),
                     )
                 ),
                 array('name' => 'Border Color', 'numeric' => false, 'prefix' => '#', 'suffix' => '', 'type' => 'border-color',
                     'data' => array(
-                        'border-color-window' => array('name' => 'speedy-registration-notification', 'default' => 'bababa', 'important' => false),
+                        'border-color-window' => array('name' => 'speedy-registration-notification', 'default' => 'bababa', 'important' => false, 'panel' => 'registration-template'),
                         null,
                         null,
-                        'border-color-allow' => array('name' => 'speedy-registration-allow-button', 'default' => '059833', 'important' => false),
-                        'border-color-disallow' => array('name' => 'speedy-registration-disallow-button', 'default' => 'bababa', 'important' => false),
+                        'border-color-allow' => array('name' => 'speedy-registration-allow-button', 'default' => '059833', 'important' => false, 'panel' => 'sp_registration_allow'),
+                        'border-color-disallow' => array('name' => 'speedy-registration-disallow-button', 'default' => 'bababa', 'important' => false, 'panel' => 'sp_registration_disallow'),
                     )
                 ),
                 array('name' => 'Background', 'numeric' => false, 'prefix' => '#', 'suffix' => '', 'type' => 'background-color',
                     'data' => array(
-                        'background-color-window' => array('name' => 'speedy-registration-notification', 'default' => 'fbfbfb', 'important' => false),
+                        'background-color-window' => array('name' => 'speedy-registration-notification', 'default' => 'fbfbfb', 'important' => false, 'panel' => 'registration-template'),
                         null,
                         null,
-                        'background-color-allow' => array('name' => 'speedy-registration-allow-button', 'default' => '00C33D', 'important' => true),
-                        'background-color-disallow' => array('name' => 'speedy-registration-disallow-button', 'default' => 'f9f9f9', 'important' => true),
+                        'background-color-allow' => array('name' => 'speedy-registration-allow-button', 'default' => '00C33D', 'important' => true, 'panel' => 'sp_registration_allow'),
+                        'background-color-disallow' => array('name' => 'speedy-registration-disallow-button', 'default' => 'f9f9f9', 'important' => true, 'panel' => 'sp_registration_disallow'),
                     )
                 ),
                 array('name' => 'Font Size', 'numeric' => true, 'prefix' => '', 'suffix' => 'px', 'type' => 'font-size',
                     'data' => array(
                         null,
-                        'font-size-title' => array('name' => 'speedy-registration-notification-title', 'default' => 14, 'important' => false),
-                        'font-size-description' => array('name' => 'speedy-registration-notification-description', 'default' => 12, 'important' => false),
-                        'font-size-allow' => array('name' => 'speedy-registration-allow-button', 'default' => 12, 'important' => false),
-                        'font-size-disallow' => array('name' => 'speedy-registration-disallow-button', 'default' => 12, 'important' => false),
+                        'font-size-title' => array('name' => 'speedy-registration-notification-title', 'default' => 14, 'important' => false, 'panel' => 'sp_registration_title'),
+                        'font-size-description' => array('name' => 'speedy-registration-notification-description', 'default' => 12, 'important' => false, 'panel' => 'sp_registration_description'),
+                        'font-size-allow' => array('name' => 'speedy-registration-allow-button', 'default' => 12, 'important' => false, 'panel' => 'sp_registration_allow'),
+                        'font-size-disallow' => array('name' => 'speedy-registration-disallow-button', 'default' => 12, 'important' => false, 'panel' => 'sp_registration_disallow'),
                     )
                 ),
                 array('name' => 'Border Width', 'numeric' => true, 'prefix' => '', 'suffix' => 'px', 'type' => 'border-width',
                     'data' => array(
-                        'border-width-window' => array('name' => 'speedy-registration-notification', 'default' => 1, 'important' => false),
+                        'border-width-window' => array('name' => 'speedy-registration-notification', 'default' => 1, 'important' => false, 'panel' => 'registration-template'),
                         null,
                         null,
-                        'border-width-allow' => array('name' => 'speedy-registration-allow-button', 'default' => 1, 'important' => false),
-                        'border-width-disallow' => array('name' => 'speedy-registration-disallow-button', 'default' => 1, 'important' => false),
+                        'border-width-allow' => array('name' => 'speedy-registration-allow-button', 'default' => 1, 'important' => false, 'panel' => 'sp_registration_allow'),
+                        'border-width-disallow' => array('name' => 'speedy-registration-disallow-button', 'default' => 1, 'important' => false, 'panel' => 'sp_registration_disallow'),
                     )
                 )
             );
@@ -1234,7 +1234,7 @@ if (!class_exists("SpeedyAdmin")) {
                     }
                 }
             }
-            
+
             return $defaultCss;
         }
 
