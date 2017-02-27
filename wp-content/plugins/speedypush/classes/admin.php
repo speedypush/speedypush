@@ -1159,12 +1159,12 @@ if (!class_exists("SpeedyAdmin")) {
         }
 
         /**
-         * Custom registration screen inputs
+         * Custom registration screen default inputs
          * @return array
          */
-        public static function customRegistrationDefaultData()
+        public static function getCustomRegistrationDefaultCss()
         {
-            $customRegistration = array(
+            $customCss = array(
                 array('name' => 'Font Color', 'numeric' => false, 'prefix' => '#', 'suffix' => '', 'type' => 'color',
                     'data' => array(
                         null,
@@ -1212,7 +1212,30 @@ if (!class_exists("SpeedyAdmin")) {
                 )
             );
 
-            return $customRegistration;
+            return $customCss;
+        }
+
+        /**
+         * Get custom registration css or default
+         * @return array
+         */
+        public static function getCustomRegistrationCss()
+        {
+            $defaultCss = self::getCustomRegistrationDefaultCss();
+            $css = SpeedyHelpers::getSettingOptions('sp_customRegistrationCss');
+
+            if ($css) {
+
+                foreach ($defaultCss as $index => $default) {
+                    foreach ($default['data'] as $key => $data) {
+                        if ($data != null) {
+                            $defaultCss[$index]['data'][$key]['default'] = $css[$key];
+                        }
+                    }
+                }
+            }
+            
+            return $defaultCss;
         }
 
         /**
@@ -1221,7 +1244,8 @@ if (!class_exists("SpeedyAdmin")) {
         public static function createCustomRegistrationCss()
         {
             $css = array();
-            $default = self::customRegistrationDefaultData();
+            $json = array();
+            $default = self::getCustomRegistrationDefaultCss();
 
             foreach ($default as $custom) {
                 foreach ($custom['data'] as $key => $data) {
@@ -1229,6 +1253,7 @@ if (!class_exists("SpeedyAdmin")) {
 
                         $value = (isset($_POST[$key])) ? $_POST[$key] : null;
                         $value = ($value != null) ? $value : $data['default'];
+                        $json[$key] = $value;
 
                         if ($custom['numeric']) {
                             $value = (is_numeric($value)) ? $value : $data['default'];
@@ -1244,6 +1269,7 @@ if (!class_exists("SpeedyAdmin")) {
             if ($css) {
                 $cssData = implode('', $css);
                 self::createCustomCssFile($cssData);
+                SpeedyHelpers::addSetting('sp_customRegistrationCss', json_encode($json));
             }
         }
 

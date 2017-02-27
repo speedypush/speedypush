@@ -79,13 +79,19 @@ $positionArray = array(
                 </tr>
             </thead>
             <tbody>
-                <?php foreach (SpeedyAdmin::customRegistrationDefaultData() as $default) { ?>
+                <?php foreach (SpeedyAdmin::getCustomRegistrationCss() as $default) { ?>
                     <tr>
                         <td><?php echo $default['name']; ?></td>
                         <?php foreach ($default['data'] as $key => $data) { ?>
                             <td>
                                 <?php if ($data != null) { ?>
-                                    <input type="text" name="<?php echo $key; ?>" value="<?php echo $data['default']; ?>" class="custom-color" maxlength="6" />
+                                    <?php if ($default['numeric']) { ?>
+                                        <input type="number" name="<?php echo $key; ?>" value="<?php echo $data['default']; ?>"
+                                               class="custom-number" min="1" max="50" />
+                                    <?php } else { ?>
+                                        <input type="text" name="<?php echo $key; ?>" value="<?php echo $data['default']; ?>"
+                                               class="custom-color" maxlength="6" />
+                                    <?php } ?>
                                 <?php } ?>
                             </td>
                         <?php } ?>

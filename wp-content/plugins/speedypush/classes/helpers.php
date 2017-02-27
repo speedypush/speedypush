@@ -11,17 +11,17 @@ if (!class_exists("SpeedyHelpers")) {
         {
             load_plugin_textdomain('speedypush', false, SPEEDY_PLUGIN_DIR . 'lang/');
         }
-        
+
         /**
          * Obtain the path to the admin directory.
          * @return string
          */
         public static function getAdminDir()
         {
-        	return str_replace(site_url('/'), ABSPATH, admin_url());
+            return str_replace(site_url('/'), ABSPATH, admin_url());
         }
 
-        
+
         /**
          * Check is plugin page or not
          * @return boolean
@@ -31,11 +31,11 @@ if (!class_exists("SpeedyHelpers")) {
             $status = false;
             $pages = array('speedy-plugin', 'speedy-new', 'speedy-pushes', 'speedy-statistics', 'speedy-subscribers', 'speedy-settings');
             $page = (isset($_GET['page'])) ? $_GET['page'] : null;
-            
+
             if (in_array($page, $pages)) {
                 $status = true;
             }
-            
+
             return $status;
         }
 
@@ -203,7 +203,7 @@ if (!class_exists("SpeedyHelpers")) {
         {
             global $wpdb;
             $table = $wpdb->prefix . 'speedy_settings';
-            
+
             $query = "SELECT id, name, value FROM $table WHERE name = %s LIMIT 1";
             return $wpdb->get_row($wpdb->prepare($query, $name));
         }
@@ -217,30 +217,34 @@ if (!class_exists("SpeedyHelpers")) {
         public static function addSetting($name, $value)
         {
             global $wpdb;
-            $table = $wpdb->prefix . 'speedy_settings';
+            $result = false;
             $createdAt = self::getDateNow();
             $ip = self::getIp();
-            
-            $setting = self::getSetting($name);
-                
-            if (!$setting) {
-                
-                $query = "INSERT INTO $table (name, value, updated_at, created_at, ip, status)
-                            VALUES
-                          (%s, %s, %s, %s, %s, %s)";
-                $result = $wpdb->query(
-                    $wpdb->prepare($query, $name, $value, $createdAt, $createdAt, $ip, '1')
-                );
-            } else {
-                
-                $query = "UPDATE $table SET
-                              value = %s,
-                              updated_at = %s,
-                              ip = %s
-                            WHERE name = %s LIMIT 1";
-                $result = $wpdb->query($wpdb->prepare($query, $value, $createdAt, $ip, $name));
+            $table = $wpdb->prefix . 'speedy_settings';
+
+            if ($name != null) {
+
+                $setting = self::getSetting($name);
+
+                if (!$setting) {
+
+                    $query = "INSERT INTO $table (name, value, updated_at, created_at, ip, status)
+                                VALUES
+                              (%s, %s, %s, %s, %s, %s)";
+                    $result = $wpdb->query(
+                        $wpdb->prepare($query, $name, $value, $createdAt, $createdAt, $ip, '1')
+                    );
+                } else {
+
+                    $query = "UPDATE $table SET
+                                value = %s,
+                                updated_at = %s,
+                                ip = %s
+                              WHERE name = %s LIMIT 1";
+                    $result = $wpdb->query($wpdb->prepare($query, $value, $createdAt, $ip, $name));
+                }
             }
-            
+
             return $result;
         }
 
