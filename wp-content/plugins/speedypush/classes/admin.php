@@ -108,7 +108,7 @@ if (!class_exists("SpeedyAdmin")) {
     
                 $pushData = json_encode($data['notification']);
     
-                if (SpeedyHelpers::getOption('sp_pushSendingType', $setting) == '1') { //Payload
+                if (SpeedyHelpers::getOption('sp_pushSendingType', $setting) == '1') { // Payload
                     
                 	require_once(SPEEDY_PLUGIN_DIR . 'vendor/autoload.php');
                 	$auth = array('GCM' => $apiKey);
@@ -126,7 +126,7 @@ if (!class_exists("SpeedyAdmin")) {
                         $response['status'] = 1;
                         $response['message'] = 'successful';
                 	}
-                } else { //Simple
+                } else { // Simple
                 
                     $result = SpeedyHelpers::addSetting('sp_testPush', $pushData);
                     if ($result) {
@@ -1080,6 +1080,15 @@ if (!class_exists("SpeedyAdmin")) {
 
             return ($result) ? $data : false;
         }
+        
+        public static function updateLoadStatus()
+        {
+            $general = SpeedyHelpers::getSettingOptions('sp_general');
+            $general['sp_isLoad'] = (SpeedyHelpers::checkManifestJsonFile()) ? 1 : 0;
+            $result = SpeedyHelpers::addSetting('sp_general', json_encode($general));
+            
+            return $result;
+        }
 
         /**
          * Update speedy version
@@ -1089,7 +1098,7 @@ if (!class_exists("SpeedyAdmin")) {
             global $wpdb;
             global $sp;
 
-            //Firstly create tables
+            // Firstly create tables
             self::createTables();
 
             $settingsTable = $wpdb->prefix . 'speedy_settings';
@@ -1098,9 +1107,9 @@ if (!class_exists("SpeedyAdmin")) {
             $query = "SELECT * FROM $settingsTable WHERE name = %s LIMIT 1";
             $version = $wpdb->query($wpdb->prepare($query, 'sp_version'));
 
-            if (!$version || $version->value != SPEEDY_VERSION) { //Control version
+            if (!$version || $version->value != SPEEDY_VERSION) { // Version control
 
-                //Move settings (delete old and create new table)
+                // Move settings (delete old settings and move speedy_settings table)
                 $settings = array();
                 $options = array('sp_general', 'sp_registration', 'sp_gcm');
 
@@ -1122,8 +1131,11 @@ if (!class_exists("SpeedyAdmin")) {
                         }
                     }
                 }
+                
+                // Update speedy load status
+                self::updateLoadStatus();
 
-                //Add last version
+                // Add lastest version
                 SpeedyHelpers::addSetting('sp_version', SPEEDY_VERSION);
             }
         }
@@ -1213,10 +1225,10 @@ if (!class_exists("SpeedyAdmin")) {
             $cssData = implode('', $css);
             echo $cssData;
             die();
-            //TODO: add result to css file
+            // TODO: add result to css file
         }
 
     }
 }
 
-//TODO: http://tutorialzine.com/2014/12/you-dont-need-icons-here-are-100-unicode-symbols-that-you-can-use/
+// TODO: http://tutorialzine.com/2014/12/you-dont-need-icons-here-are-100-unicode-symbols-that-you-can-use/

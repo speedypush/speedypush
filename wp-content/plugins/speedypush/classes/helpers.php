@@ -246,10 +246,10 @@ if (!class_exists("SpeedyHelpers")) {
 
         /**
          * Get setting items
-         * @param $type
+         * @param string $type
          * @return array|mixed|null|object
          */
-        public static function getSettingOptions($type)
+        public static function getSettingOptions($type = 'sp_general')
         {
             $options = self::getSetting($type);
             $options = ($options && $options->value != null) ? json_decode($options->value, true) : null;

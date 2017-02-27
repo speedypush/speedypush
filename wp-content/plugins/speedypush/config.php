@@ -36,13 +36,14 @@ $sp['notification'] = array(
 $sp['sp_general'] = array(
     'sp_registrationType' => 0,
     'sp_overlay' => 1,
+    'sp_overlayTime' => 5000,
     'sp_helpMessages' => 1,
     'sp_gaEvent' => 0,
     'sp_debugMode' => 0,
+    'sp_isLoad' => 0,
     'sp_pushSendingType' => 0,
     'sp_registrationAllowTime' => 365,
-    'sp_registrationDisallowTime' => 2,
-    'sp_overlayTime' => 5000
+    'sp_registrationDisallowTime' => 2
 );
 
 // registration settings

@@ -458,7 +458,7 @@ if (!class_exists('Speedy')) {
                 'swUrl' => site_url('/') . 'sw.js',
                 'isPanel' => (is_admin()) ? 1 : 0,
                 'isTest' => 0,
-                'isLoad' => (SpeedyHelpers::checkManifestJsonFile()) ? 1 : 0,
+                'isLoad' => SpeedyHelpers::getOption('sp_isLoad', $setting),
                 'debug' => SpeedyHelpers::getOption('sp_debugMode', $setting),
                 'type' => SpeedyHelpers::getOption('sp_registrationType', $setting),
                 'overlay' => SpeedyHelpers::getOption('sp_overlay', $setting),
@@ -565,7 +565,7 @@ if (!class_exists('Speedy')) {
                     $pushData = self::getPushTestData();
                 }
                 
-                //TODO: test push zaman kontrol max 1-2 dk
+                // TODO: test push zaman kontrol max 1-2 dk
                 
                 if (!$pushData) {
                     $pushData = self::getPushData($pushId);

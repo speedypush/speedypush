@@ -4,6 +4,7 @@ if ($_POST) {
     SpeedyAdmin::updateManifestJsonFile();
     $type = (isset($_POST['type'])) ? $_POST['type'] : null;
     SpeedyAdmin::updateSettings($type);
+    SpeedyAdmin::updateLoadStatus();
 }
 
 $setting = SpeedyHelpers::getSettingOptions('sp_general');
