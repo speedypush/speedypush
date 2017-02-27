@@ -9,7 +9,7 @@ CREATE TABLE IF NOT EXISTS `{wp_prefix}speedy_stat_logs` (
   `subs_id` int(11) UNSIGNED NOT NULL,
   `log_type` tinyint(3) UNSIGNED NOT NULL,
   `log_count` int(11) UNSIGNED NOT NULL,
-  `created_at` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  `created_at` datetime NOT NULL,
   `ip` varchar(20) NOT NULL,
   PRIMARY KEY (`id`),
   KEY `push_id` (`push_id`),
