@@ -397,7 +397,7 @@ var speedy = {
         
             if ((opt.isPanel != '1' || opt.isTest == '1') && opt.isLoad == '1' && this.checkBrowser('Chrome')) {
     
-                //TODO: load jQuery if not exists
+                // TODO: load jQuery if not exists
                 if (typeof jQuery == 'undefined') {
                     this.debugger('jQuery is undefined error.');
                     return;
