@@ -105,7 +105,7 @@ if (!class_exists("SpeedyHelpers")) {
          */
         public static function getOption($name, $data, $type = 'sp_general')
         {
-            $value = ($data) ? $data[$name] : null;
+            $value = ($data && isset($data[$name])) ? $data[$name] : null;
             if ($value == null || $value === false) {
 
                 global $sp;
