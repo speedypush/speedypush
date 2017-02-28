@@ -27,12 +27,12 @@
             <li>Choose expire date for notification.</li>
             <li>Easy Google Analytics integration.</li>
             <li>Google Chrome desktop & mobile support.</li>
+            <li>Push notification testing before sending to subscribers.</li>
         </ul>
 
         <h4>Coming Soon</h4>
         <ul>
             <li>Segmented push notification.</li>
-            <li>Push notification testing before sending to subscribers.</li>
             <li>New registration templates.</li>
             <li>A/B testing for push notification and registration templates.</li>
             <li>Send notification with lovely emojies.</li>
@@ -54,6 +54,12 @@
 
         <h4>Changelog</h4>
         <ul>
+            <li>
+                <div>01/03/2017 - v1.1.0</div>
+                <div>- Push notification testing before sending</div>
+                <div>- SQL old version table create fix</div>
+            </li>
+
             <li>
                 <div>22/02/2017 - v1.0.1</div>
                 <div>- Panel style overwrite fix</div>
