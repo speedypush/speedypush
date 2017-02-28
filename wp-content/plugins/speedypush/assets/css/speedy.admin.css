@@ -1012,7 +1012,7 @@ h4 code {
 }
 
 .carbonad #azcarbon > img {
-    display: none; /* hide what I assume are tracking images */
+    display: none; /* Hide what I assume are tracking images */
 }
 
 @media (min-width: 480px) {

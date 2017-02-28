@@ -448,19 +448,25 @@ if (!class_exists('Speedy')) {
         public function getScriptsAndStyles()
         {
             $setting = SpeedyHelpers::getSettingOptions('sp_general');
+            $type = SpeedyHelpers::getOption('sp_registrationType', $setting);
+            $isPanel = (is_admin()) ? 1 : 0;
 
-            wp_register_script('speedy-js', SPEEDY_PLUGIN_URL . 'assets/js/speedy.js', array('jquery'), SPEEDY_VERSION, true);
+            wp_register_script('speedy-js', SPEEDY_PLUGIN_URL . 'assets/js/speedy.js', array(), SPEEDY_VERSION, true);
             wp_enqueue_style('speedy-css', SPEEDY_PLUGIN_URL . 'assets/css/speedy.css', array(), SPEEDY_VERSION);
+            
+            if ($type == '2' && !$isPanel) {
+                wp_enqueue_style('custom-registration-css', SPEEDY_PLUGIN_URL . 'assets/css/speedy.custom.registration.css', array(), SPEEDY_VERSION);
+            }
 
             $options = array(
                 'version' => SPEEDY_VERSION,
                 'ajaxUrl' => admin_url('admin-ajax.php'),
                 'swUrl' => site_url('/') . 'sw.js',
-                'isPanel' => (is_admin()) ? 1 : 0,
                 'isTest' => 0,
+                'isPanel' => $isPanel,
+                'type' => $type,
                 'isLoad' => SpeedyHelpers::getOption('sp_isLoad', $setting),
                 'debug' => SpeedyHelpers::getOption('sp_debugMode', $setting),
-                'type' => SpeedyHelpers::getOption('sp_registrationType', $setting),
                 'overlay' => SpeedyHelpers::getOption('sp_overlay', $setting),
                 'overlayTime' => SpeedyHelpers::getOption('sp_overlayTime', $setting),
                 'gaEvent' => SpeedyHelpers::getOption('sp_gaEvent', $setting),

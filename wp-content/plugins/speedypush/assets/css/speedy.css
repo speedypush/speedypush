@@ -1,6 +1,6 @@
 /* Frontend css */
 
-.hide {
+.speedy-hide {
     display: none;
 }
 
@@ -175,8 +175,6 @@
     z-index: 16777269;
 }
 
-/* Do not delete! If the code are being deleted, custom css will not work */
-/* {{SPEEDY_CUSTOM_CSS}} */
 
 /* Should be end because overwrite speedy notification screen style on mobile devices */
 @media all and (max-width: 421px) {

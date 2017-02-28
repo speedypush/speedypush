@@ -19,19 +19,6 @@ $positionArray = array(
 
 ?>
 
-<style>
-<?php
-foreach ($customCss as $custom) {
-    foreach ($custom['data'] as $key => $data) {
-        if ($data != null) {
-            $value = $custom['prefix'] . $data['default'] . $custom['suffix'];
-            echo '.' . $data['panel'] . '{' . $custom['type'] . ':' . $value . ';}';
-        }
-    }
-}
-?>
-</style>
-
 <form method="POST">
     <div class="registration-template">
         <img id="image_preview"

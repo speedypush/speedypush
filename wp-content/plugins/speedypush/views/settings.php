@@ -1,7 +1,7 @@
 <?php
 
 if ($_POST) {
-    SpeedyAdmin::updateManifestJsonFile();
+    SpeedyAdmin::updateStaticFiles();
     $type = (isset($_POST['type'])) ? $_POST['type'] : null;
     SpeedyAdmin::updateSettings($type);
     SpeedyAdmin::updateLoadStatus();
