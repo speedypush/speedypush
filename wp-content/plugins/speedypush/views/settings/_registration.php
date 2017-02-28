@@ -22,7 +22,7 @@ $positionArray = array(
 <form method="POST">
     <div class="registration-template">
         <img id="image_preview"
-             src="<?php echo SpeedyHelpers::getOption('sp_registration_image_url', $registration, $type) ? SpeedyHelpers::getOption('sp_registration_image_url', $registration, $type) : SPEEDY_PLUGIN_URL . 'assets/images/default-80.png'; ?>">
+             src="<?php echo SpeedyHelpers::getOption('sp_registration_image_url', $registration, $type) ? SpeedyHelpers::getOption('sp_registration_image_url', $registration, $type) : SPEEDY_PLUGIN_URL . 'assets/images/default-64.png'; ?>">
         <input type="hidden" name="sp_registration_image_url" id="image"
                value="<?php echo SpeedyHelpers::getOption('sp_registration_image_url', $registration, $type); ?>">
         <button type="button" id="speedy-media-button" class="button add_media"

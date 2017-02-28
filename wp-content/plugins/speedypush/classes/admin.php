@@ -1171,52 +1171,61 @@ if (!class_exists("SpeedyAdmin")) {
          */
         public static function getCustomRegistrationDefaultCss()
         {
+            
+            $names = array(
+                'window' => array('frontend' => 'speedy-registration-notification', 'panel' =>'registration-template'),
+                'title' => array('frontend' => 'speedy-registration-notification .speedy-registration-notification-title', 'panel' =>'registration-template .sp_registration_title'),
+                'description' => array('frontend' => 'speedy-registration-notification .speedy-registration-notification-description', 'panel' =>'registration-template .sp_registration_description'),
+                'allow' => array('frontend' => 'speedy-registration-notification .speedy-registration-allow-button', 'panel' =>'registration-template .sp_registration_allow'),
+                'disallow' => array('frontend' => 'speedy-registration-notification .speedy-registration-disallow-button', 'panel' =>'registration-template .sp_registration_disallow'),
+            );
+            
             $customCss = array(
                 array('name' => 'Font Color', 'numeric' => false, 'prefix' => '#', 'suffix' => '', 'type' => 'color',
                     'data' => array(
                         null,
-                        'font-color-title' => array('name' => 'speedy-registration-notification-title', 'default' => '000000', 'important' => false, 'panel' => 'sp_registration_title'),
-                        'font-color-description' => array('name' => 'speedy-registration-notification-description', 'default' => '000000', 'important' => false, 'panel' => 'sp_registration_description'),
-                        'font-color-allow' => array('name' => 'speedy-registration-allow-button', 'default' => 'ffffff', 'important' => true, 'panel' => 'sp_registration_allow'),
-                        'font-color-disallow' => array('name' => 'speedy-registration-disallow-button', 'default' => '000000', 'important' => true, 'panel' => 'sp_registration_disallow'),
+                        'font-color-title' => array('name' => $names['title']['frontend'], 'default' => '000000', 'important' => false, 'panel' => $names['title']['panel']),
+                        'font-color-description' => array('name' => $names['description']['frontend'], 'default' => '000000', 'important' => false, 'panel' => $names['description']['panel']),
+                        'font-color-allow' => array('name' => $names['allow']['frontend'], 'default' => 'ffffff', 'important' => true, 'panel' => $names['allow']['panel']),
+                        'font-color-disallow' => array('name' => $names['disallow']['frontend'], 'default' => '000000', 'important' => true, 'panel' => $names['disallow']['panel']),
                     )
                 ),
                 array('name' => 'Border Color', 'numeric' => false, 'prefix' => '#', 'suffix' => '', 'type' => 'border-color',
                     'data' => array(
-                        'border-color-window' => array('name' => 'speedy-registration-notification', 'default' => 'bababa', 'important' => false, 'panel' => 'registration-template'),
+                        'border-color-window' => array('name' => $names['window']['frontend'], 'default' => 'bababa', 'important' => false, 'panel' => $names['window']['panel']),
                         null,
                         null,
-                        'border-color-allow' => array('name' => 'speedy-registration-allow-button', 'default' => '059833', 'important' => false, 'panel' => 'sp_registration_allow'),
-                        'border-color-disallow' => array('name' => 'speedy-registration-disallow-button', 'default' => 'bababa', 'important' => false, 'panel' => 'sp_registration_disallow'),
+                        'border-color-allow' => array('name' => $names['allow']['frontend'], 'default' => '059833', 'important' => false, 'panel' => $names['allow']['panel']),
+                        'border-color-disallow' => array('name' => $names['disallow']['frontend'], 'default' => 'bababa', 'important' => false, 'panel' => $names['disallow']['panel']),
                     )
                 ),
                 array('name' => 'Background', 'numeric' => false, 'prefix' => '#', 'suffix' => '', 'type' => 'background-color',
                     'data' => array(
-                        'background-color-window' => array('name' => 'speedy-registration-notification', 'default' => 'fbfbfb', 'important' => false, 'panel' => 'registration-template'),
+                        'background-color-window' => array('name' => $names['window']['frontend'], 'default' => 'fbfbfb', 'important' => false, 'panel' => $names['window']['panel']),
                         null,
                         null,
-                        'background-color-allow' => array('name' => 'speedy-registration-allow-button', 'default' => '00C33D', 'important' => true, 'panel' => 'sp_registration_allow'),
-                        'background-color-disallow' => array('name' => 'speedy-registration-disallow-button', 'default' => 'f9f9f9', 'important' => true, 'panel' => 'sp_registration_disallow'),
+                        'background-color-allow' => array('name' => $names['allow']['frontend'], 'default' => '00C33D', 'important' => true, 'panel' => $names['allow']['panel']),
+                        'background-color-disallow' => array('name' => $names['disallow']['frontend'], 'default' => 'f9f9f9', 'important' => true, 'panel' => $names['disallow']['panel']),
                     )
                 ),
                 array('name' => 'Font Size', 'numeric' => true, 'prefix' => '', 'suffix' => 'px', 'type' => 'font-size',
                     'data' => array(
                         null,
-                        'font-size-title' => array('name' => 'speedy-registration-notification-title', 'default' => 14, 'important' => false, 'panel' => 'sp_registration_title'),
-                        'font-size-description' => array('name' => 'speedy-registration-notification-description', 'default' => 12, 'important' => false, 'panel' => 'sp_registration_description'),
-                        'font-size-allow' => array('name' => 'speedy-registration-allow-button', 'default' => 12, 'important' => false, 'panel' => 'sp_registration_allow'),
-                        'font-size-disallow' => array('name' => 'speedy-registration-disallow-button', 'default' => 12, 'important' => false, 'panel' => 'sp_registration_disallow'),
+                        'font-size-title' => array('name' => $names['title']['frontend'], 'default' => 14, 'important' => false, 'panel' => $names['title']['panel']),
+                        'font-size-description' => array('name' => $names['description']['frontend'], 'default' => 12, 'important' => false, 'panel' => $names['description']['panel']),
+                        'font-size-allow' => array('name' => $names['allow']['frontend'], 'default' => 12, 'important' => false, 'panel' => $names['allow']['panel']),
+                        'font-size-disallow' => array('name' => $names['disallow']['frontend'], 'default' => 12, 'important' => false, 'panel' => $names['disallow']['panel']),
                     )
                 ),
                 array('name' => 'Border Width', 'numeric' => true, 'prefix' => '', 'suffix' => 'px', 'type' => 'border-width',
                     'data' => array(
-                        'border-width-window' => array('name' => 'speedy-registration-notification', 'default' => 1, 'important' => false, 'panel' => 'registration-template'),
+                        'border-width-window' => array('name' => $names['window']['frontend'], 'default' => 1, 'important' => false, 'panel' => $names['window']['panel']),
                         null,
                         null,
-                        'border-width-allow' => array('name' => 'speedy-registration-allow-button', 'default' => 1, 'important' => false, 'panel' => 'sp_registration_allow'),
-                        'border-width-disallow' => array('name' => 'speedy-registration-disallow-button', 'default' => 1, 'important' => false, 'panel' => 'sp_registration_disallow'),
+                        'border-width-allow' => array('name' => $names['allow']['frontend'], 'default' => 1, 'important' => false, 'panel' => $names['allow']['panel']),
+                        'border-width-disallow' => array('name' => $names['disallow']['frontend'], 'default' => 1, 'important' => false, 'panel' => $names['disallow']['panel']),
                     )
-                )
+                ),
             );
 
             return $customCss;

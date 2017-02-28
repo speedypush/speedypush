@@ -36,11 +36,11 @@ var speedyAdmin = {
         return new Date(date.getTime() + (minutes * 60000));
     },
     setRegistrationPreview: function () {
-        var title = jQuery('.registration-tmp .sp_registration_title').val();
-        var description = jQuery('.registration-tmp .sp_registration_description').val();
-        var allow = jQuery('.registration-tmp .sp_registration_allow').val();
-        var disallow = jQuery('.registration-tmp .sp_registration_disallow').val();
-        var image = jQuery('.registration-tmp #image_preview').attr('src');
+        var title = jQuery('.registration-template .sp_registration_title').val();
+        var description = jQuery('.registration-template .sp_registration_description').val();
+        var allow = jQuery('.registration-template .sp_registration_allow').val();
+        var disallow = jQuery('.registration-template .sp_registration_disallow').val();
+        var image = jQuery('.registration-template #image_preview').attr('src');
 
         jQuery('.speedy-registration-notification .speedy-registration-notification-title').html(title);
         jQuery('.speedy-registration-notification .speedy-registration-notification-description').html(description);
@@ -391,7 +391,7 @@ var speedyAdmin = {
                         .show();
                 });
 
-                jQuery('body').on('change click keyup keydown', '.registration-tmp', function () {
+                jQuery('body').on('change click keyup keydown', '.registration-template', function () {
                     speedyAdmin.setRegistrationPreview();
                 });
 

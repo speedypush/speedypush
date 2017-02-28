@@ -372,7 +372,7 @@ var speedy = {
                     if (!isRegister) {
                         var opt = document.getElementById("speedy-registration-notification");
                         if (opt) {
-                            opt.classList ? opt.classList.add('opened') : opt.className += ' opened';
+                            opt.classList ? opt.classList.add('speedy-opened') : opt.className += ' speedy-opened';
                             speedy.setSubscriptionStat(['custom']);
                             speedy.debugger('Speedy custom registration popup append.');
                         }
