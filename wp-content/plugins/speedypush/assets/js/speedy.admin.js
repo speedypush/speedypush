@@ -100,7 +100,7 @@ var speedyAdmin = {
                 }
 
                 jQuery('#testPush').click(function () {
-                    var validator = $('#bulkPushForm').validate();
+                    var validator = jQuery('#bulkPushForm').validate();
                     var isValid = validator.form();
                     if (isValid) {
                         speedy.options.isTest = '1';

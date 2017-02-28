@@ -447,7 +447,7 @@ if (!class_exists('Speedy')) {
          */
         public function getScriptsAndStyles()
         {
-            wp_register_script('speedy-js', SPEEDY_PLUGIN_URL . 'assets/js/speedy.js', array(), SPEEDY_VERSION, true);
+            wp_register_script('speedy-js', SPEEDY_PLUGIN_URL . 'assets/js/speedy.js', array('jquery'), SPEEDY_VERSION, true);
             wp_enqueue_style('speedy-css', SPEEDY_PLUGIN_URL . 'assets/css/speedy.css', array(), SPEEDY_VERSION);
 
             $options = array(
@@ -537,11 +537,14 @@ if (!class_exists('Speedy')) {
         {
             $result = false;
             $data = SpeedyHelpers::getSetting('sp_testPush');
-            
+
             if ($data && $data->value != null) {
-                $result['notification'] = json_decode($data->value);
+                $notification = json_decode($data->value);
+                $notification->title = stripslashes($notification->title);
+                $notification->description = stripslashes($notification->description);
+                $result['notification'] = $notification;
             }
-            
+
             return $result;
         }
 
@@ -551,14 +554,16 @@ if (!class_exists('Speedy')) {
         public function getPushContent()
         {
             if (isset($_GET['pushId']) && !empty($_GET['pushId'])) {
-
                 $pushId = $_GET['pushId'];
-                
-                $pushData = self::getPushTestData();
+                $pushData = false;
+
+                if (!($pushId > 0)) {
+                    $pushData = self::getPushTestData();
+                }
+
                 if (!$pushData) {
                     $pushData = self::getPushData($pushId);
                 }
-
                 header('Content-Type: application/json');
                 echo json_encode($pushData);
                 exit;

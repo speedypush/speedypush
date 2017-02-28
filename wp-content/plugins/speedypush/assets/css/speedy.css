@@ -1,6 +1,6 @@
 /* Frontend css */
 
-.hide {
+.speedy-hide {
     display: none;
 }
 
@@ -179,6 +179,7 @@
 /* Should be end because overwrite speedy notification screen style on mobile devices */
 @media all and (max-width: 421px) {
     .speedy-registration-notification {
+        display: none;
         width: 100%;
         left: 0;
         margin: 0;
