@@ -11,7 +11,7 @@ var pasteEventName = getPasteEvent() + ".mask",
 	android=/android/i.test(ua),
 	caretTimeoutId;
 
-$.mask = {
+jQuery.mask = {
 	//Predefined character definitions
 	definitions: {
 		'9': "[0-9]",
@@ -22,7 +22,7 @@ $.mask = {
 	placeholder: '_',
 };
 
-$.fn.extend({
+jQuery.fn.extend({
 	//Helper Function for Caret positioning
 	caret: function(begin, end) {
 		var range;
@@ -68,21 +68,21 @@ $.fn.extend({
 			len;
 
 		if (!mask && this.length > 0) {
-			input = $(this[0]);
-			return input.data($.mask.dataName)();
+			input = jQuery(this[0]);
+			return input.data(jQuery.mask.dataName)();
 		}
-		settings = $.extend({
-			placeholder: $.mask.placeholder, // Load default placeholder
+		settings = jQuery.extend({
+			placeholder: jQuery.mask.placeholder, // Load default placeholder
 			completed: null
 		}, settings);
 
 
-		defs = $.mask.definitions;
+		defs = jQuery.mask.definitions;
 		tests = [];
 		partialPosition = len = mask.length;
 		firstNonMaskPos = null;
 
-		$.each(mask.split(""), function(i, c) {
+		jQuery.each(mask.split(""), function(i, c) {
 			if (c == '?') {
 				len--;
 				partialPosition = i;
@@ -97,8 +97,8 @@ $.fn.extend({
 		});
 
 		return this.trigger("unmask").each(function() {
-			var input = $(this),
-				buffer = $.map(
+			var input = jQuery(this),
+				buffer = jQuery.map(
 				mask.split(""),
 				function(c, i) {
 					if (c != '?') {
@@ -214,7 +214,7 @@ $.fn.extend({
 							next = seekNext(p);
 
 							if(android){
-								setTimeout($.proxy($.fn.caret,input,next),0);
+								setTimeout(jQuery.proxy(jQuery.fn.caret,input,next),0);
 							}else{
 								input.caret(next);
 							}
@@ -277,8 +277,8 @@ $.fn.extend({
 				return (partialPosition ? i : firstNonMaskPos);
 			}
 
-			input.data($.mask.dataName,function(){
-				return $.map(buffer, function(c, i) {
+			input.data(jQuery.mask.dataName,function(){
+				return jQuery.map(buffer, function(c, i) {
 					return tests[i]&&c!=settings.placeholder ? c : null;
 				}).join('');
 			});
@@ -288,7 +288,7 @@ $.fn.extend({
 				.one("unmask", function() {
 					input
 						.unbind(".mask")
-						.removeData($.mask.dataName);
+						.removeData(jQuery.mask.dataName);
 				})
 				.bind("focus.mask", function() {
 					clearTimeout(caretTimeoutId);

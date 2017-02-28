@@ -185,19 +185,18 @@ if (!class_exists("SpeedyAdmin")) {
             wp_enqueue_style('sweetalert-css', SPEEDY_PLUGIN_URL . 'assets/library/sweetalert/sweetalert.css', array(), SPEEDY_VERSION);
             wp_enqueue_style('custom-registration-css', SPEEDY_PLUGIN_URL . 'assets/css/speedy.custom.registration.css', array(), (SPEEDY_VERSION . rand(999, 9999)));
 
-            wp_enqueue_script('jquery-3.1.1-js', SPEEDY_PLUGIN_URL . 'assets/library/jquery/jquery-3.1.1.min.js', array(), SPEEDY_VERSION);
-            wp_enqueue_script('colorpicker-js', SPEEDY_PLUGIN_URL . 'assets/library/colorpicker/js/colorpicker.js', array(), SPEEDY_VERSION);
-            wp_enqueue_script('bootstrap-js', SPEEDY_PLUGIN_URL . 'assets/library/bootstrap/js/bootstrap.min.js', array(), SPEEDY_VERSION);
-            wp_enqueue_script('chart-js', SPEEDY_PLUGIN_URL . 'assets/library/chartjs/Chart.min.js', array(), SPEEDY_VERSION);
-            wp_enqueue_script('moment-js', SPEEDY_PLUGIN_URL . 'assets/library/momentjs/moment.min.js', array(), SPEEDY_VERSION);
-            wp_enqueue_script('daterangepicker-js', SPEEDY_PLUGIN_URL . 'assets/library/daterangepicker/daterangepicker.js', array(), SPEEDY_VERSION);
-            wp_enqueue_script('dataTables-js', SPEEDY_PLUGIN_URL . 'assets/library/datatables/js/jquery.dataTables.min.js', array(), SPEEDY_VERSION);
-            wp_enqueue_script('dataTables-bootstrap-js', SPEEDY_PLUGIN_URL . 'assets/library/datatables/js/dataTables.bootstrap.min.js', array(), SPEEDY_VERSION);
-            wp_enqueue_script('validate-js', SPEEDY_PLUGIN_URL . 'assets/library/validate/jquery.validate.min.js', array(), SPEEDY_VERSION);
-            wp_enqueue_script('maskedinput-js', SPEEDY_PLUGIN_URL . 'assets/library/maskedinput/jquery.maskedinput.js', array(), SPEEDY_VERSION);
-            wp_enqueue_script('limit-js', SPEEDY_PLUGIN_URL . 'assets/library/limitjs/jQuery.limit.js', array(), SPEEDY_VERSION);
-            wp_enqueue_script('sweetalert-js', SPEEDY_PLUGIN_URL . 'assets/library/sweetalert/sweetalert.min.js', array(), SPEEDY_VERSION);
-            wp_enqueue_script('admin-js', SPEEDY_PLUGIN_URL . 'assets/js/speedy.admin.js', array(), SPEEDY_VERSION);
+            wp_enqueue_script('colorpicker-js', SPEEDY_PLUGIN_URL . 'assets/library/colorpicker/js/colorpicker.js', array('jquery'), SPEEDY_VERSION);
+            wp_enqueue_script('bootstrap-js', SPEEDY_PLUGIN_URL . 'assets/library/bootstrap/js/bootstrap.min.js', array('jquery'), SPEEDY_VERSION);
+            wp_enqueue_script('chart-js', SPEEDY_PLUGIN_URL . 'assets/library/chartjs/Chart.min.js', array('jquery'), SPEEDY_VERSION);
+            wp_enqueue_script('moment-js', SPEEDY_PLUGIN_URL . 'assets/library/momentjs/moment.min.js', array('jquery'), SPEEDY_VERSION);
+            wp_enqueue_script('daterangepicker-js', SPEEDY_PLUGIN_URL . 'assets/library/daterangepicker/daterangepicker.js', array('jquery'), SPEEDY_VERSION);
+            wp_enqueue_script('dataTables-js', SPEEDY_PLUGIN_URL . 'assets/library/datatables/js/jquery.dataTables.min.js', array('jquery'), SPEEDY_VERSION);
+            wp_enqueue_script('dataTables-bootstrap-js', SPEEDY_PLUGIN_URL . 'assets/library/datatables/js/dataTables.bootstrap.min.js', array('jquery'), SPEEDY_VERSION);
+            wp_enqueue_script('validate-js', SPEEDY_PLUGIN_URL . 'assets/library/validate/jquery.validate.min.js', array('jquery'), SPEEDY_VERSION);
+            wp_enqueue_script('maskedinput-js', SPEEDY_PLUGIN_URL . 'assets/library/maskedinput/jquery.maskedinput.js', array('jquery'), SPEEDY_VERSION);
+            wp_enqueue_script('limit-js', SPEEDY_PLUGIN_URL . 'assets/library/limitjs/jQuery.limit.js', array('jquery'), SPEEDY_VERSION);
+            wp_enqueue_script('sweetalert-js', SPEEDY_PLUGIN_URL . 'assets/library/sweetalert/sweetalert.min.js', array('jquery'), SPEEDY_VERSION);
+            wp_enqueue_script('admin-js', SPEEDY_PLUGIN_URL . 'assets/js/speedy.admin.js', array('jquery'), SPEEDY_VERSION);
         }
 
         /**

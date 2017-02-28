@@ -451,7 +451,7 @@ if (!class_exists('Speedy')) {
             $type = SpeedyHelpers::getOption('sp_registrationType', $setting);
             $isPanel = (is_admin()) ? 1 : 0;
 
-            wp_register_script('speedy-js', SPEEDY_PLUGIN_URL . 'assets/js/speedy.js', array(), SPEEDY_VERSION, true);
+            wp_register_script('speedy-js', SPEEDY_PLUGIN_URL . 'assets/js/speedy.js', array('jquery'), SPEEDY_VERSION, true);
             wp_enqueue_style('speedy-css', SPEEDY_PLUGIN_URL . 'assets/css/speedy.css', array(), SPEEDY_VERSION);
             
             if ($type == '2' && !$isPanel) {
