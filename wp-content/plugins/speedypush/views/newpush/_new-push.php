@@ -3,7 +3,7 @@
 $push = array(
     'title' => '',
     'description' => '',
-    'url' => '',
+    'url' => site_url(),
     'src' => SPEEDY_PLUGIN_URL . 'assets/images/default-80-white.png',
     'previewTitle' => __('Title'),
     'previewDesc' => __('Description'),
