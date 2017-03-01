@@ -70,10 +70,16 @@
             <h4>Changelog</h4>
             <ul>
                 <li>
+                    <div>01/03/2017 - v1.1.0</div>
+                    <div>- Push notification testing before sending</div>
+                    <div>- SQL old version table create fix</div>
+                </li>
+    
+                <li>
                     <div>22/02/2017 - v1.0.1</div>
                     <div>- Panel style overwrite fix</div>
                 </li>
-
+    
                 <li>
                     <div>20/02/2017 - v1.0.0</div>
                     <div>- Initial release</div>
