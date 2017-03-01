@@ -5,24 +5,24 @@
         <tbody>
         <tr>
             <th scope="row">
-                <?php Helpers::showInfo(__('You can choose custom or native Google registration screen with this setting. If you want to use custom screen, you can create custom screen in Custom Registration tab in the settings.')); ?>
+                <?php SpeedyHelpers::showInfo(__('You can choose custom or native Google registration screen with this setting. If you want to use custom screen, you can create custom screen in Custom Registration tab in the settings.')); ?>
                 <?php _e('Registration Screen'); ?>
             </th>
             <td>
                 <fieldset>
                     <label title="active">
                         <input type="radio" name="sp_registrationType"
-                               value="0" <?php echo Helpers::getSettings('sp_registrationType') == 0 ? 'checked="checked"' : ''; ?> />
+                               value="0" <?php echo SpeedyHelpers::getSettings('sp_registrationType') == 0 ? 'checked="checked"' : ''; ?> />
                         <?php _e('Disabled (Off)'); ?>
                     </label><br>
                     <label title="active">
                         <input type="radio" name="sp_registrationType"
-                               value="1" <?php echo Helpers::getSettings('sp_registrationType') == 1 ? 'checked="checked"' : ''; ?> />
+                               value="1" <?php echo SpeedyHelpers::getSettings('sp_registrationType') == 1 ? 'checked="checked"' : ''; ?> />
                         <?php _e('Native Registration'); ?>
                     </label><br>
                     <label title="active">
                         <input type="radio" name="sp_registrationType"
-                               value="2" <?php echo Helpers::getSettings('sp_registrationType') == 2 ? 'checked="checked"' : ''; ?> />
+                               value="2" <?php echo SpeedyHelpers::getSettings('sp_registrationType') == 2 ? 'checked="checked"' : ''; ?> />
                         <?php _e('Custom Registration'); ?>
                     </label><br>
                 </fieldset>
@@ -30,19 +30,19 @@
         </tr>
         <tr>
             <th scope="row">
-                <?php Helpers::showInfo(__('You can add overlay behind the Google native registration screen.')); ?>
+                <?php SpeedyHelpers::showInfo(__('You can add overlay behind the Google native registration screen.')); ?>
                 <?php _e('Overlay'); ?>
             </th>
             <td>
                 <fieldset>
                     <label title="passive">
                         <input type="radio" name="sp_overlay"
-                               value="0" <?php echo Helpers::getSettings('sp_overlay') == 0 ? 'checked="checked"' : ''; ?> />
+                               value="0" <?php echo SpeedyHelpers::getSettings('sp_overlay') == 0 ? 'checked="checked"' : ''; ?> />
                         <?php _e('Disabled (Off)'); ?>
                     </label><br>
                     <label title="active">
                         <input type="radio" name="sp_overlay"
-                               value="1" <?php echo Helpers::getSettings('sp_overlay') == 1 ? 'checked="checked"' : ''; ?> />
+                               value="1" <?php echo SpeedyHelpers::getSettings('sp_overlay') == 1 ? 'checked="checked"' : ''; ?> />
                         <?php _e('Show'); ?>
                     </label><br>
                 </fieldset>
@@ -50,19 +50,19 @@
         </tr>
         <tr>
             <th scope="row">
-                <?php Helpers::showInfo(__('You can open and close help messages.')); ?>
+                <?php SpeedyHelpers::showInfo(__('You can open and close help messages.')); ?>
                 <?php _e('Panel Help Messages'); ?>
             </th>
             <td>
                 <fieldset>
                     <label title="passive">
                         <input type="radio" name="sp_helpMessages"
-                               value="0" <?php echo Helpers::getSettings('sp_helpMessages') == 0 ? 'checked="checked"' : ''; ?> />
+                               value="0" <?php echo SpeedyHelpers::getSettings('sp_helpMessages') == 0 ? 'checked="checked"' : ''; ?> />
                         <?php _e('Disabled (Off)'); ?>
                     </label><br>
                     <label title="active">
                         <input type="radio" name="sp_helpMessages"
-                               value="1" <?php echo Helpers::getSettings('sp_helpMessages') == 1 ? 'checked="checked"' : ''; ?> />
+                               value="1" <?php echo SpeedyHelpers::getSettings('sp_helpMessages') == 1 ? 'checked="checked"' : ''; ?> />
                         <?php _e('Show'); ?>
                     </label><br>
                 </fieldset>
@@ -70,19 +70,19 @@
         </tr>
         <tr>
             <th scope="row">
-                <?php Helpers::showInfo(__('Events are user interactions with push notifications via click, sales, revenue etc.')); ?>
+                <?php SpeedyHelpers::showInfo(__('Events are user interactions with push notifications via click, sales, revenue etc.')); ?>
                 <?php _e('Google Analytics Event'); ?>
             </th>
             <td>
                 <fieldset>
                     <label title="passive">
                         <input type="radio" name="sp_gaEvent"
-                               value="0" <?php echo Helpers::getSettings('sp_gaEvent') == 0 ? 'checked="checked"' : ''; ?> />
+                               value="0" <?php echo SpeedyHelpers::getSettings('sp_gaEvent') == 0 ? 'checked="checked"' : ''; ?> />
                         <?php _e('Disabled (Off)'); ?>
                     </label><br>
                     <label title="active">
                         <input type="radio" name="sp_gaEvent"
-                               value="1" <?php echo Helpers::getSettings('sp_gaEvent') == 1 ? 'checked="checked"' : ''; ?> />
+                               value="1" <?php echo SpeedyHelpers::getSettings('sp_gaEvent') == 1 ? 'checked="checked"' : ''; ?> />
                         <?php _e('Send'); ?>
                     </label><br>
                 </fieldset>
@@ -90,19 +90,19 @@
         </tr>
         <tr>
             <th scope="row">
-                <?php Helpers::showInfo(__('In debug mode, you can see all action of Speedy Push with console logs in browser console.')); ?>
+                <?php SpeedyHelpers::showInfo(__('In debug mode, you can see all action of Speedy Push with console logs in browser console.')); ?>
                 <?php _e('Debug Mode'); ?>
             </th>
             <td>
                 <fieldset>
                     <label title="passive">
                         <input type="radio" name="sp_debugMode"
-                               value="0" <?php echo Helpers::getSettings('sp_debugMode') == 0 ? 'checked="checked"' : ''; ?> />
+                               value="0" <?php echo SpeedyHelpers::getSettings('sp_debugMode') == 0 ? 'checked="checked"' : ''; ?> />
                         <?php _e('Disabled (Off)'); ?>
                     </label><br>
                     <label title="active">
                         <input type="radio" name="sp_debugMode"
-                               value="1" <?php echo Helpers::getSettings('sp_debugMode') == 1 ? 'checked="checked"' : ''; ?> />
+                               value="1" <?php echo SpeedyHelpers::getSettings('sp_debugMode') == 1 ? 'checked="checked"' : ''; ?> />
                         <?php _e('Active'); ?>
                     </label><br>
                 </fieldset>
@@ -110,19 +110,19 @@
         </tr>
         <tr>
             <th scope="row">
-                <?php Helpers::showInfo(__('You can choose two types of push message sending. Payload has many extra feature but it is slow because of encryption.')); ?>
+                <?php SpeedyHelpers::showInfo(__('You can choose two types of push message sending. Payload has many extra feature but it is slow because of encryption.')); ?>
                 <?php _e('Push Sending Type'); ?>
             </th>
             <td>
                 <fieldset>
                     <label title="active">
                         <input type="radio" name="sp_pushSendingType"
-                               value="0" <?php echo Helpers::getSettings('sp_pushSendingType') == 0 ? 'checked="checked"' : ''; ?> />
+                               value="0" <?php echo SpeedyHelpers::getSettings('sp_pushSendingType') == 0 ? 'checked="checked"' : ''; ?> />
                         <?php _e('Simple Method'); ?>
                     </label><br>
                     <label title="active">
                         <input type="radio" name="sp_pushSendingType"
-                               value="1" <?php echo Helpers::getSettings('sp_pushSendingType') == 1 ? 'checked="checked"' : ''; ?> />
+                               value="1" <?php echo SpeedyHelpers::getSettings('sp_pushSendingType') == 1 ? 'checked="checked"' : ''; ?> />
                         <?php _e('Payload'); ?>
                     </label><br>
                 </fieldset>
@@ -131,14 +131,14 @@
         <?php if (get_option('sp_registrationType') == '2') { ?>
             <tr>
                 <th scope="row">
-                    <?php Helpers::showInfo(__('Customer can show Custom Registration screen again after click Allow button.')); ?>
+                    <?php SpeedyHelpers::showInfo(__('Customer can show Custom Registration screen again after click Allow button.')); ?>
                     <?php _e('Allow Button'); ?>
                 </th>
                 <td>
                     <fieldset>
                         <label title="active">
                             <input type="number" name="sp_registrationAllowTime" min="15" max="730"
-                                   value="<?php echo Helpers::getSettings('sp_registrationAllowTime'); ?>"
+                                   value="<?php echo SpeedyHelpers::getSettings('sp_registrationAllowTime'); ?>"
                                    class="registration-screen-number" />
                             <span class="registration-screen-settings"><?php _e('days later show Custom Registration screen again'); ?></span>
                         </label><br>
@@ -147,14 +147,14 @@
             </tr>
             <tr>
                 <th scope="row">
-                    <?php Helpers::showInfo(__('Customer can show Custom Registration screen again after click Disallow button.')); ?>
+                    <?php SpeedyHelpers::showInfo(__('Customer can show Custom Registration screen again after click Disallow button.')); ?>
                     <?php _e('Disallow Button'); ?>
                 </th>
                 <td>
                     <fieldset>
                         <label title="active">
                             <input type="number" name="sp_registrationDisallowTime" min="1" max="15"
-                                   value="<?php echo Helpers::getSettings('sp_registrationDisallowTime'); ?>"
+                                   value="<?php echo SpeedyHelpers::getSettings('sp_registrationDisallowTime'); ?>"
                                    class="registration-screen-number" />
                             <span class="registration-screen-settings"><?php _e('days later show Custom Registration screen again'); ?></span>
                         </label><br>

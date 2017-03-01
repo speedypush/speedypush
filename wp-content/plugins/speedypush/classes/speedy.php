@@ -31,7 +31,7 @@ if (!class_exists('Speedy')) {
             add_action('wp_ajax_saveStats', array($this, 'saveStats'));
             add_action('wp_ajax_nopriv_saveStats', array($this, 'saveStats'));
             add_action('wp_head', array($this, 'addHeader'));
-            add_action('wp_print_scripts', array($this, 'getScripts'));
+            add_action('wp_print_scripts', array($this, 'getScriptsAndStyles'));
             add_action('woocommerce_thankyou', array($this, 'woocommerceSalesComplete'));
             add_action('wp_footer', array($this, 'addFooter'));
         }
@@ -50,14 +50,14 @@ if (!class_exists('Speedy')) {
                 $query = "SELECT * FROM $table WHERE id = %d AND status = %s LIMIT 1";
                 $push = $wpdb->get_row($wpdb->prepare($query, $pushId, '2'));
 
-                if ($push && $push->scheduled_at <= Helpers::getDateNow()) {
+                if ($push && $push->scheduled_at <= SpeedyHelpers::getDateNow()) {
 
-                    require_once(SPEEDY_PLUGIN_DIR . 'class.admin.php');
+                    require_once(SPEEDY_PLUGIN_DIR . 'classes/admin.php');
 
                     if ($push->send_type == 1) {
-                        Admin::sendPayloadPush($pushId, $push->ttl, true);
+                        SpeedyAdmin::sendPayloadPush($pushId, $push->ttl, true);
                     } else {
-                        Admin::sendPush($pushId, true);
+                        SpeedyAdmin::sendPush($pushId, true);
                     }
                 }
             }
@@ -80,8 +80,8 @@ if (!class_exists('Speedy')) {
                 $subsId = $subs->subscriptionId;
                 $authId = $subs->authId;
                 $p256dh = $subs->p256dh;
-                $ip = Helpers::getIp();
-                $createdAt = Helpers::getDateNow();
+                $ip = SpeedyHelpers::getIp();
+                $createdAt = SpeedyHelpers::getDateNow();
                 $table = $wpdb->prefix . 'speedy_subscribers';
 
                 if ($subs->subsId > 0) {
@@ -170,8 +170,8 @@ if (!class_exists('Speedy')) {
                         'logType' => $logType,
                         'log' => $log,
                         'count' => 1,
-                        'date' => Helpers::getDateNow(),
-                        'ip' => Helpers::getIp()
+                        'date' => SpeedyHelpers::getDateNow(),
+                        'ip' => SpeedyHelpers::getIp()
                     );
 
                     $result = self::statActions($stat);
@@ -216,8 +216,8 @@ if (!class_exists('Speedy')) {
                                     'logRevenue' => (in_array($log, array('sales', 'revenue'))) ? $statTypes['revenue'] : null,
                                     'count' => 1,
                                     'spend' => $spend,
-                                    'date' => Helpers::getDateNow(),
-                                    'ip' => Helpers::getIp()
+                                    'date' => SpeedyHelpers::getDateNow(),
+                                    'ip' => SpeedyHelpers::getIp()
                                 );
 
                                 $result = self::statActions($stat);
@@ -445,7 +445,7 @@ if (!class_exists('Speedy')) {
         /*
          * Initialize js and css files
          */
-        public function getScripts()
+        public function getScriptsAndStyles()
         {
             wp_register_script('speedy-js', SPEEDY_PLUGIN_URL . 'assets/js/speedy.js', array('jquery'), SPEEDY_VERSION, true);
             wp_enqueue_style('speedy-css', SPEEDY_PLUGIN_URL . 'assets/css/speedy.css', array(), SPEEDY_VERSION);
@@ -455,14 +455,15 @@ if (!class_exists('Speedy')) {
                 'ajaxUrl' => admin_url('admin-ajax.php'),
                 'swUrl' => site_url('/') . 'sw.js',
                 'isPanel' => (is_admin()) ? 1 : 0,
-                'isLoad' => (Helpers::checkManifestJsonFile()) ? 1 : 0,
-                'debug' => Helpers::getSettings('sp_debugMode'),
-                'type' => Helpers::getSettings('sp_registrationType'),
-                'overlay' => Helpers::getSettings('sp_overlay'),
-                'overlayTime' => Helpers::getSettings('sp_overlayTime'),
-                'gaEvent' => Helpers::getSettings('sp_gaEvent'),
-                'allowTime' => Helpers::getSettings('sp_registrationAllowTime'),
-                'disallowTime' => Helpers::getSettings('sp_registrationDisallowTime'),
+                'isTest' => 0,
+                'isLoad' => (SpeedyHelpers::checkManifestJsonFile()) ? 1 : 0,
+                'debug' => SpeedyHelpers::getSettings('sp_debugMode'),
+                'type' => SpeedyHelpers::getSettings('sp_registrationType'),
+                'overlay' => SpeedyHelpers::getSettings('sp_overlay'),
+                'overlayTime' => SpeedyHelpers::getSettings('sp_overlayTime'),
+                'gaEvent' => SpeedyHelpers::getSettings('sp_gaEvent'),
+                'allowTime' => SpeedyHelpers::getSettings('sp_registrationAllowTime'),
+                'disallowTime' => SpeedyHelpers::getSettings('sp_registrationDisallowTime'),
                 'spend' => time()
             );
 
@@ -475,12 +476,9 @@ if (!class_exists('Speedy')) {
         /**
          * Add manifest.json file to header
          */
-        public function addHeader()
+        public static function addHeader()
         {
-            if (get_option('sp_gcm_project_name') && get_option('sp_gcm_sender_id')) {
-                $path = SPEEDY_PLUGIN_URL . 'assets/js/';
-                echo '<link rel="manifest" href="' . $path . 'manifest.json">';
-            }
+            SpeedyHelpers::setManifestJsonFile();
         }
 
         /*
@@ -532,16 +530,40 @@ if (!class_exists('Speedy')) {
         }
 
         /**
+         * Get test push notification content from service worker
+         * @return bool
+         */
+        public static function getPushTestData()
+        {
+            $result = false;
+            $data = SpeedyHelpers::getSetting('sp_testPush');
+
+            if ($data && $data->value != null) {
+                $notification = json_decode($data->value);
+                $notification->title = stripslashes($notification->title);
+                $notification->description = stripslashes($notification->description);
+                $result['notification'] = $notification;
+            }
+
+            return $result;
+        }
+
+        /**
          * Get push notification content from service worker
          */
         public function getPushContent()
         {
             if (isset($_GET['pushId']) && !empty($_GET['pushId'])) {
-
                 $pushId = $_GET['pushId'];
+                $pushData = false;
 
-                $pushData = self::getPushData($pushId);
+                if (!($pushId > 0)) {
+                    $pushData = self::getPushTestData();
+                }
 
+                if (!$pushData) {
+                    $pushData = self::getPushData($pushId);
+                }
                 header('Content-Type: application/json');
                 echo json_encode($pushData);
                 exit;

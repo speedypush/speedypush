@@ -211,12 +211,23 @@
     margin-bottom: 30px;
 }
 
-
-
 #bulkPushForm #submit {
     position: absolute;
     bottom: -40px;
     right: 0;
+}
+
+#bulkPushForm input#testPush {
+    color: #fff;
+    background-color: #ef9b25;
+    border-color: #d4b567;
+    position: absolute;
+    bottom: -40px;
+    right: 100px;
+}
+
+#bulkPushForm input#testPush:hover {
+    background-color: #f0ad4e;
 }
 
 .bulkPush {

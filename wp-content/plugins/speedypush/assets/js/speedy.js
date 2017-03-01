@@ -81,9 +81,12 @@ var speedy = {
             switch (data.action) {
                 case 'saveSubscription':
                     if (typeof result.subsId != 'undefined') {
-                        var subsId = result.subsId + '|' + speedy.getStringTime(speedy.setTime(15));
-                        speedy.setCookie('speedy_subsId', subsId, 730);
+                        var subsData = result.subsId + '|' + speedy.getStringTime(speedy.setTime(15));
+                        speedy.setCookie('speedy_subsId', subsData, 730);
                         speedy.initStats();
+                        if (speedy.options.isTest == '1' && typeof speedyAdmin != 'undefined') {
+                            speedyAdmin.sendTestPush(result.subsId);
+                        }
                     }
                     if (typeof result.subsStat != 'undefined' && result.subsStat) {
                         speedy.setCookie('speedy_subsStat', result.subsStat, 730);
@@ -144,7 +147,7 @@ var speedy = {
     },
     initStats: function () {
 
-        if (!this.stats.isSend && this.stats.subsId) {
+        if (!this.stats.isSend && this.stats.subsId && this.options.isTest == '0') {
 
             var isSend = false;
 
@@ -389,7 +392,8 @@ var speedy = {
         //Firstly init
         this.debugger('Speedy Version: ' + this.options.version);
 
-        if (this.options.isPanel != '1' && this.options.isLoad == '1' && this.checkBrowser('Chrome')) {
+        if ((this.options.isPanel != '1' || this.options.isTest == '1') &&
+            this.options.isLoad == '1' && this.checkBrowser('Chrome')) {
 
             var isExpire = true;
 
@@ -403,8 +407,11 @@ var speedy = {
                     }
                 }
             }
-
-            if (isExpire) {
+            
+            if (this.options.isTest == '1') {
+                this.initRegistration();
+            }
+            else if (isExpire) {
                 if (this.options.type == '2') {
                     this.initCustomRegistration();
                 }

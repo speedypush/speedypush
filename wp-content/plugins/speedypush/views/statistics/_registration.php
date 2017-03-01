@@ -3,7 +3,7 @@
 $start = (isset($_GET['start']) ? $_GET['start'] : date('Y-m-d', strtotime('-3 months')));
 $end = (isset($_GET['end']) ? $_GET['end'] : date('Y-m-d'));
 
-$stats = Admin::getRegistrationStatistics($start, $end);
+$stats = SpeedyAdmin::getRegistrationStatistics($start, $end);
 
 ?>
 
@@ -21,8 +21,8 @@ if ($stats) {
     <canvas id="registrationChart" width="400" height="200"></canvas>
 
     <script>
-        Admin.startDate = '<?php echo $start; ?>';
-        Admin.endDate = '<?php echo $end; ?>';
+        speedyAdmin.startDate = '<?php echo $start; ?>';
+        speedyAdmin.endDate = '<?php echo $end; ?>';
         var ctx = document.getElementById("registrationChart");
         var registrationChart = new Chart(ctx, {
             type: 'bar',

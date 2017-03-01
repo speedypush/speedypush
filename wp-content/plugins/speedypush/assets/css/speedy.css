@@ -1,6 +1,6 @@
 /* Frontend css */
 
-.hide {
+.speedy-hide {
     display: none;
 }
 
@@ -17,7 +17,7 @@
     top: 0;
     left: 50%;
     margin-left: -185px;
-    z-index: 9999999999999;
+    z-index: 16777269;
 }
 
 .speedy-registration-notification.opened {
@@ -163,18 +163,6 @@
     margin-left: 0;
 }
 
-@media all and (max-width: 421px) {
-    .speedy-registration-notification {
-        width: 100%;
-        left: 0;
-        margin: 0;
-        border-radius: 0;
-        border-left: 0;
-        border-right: 0;
-        border-top: 0;
-    }
-}
-
 #speedy-overlay {
     position: fixed;
     width: 100%;
@@ -184,5 +172,20 @@
     left: 0;
     background: #000000;
     opacity: 0.7;
-    z-index: 99999;
+    z-index: 16777269;
+}
+
+
+/* Should be end because overwrite speedy notification screen style on mobile devices */
+@media all and (max-width: 421px) {
+    .speedy-registration-notification {
+        display: none;
+        width: 100%;
+        left: 0;
+        margin: 0;
+        border-radius: 0;
+        border-left: 0;
+        border-right: 0;
+        border-top: 0;
+    }
 }

@@ -1,15 +1,15 @@
 <?php
 
-if (!class_exists("Helpers")) {
+if (!class_exists("SpeedyHelpers")) {
 
-    class Helpers
+    class SpeedyHelpers
     {
         /**
          * Initialize language file
          */
         public static function loadTextDomain()
         {
-            load_plugin_textdomain('speedypush', false, dirname(plugin_basename(__FILE__)) . '/lang/');
+            load_plugin_textdomain('speedypush', false, SPEEDY_PLUGIN_DIR . 'lang/');
         }
         
         /**
@@ -19,6 +19,24 @@ if (!class_exists("Helpers")) {
         public static function getAdminDir()
         {
         	return str_replace(site_url('/'), ABSPATH, admin_url());
+        }
+
+        
+        /**
+         * Check is plugin page or not
+         * @return boolean
+         */
+        public static function isPluginPage()
+        {
+            $status = false;
+            $pages = array('speedy-plugin', 'speedy-new', 'speedy-pushes', 'speedy-statistics', 'speedy-subscribers', 'speedy-settings');
+            $page = (isset($_GET['page'])) ? $_GET['page'] : null;
+            
+            if (in_array($page, $pages)) {
+                $status = true;
+            }
+            
+            return $status;
         }
 
         /**
@@ -54,6 +72,17 @@ if (!class_exists("Helpers")) {
             }
 
             return $status;
+        }
+
+        /**
+         * Add manifest.json file to header
+         */
+        public static function setManifestJsonFile()
+        {
+            if (get_option('sp_gcm_project_name') && get_option('sp_gcm_sender_id')) {
+                $path = SPEEDY_PLUGIN_URL . 'assets/js/';
+                echo '<link rel="manifest" href="' . $path . 'manifest.json">';
+            }
         }
 
         /**
@@ -161,6 +190,56 @@ if (!class_exists("Helpers")) {
             if ($die) {
                 die();
             }
+        }
+
+        /**
+         * Get setting value by name
+         * @param $name
+         * @return mixed
+         */
+        public static function getSetting($name)
+        {
+            global $wpdb;
+            $table = $wpdb->prefix . 'speedy_settings';
+            
+            $query = "SELECT id, name, value FROM $table WHERE name = %s LIMIT 1";
+            return $wpdb->get_row($wpdb->prepare($query, $name));
+        }
+
+        /**
+         * Add or update setting value by name
+         * @param $name
+         * @param $value
+         * @return false|int
+         */
+        public static function addSetting($name, $value)
+        {
+            global $wpdb;
+            $table = $wpdb->prefix . 'speedy_settings';
+            $createdAt = self::getDateNow();
+            $ip = self::getIp();
+            
+            $setting = self::getSetting($name);
+                
+            if (!$setting) {
+                
+                $query = "INSERT INTO $table (name, value, updated_at, created_at, ip, status)
+                            VALUES
+                          (%s, %s, %s, %s, %s, %s)";
+                $result = $wpdb->query(
+                    $wpdb->prepare($query, $name, $value, $createdAt, $createdAt, $ip, '1')
+                );
+            } else {
+                
+                $query = "UPDATE $table SET
+                              value = %s,
+                              updated_at = %s,
+                              ip = %s
+                            WHERE name = %s LIMIT 1";
+                $result = $wpdb->query($wpdb->prepare($query, $value, $createdAt, $ip, $name));
+            }
+            
+            return $result;
         }
 
     }
