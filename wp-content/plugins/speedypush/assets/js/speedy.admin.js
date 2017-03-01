@@ -35,6 +35,20 @@ var speedyAdmin = {
     addMinutes: function (date, minutes) {
         return new Date(date.getTime() + (minutes * 60000));
     },
+    setCustomRegistration: function () {
+        var inputs = jQuery('.custom-registration-settings input');
+        jQuery.each(inputs, function (i, elem) {
+            var el = jQuery(elem);
+            var value = el.val();
+            var numeric = el.attr('data-numeric');
+            var css = el.attr('data-css');
+            var panel = el.attr('data-panel');
+            var template = el.attr('data-template');
+            var data = (numeric == '1') ? (value + 'px') : ('#' + value);
+            jQuery(panel).css(css, data);
+            jQuery(template).css(css, data);
+        });
+    },
     setRegistrationPreview: function () {
         var title = jQuery('.registration-template .sp_registration_title').val();
         var description = jQuery('.registration-template .sp_registration_description').val();
@@ -409,6 +423,14 @@ var speedyAdmin = {
                     }
                 }).bind('keyup', function(){
                     jQuery(this).ColorPickerSetColor(this.value);
+                });
+
+                jQuery(document).on('change click keyup keydown', '.custom-registration-settings input', function () {
+                    speedyAdmin.setCustomRegistration();
+                });
+
+                jQuery(document).on('change click keyup keydown', '.colorpicker_submit', function () {
+                    speedyAdmin.setCustomRegistration();
                 });
 
             });

@@ -1172,11 +1172,11 @@ if (!class_exists("SpeedyAdmin")) {
         {
             
             $names = array(
-                'window' => array('frontend' => 'speedy-registration-notification', 'panel' =>'registration-template'),
-                'title' => array('frontend' => 'speedy-registration-notification .speedy-registration-notification-title', 'panel' =>'registration-template .sp_registration_title'),
-                'description' => array('frontend' => 'speedy-registration-notification .speedy-registration-notification-description', 'panel' =>'registration-template .sp_registration_description'),
-                'allow' => array('frontend' => 'speedy-registration-notification .speedy-registration-allow-button', 'panel' =>'registration-template .sp_registration_allow'),
-                'disallow' => array('frontend' => 'speedy-registration-notification .speedy-registration-disallow-button', 'panel' =>'registration-template .sp_registration_disallow'),
+                'window' => array('frontend' => '.speedy-registration-notification', 'panel' =>'.registration-template'),
+                'title' => array('frontend' => '.speedy-registration-notification .speedy-registration-notification-title', 'panel' =>'.registration-template .sp_registration_title'),
+                'description' => array('frontend' => '.speedy-registration-notification .speedy-registration-notification-description', 'panel' =>'.registration-template .sp_registration_description'),
+                'allow' => array('frontend' => '.speedy-registration-notification .speedy-registration-allow-button', 'panel' =>'.registration-template .sp_registration_allow'),
+                'disallow' => array('frontend' => '.speedy-registration-notification .speedy-registration-disallow-button', 'panel' =>'.registration-template .sp_registration_disallow'),
             );
             
             $customCss = array(
@@ -1276,9 +1276,9 @@ if (!class_exists("SpeedyAdmin")) {
 
                         $json[$key] = $value;
                         $value = $css = $custom['prefix'] . $value . $custom['suffix'];
-                        $panel[] = '.' . $data['panel'] . '{' . $custom['type'] . ':' . $css . ';}';
+                        $panel[] = $data['panel'] . '{' . $custom['type'] . ':' . $css . ';}';
                         $value .= ($data['important']) ? ' !important' : '';
-                        $frontend[] = '.' . $data['name'] . '{' . $custom['type'] . ':' . $value . ';}';
+                        $frontend[] = $data['name'] . '{' . $custom['type'] . ':' . $value . ';}';
                     }
                 }
             }
