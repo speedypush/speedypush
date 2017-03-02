@@ -88,12 +88,12 @@ $positionArray = array(
                                 <?php if ($data != null) { ?>
                                     <?php if ($default['numeric']) { ?>
                                         <input type="number" name="<?php echo $key; ?>" value="<?php echo $data['default']; ?>" class="custom-number" min="1" max="50"
-                                               data-numeric="<?php echo ($default['numeric']) ? 1 : 0; ?>" data-css="<?php echo $default['type']; ?>"
-                                               data-panel="<?php echo $data['panel']; ?>" data-template="<?php echo $data['name']; ?>" />
+                                               data-numeric="<?php echo ($default['numeric']) ? 1 : 0; ?>" data-important="<?php echo ($data['important']) ? 1 : 0; ?>"
+                                               data-css="<?php echo $default['type']; ?>" data-panel="<?php echo $data['panel']; ?>" data-template="<?php echo $data['name']; ?>" />
                                     <?php } else { ?>
                                         <input type="text" name="<?php echo $key; ?>" value="<?php echo $data['default']; ?>" class="custom-color" maxlength="6"
-                                               data-numeric="<?php echo ($default['numeric']) ? 1 : 0; ?>" data-css="<?php echo $default['type']; ?>"
-                                               data-panel="<?php echo $data['panel']; ?>" data-template="<?php echo $data['name']; ?>" />
+                                               data-numeric="<?php echo ($default['numeric']) ? 1 : 0; ?>" data-important="<?php echo ($data['important']) ? 1 : 0; ?>"
+                                               data-css="<?php echo $default['type']; ?>" data-panel="<?php echo $data['panel']; ?>" data-template="<?php echo $data['name']; ?>" />
                                     <?php } ?>
                                 <?php } ?>
                             </td>

@@ -41,12 +41,23 @@ var speedyAdmin = {
             var el = jQuery(elem);
             var value = el.val();
             var numeric = el.attr('data-numeric');
+            var important = el.attr('data-important');
             var css = el.attr('data-css');
             var panel = el.attr('data-panel');
             var template = el.attr('data-template');
             var data = (numeric == '1') ? (value + 'px') : ('#' + value);
-            jQuery(panel).css(css, data);
-            jQuery(template).css(css, data);
+            
+            if (important == '1') {
+                jQuery(panel).each(function () {
+                    this.style.setProperty(css, data, 'important');
+                });
+                jQuery(template).each(function () {
+                    this.style.setProperty(css, data, 'important');
+                });
+            } else {
+                jQuery(panel).css(css, data);
+                jQuery(template).css(css, data);
+            }
         });
     },
     setRegistrationPreview: function () {
