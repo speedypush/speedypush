@@ -1,3 +1,4 @@
+<?php $type = SpeedyHelpers::getOption('sp_registrationType', $setting); ?>
 <form method="POST">
     <table class="form-table">
         <tbody>
@@ -20,7 +21,7 @@
                         </label><br>
                         <label title="active">
                             <input type="radio" name="sp_registrationType"
-                                   value="2" <?php echo SpeedyHelpers::getOption('sp_registrationType', $setting) == 2 ? 'checked="checked"' : ''; ?> />
+                                   value="<?php echo $type > 2 ? $type : 2 ?>" <?php echo $type >= 2 ? 'checked="checked"' : ''; ?> />
                             <?php _e('Custom Registration'); ?>
                         </label><br>
                     </fieldset>

@@ -8,8 +8,9 @@ if ($_POST) {
 }
 
 $setting = SpeedyHelpers::getSettingOptions('sp_general');
+$registrationType = SpeedyHelpers::getOption('sp_registrationType', $setting);
 
-if ($setting && SpeedyHelpers::getOption('sp_registrationType', $setting) == '2') {
+if ($setting && $registrationType > 1) {
     $arrayPages = ['general' => 'General', 'registration' => 'Custom Registration', 'firebase' => 'Firebase'];
     $arrayIcons = ['general' => 'fa fa-cog', 'registration' => 'fa fa-magic', 'firebase' => 'fa-cloud'];
 } else {

@@ -1170,7 +1170,6 @@ if (!class_exists("SpeedyAdmin")) {
          */
         public static function getCustomRegistrationDefaultCss()
         {
-            
             $names = array(
                 'window' => array('frontend' => '.speedy-registration-notification', 'panel' =>'.registration-template'),
                 'title' => array('frontend' => '.speedy-registration-notification .speedy-registration-notification-title', 'panel' =>'.registration-template .sp_registration_title'),

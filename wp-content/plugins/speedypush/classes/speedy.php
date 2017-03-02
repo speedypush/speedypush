@@ -452,10 +452,14 @@ if (!class_exists('Speedy')) {
             $isPanel = (is_admin()) ? 1 : 0;
 
             wp_register_script('speedy-js', SPEEDY_PLUGIN_URL . 'assets/js/speedy.js', array('jquery'), SPEEDY_VERSION, true);
-            wp_enqueue_style('speedy-css', SPEEDY_PLUGIN_URL . 'assets/css/speedy.css', array(), SPEEDY_VERSION);
             
-            if ($type == '2' && !$isPanel) {
-                wp_enqueue_style('custom-registration-css', SPEEDY_PLUGIN_URL . 'assets/css/speedy.custom.registration.css', array(), SPEEDY_VERSION);
+            if ($type > 1) {
+
+                wp_enqueue_style('speedy-css', SPEEDY_PLUGIN_URL . 'assets/css/speedy.template-' . $type . '.css', array(), SPEEDY_VERSION);
+
+                if (!$isPanel) {
+                    wp_enqueue_style('custom-registration-css', SPEEDY_PLUGIN_URL . 'assets/css/speedy.custom.registration.css', array(), SPEEDY_VERSION);
+                }
             }
 
             $options = array(
