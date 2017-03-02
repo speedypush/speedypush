@@ -447,23 +447,31 @@ if (!class_exists('Speedy')) {
          */
         public function getScriptsAndStyles()
         {
-            wp_register_script('speedy-js', SPEEDY_PLUGIN_URL . 'assets/js/speedy.js', array(), SPEEDY_VERSION, true);
+            $setting = SpeedyHelpers::getSettingOptions('sp_general');
+            $type = SpeedyHelpers::getOption('sp_registrationType', $setting);
+            $isPanel = (is_admin()) ? 1 : 0;
+
+            wp_register_script('speedy-js', SPEEDY_PLUGIN_URL . 'assets/js/speedy.js', array('jquery'), SPEEDY_VERSION, true);
             wp_enqueue_style('speedy-css', SPEEDY_PLUGIN_URL . 'assets/css/speedy.css', array(), SPEEDY_VERSION);
+            
+            if ($type == '2' && !$isPanel) {
+                wp_enqueue_style('custom-registration-css', SPEEDY_PLUGIN_URL . 'assets/css/speedy.custom.registration.css', array(), SPEEDY_VERSION);
+            }
 
             $options = array(
                 'version' => SPEEDY_VERSION,
                 'ajaxUrl' => admin_url('admin-ajax.php'),
                 'swUrl' => site_url('/') . 'sw.js',
-                'isPanel' => (is_admin()) ? 1 : 0,
                 'isTest' => 0,
-                'isLoad' => (SpeedyHelpers::checkManifestJsonFile()) ? 1 : 0,
-                'debug' => SpeedyHelpers::getSettings('sp_debugMode'),
-                'type' => SpeedyHelpers::getSettings('sp_registrationType'),
-                'overlay' => SpeedyHelpers::getSettings('sp_overlay'),
-                'overlayTime' => SpeedyHelpers::getSettings('sp_overlayTime'),
-                'gaEvent' => SpeedyHelpers::getSettings('sp_gaEvent'),
-                'allowTime' => SpeedyHelpers::getSettings('sp_registrationAllowTime'),
-                'disallowTime' => SpeedyHelpers::getSettings('sp_registrationDisallowTime'),
+                'isPanel' => $isPanel,
+                'type' => $type,
+                'isLoad' => SpeedyHelpers::getOption('sp_isLoad', $setting),
+                'debug' => SpeedyHelpers::getOption('sp_debugMode', $setting),
+                'overlay' => SpeedyHelpers::getOption('sp_overlay', $setting),
+                'overlayTime' => SpeedyHelpers::getOption('sp_overlayTime', $setting),
+                'gaEvent' => SpeedyHelpers::getOption('sp_gaEvent', $setting),
+                'allowTime' => SpeedyHelpers::getOption('sp_registrationAllowTime', $setting),
+                'disallowTime' => SpeedyHelpers::getOption('sp_registrationDisallowTime', $setting),
                 'spend' => time()
             );
 
@@ -499,6 +507,7 @@ if (!class_exists('Speedy')) {
             global $wpdb;
             global $sp;
             $table = $wpdb->prefix . 'speedy_pushes';
+            $push = false;
 
             if ($pushId > 0) {
 
@@ -506,7 +515,7 @@ if (!class_exists('Speedy')) {
                 $push = $wpdb->get_row($wpdb->prepare($query, $pushId));
             }
 
-            if ($pushId < 1 || !$push) {
+            if (!$push) {
 
                 $query = "SELECT * FROM $table ORDER BY id DESC LIMIT 1";
                 $push = $wpdb->get_row($query);
@@ -539,7 +548,10 @@ if (!class_exists('Speedy')) {
             $data = SpeedyHelpers::getSetting('sp_testPush');
             
             if ($data && $data->value != null) {
-                $result['notification'] = json_decode($data->value);
+                $notification = json_decode($data->value);
+                $notification->title = stripslashes($notification->title);
+                $notification->description = stripslashes($notification->description);
+                $result['notification'] = $notification;
             }
             
             return $result;
@@ -553,8 +565,14 @@ if (!class_exists('Speedy')) {
             if (isset($_GET['pushId']) && !empty($_GET['pushId'])) {
 
                 $pushId = $_GET['pushId'];
+                $pushData = false;
                 
-                $pushData = self::getPushTestData();
+                if (!($pushId > 0)) {
+                    $pushData = self::getPushTestData();
+                }
+                
+                // TODO: test push zaman kontrol max 1-2 dk
+                
                 if (!$pushData) {
                     $pushData = self::getPushData($pushId);
                 }
@@ -628,4 +646,3 @@ if (!class_exists('Speedy')) {
     }
 
 }
-

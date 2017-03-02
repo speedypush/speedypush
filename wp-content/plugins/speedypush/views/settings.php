@@ -1,11 +1,15 @@
 <?php
 
-//update settings after saved
-if (@$_GET['settings-updated']) {
-    SpeedyAdmin::updateManifestJsonFile();
+if ($_POST) {
+    SpeedyAdmin::updateStaticFiles();
+    $type = (isset($_POST['type'])) ? $_POST['type'] : null;
+    SpeedyAdmin::updateSettings($type);
+    SpeedyAdmin::updateLoadStatus();
 }
 
-if (get_option('sp_registrationType') == '2') {
+$setting = SpeedyHelpers::getSettingOptions('sp_general');
+
+if ($setting && SpeedyHelpers::getOption('sp_registrationType', $setting) == '2') {
     $arrayPages = ['general' => 'General', 'registration' => 'Custom Registration', 'firebase' => 'Firebase'];
     $arrayIcons = ['general' => 'fa fa-cog', 'registration' => 'fa fa-magic', 'firebase' => 'fa-cloud'];
 } else {

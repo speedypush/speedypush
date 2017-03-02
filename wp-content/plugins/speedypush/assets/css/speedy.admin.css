@@ -260,17 +260,17 @@
 }
 
 .bulkPush .leftSide .add_media span.wp-media-buttons-icon,
-.registration-tmp .add_media span.wp-media-buttons-icon {
+.registration-template .add_media span.wp-media-buttons-icon {
     display: inline-block;
     width: 18px;
     height: 18px;
     vertical-align: text-top;
     margin: 0 2px;
-    background: 0 0
+    background: 0 0;
 }
 
 .bulkPush .leftSide .add_media span.wp-media-buttons-icon:before,
-.registration-tmp .add_media span.wp-media-buttons-icon:before {
+.registration-template .add_media span.wp-media-buttons-icon:before {
     font: 400 18px/1 dashicons;
     speak: none;
     -webkit-font-smoothing: antialiased;
@@ -374,8 +374,34 @@
     height: 110px;
 }
 
-.registration-tmp {
+.custom-edit-area {
+    min-height: 150px;
+}
+
+.custom-edit-fonts, .custom-edit-backgrounds, .custom-edit-borders {
+    float: left;
+    min-width: 200px;
+    margin-left: 25px;
+    margin-top: 5px;
+}
+
+.custom-edit-backgrounds, .custom-edit-borders {
+    margin-left: 0;
+}
+
+.custom-edit-fonts span, .custom-edit-backgrounds span, .custom-edit-borders span {
+    width: 85px;
+    display: inline-block;
+    font-weight: bold;
+}
+
+.custom-position {
+    width: 135px !important;
+}
+
+.registration-template {
     position: relative;
+    float: left;
     width: 380px;
     min-height: 150px;
     padding: 0;
@@ -386,7 +412,7 @@
     font-family: Arial, sans-serif;
 }
 
-.registration-tmp img {
+.registration-template img {
     position: absolute;
     top: 15px;
     left: 20px;
@@ -394,13 +420,13 @@
     height: 64px;
 }
 
-.registration-tmp .add_media {
+.registration-template .add_media {
     position: absolute;
     top: 85px;
     left: 6px;
 }
 
-.registration-tmp .sp_registration_title {
+.sp_registration_title {
     position: absolute;
     top: 15px;
     right: 20px;
@@ -418,7 +444,7 @@
     resize: none;
 }
 
-.registration-tmp .sp_registration_description {
+.sp_registration_description {
     position: absolute;
     top: 60px;
     right: 20px;
@@ -435,7 +461,7 @@
     resize: none;
 }
 
-.registration-tmp .sp_registration_disallow {
+.sp_registration_disallow {
     position: absolute;
     bottom: 10px;
     right: 130px;
@@ -457,7 +483,7 @@
     overflow: hidden;
 }
 
-.registration-tmp .sp_registration_allow {
+.sp_registration_allow {
     position: absolute;
     bottom: 10px;
     right: 20px;
@@ -478,12 +504,14 @@
     overflow: hidden;
 }
 
-.registration-tmp #image_preview {
+.registration-template #image_preview {
     left: 23px;
 }
 
-.registration-tmp #speedy-media-button {
+.registration-template #speedy-media-button {
     padding: 0 4px 0 2px;
+    font-size: 12px;
+    left: 8px;
 }
 
 .form-table #sp_registration_position {
@@ -496,6 +524,33 @@
 
 .form-table .registration-screen-number {
     width: 60px;
+}
+
+.custom-registration-settings {
+    display: none;
+}
+
+.custom-registration-settings-table thead tr th {
+    text-align: center;
+    padding: 2px 0;
+}
+
+.custom-registration-settings-table tbody tr td {
+    text-align: center;
+    padding: 5px;
+}
+
+.custom-registration-settings-table tbody tr td:first-child {
+    text-align: left;
+    font-weight: bold;
+}
+
+.custom-color, .custom-number {
+    width: 70px;
+}
+
+#advance-settings {
+    margin-left: 10px;
 }
 
 #stats .closeChart {
@@ -544,7 +599,7 @@
 }
 
 .tab-container #table-conversion {
-	margin-top: 30px;
+    margin-top: 30px;
 }
 
 .nav > li > a:not(.active) {
@@ -957,7 +1012,7 @@ h4 code {
 }
 
 .carbonad #azcarbon > img {
-    display: none; /* hide what I assume are tracking images */
+    display: none; /* Hide what I assume are tracking images */
 }
 
 @media (min-width: 480px) {
@@ -1879,13 +1934,13 @@ h1[id] {
 }
 
 #table-conversion th, #table-conversion td {
-	width: 12%;
-	text-align: center;
+    width: 12%;
+    text-align: center;
 }
 
 #table-conversion th:nth-child(6), #table-conversion td:nth-child(6),
 #table-conversion th:nth-child(7), #table-conversion td:nth-child(7) {
-	width: 20%;
+    width: 20%;
 }
 
 /*

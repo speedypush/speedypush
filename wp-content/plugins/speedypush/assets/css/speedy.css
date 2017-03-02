@@ -1,6 +1,6 @@
 /* Frontend css */
 
-.hide {
+.speedy-hide {
     display: none;
 }
 
@@ -20,7 +20,7 @@
     z-index: 16777269;
 }
 
-.speedy-registration-notification.opened {
+.speedy-registration-notification.speedy-opened {
     display: block;
 }
 
@@ -35,8 +35,8 @@
 }
 
 .speedy-registration-notification-image-container img {
-    width: 65px;
-    height: 65px;
+    width: 64px;
+    height: 64px;
 }
 
 .speedy-registration-notification-text-container {
@@ -179,6 +179,7 @@
 /* Should be end because overwrite speedy notification screen style on mobile devices */
 @media all and (max-width: 421px) {
     .speedy-registration-notification {
+        display: none;
         width: 100%;
         left: 0;
         margin: 0;

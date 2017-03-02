@@ -15,7 +15,7 @@ if ($stats && $stats['dates']) {
     <canvas id="ini" width="400" height="250"></canvas>
 
     <script>
-        //this is just for debug
+        // this is just for debug
         randomTo = function (from, to) {
             return Math.floor(Math.random() * (to - from + 1) + from);
         };

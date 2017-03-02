@@ -35,12 +35,37 @@ var speedyAdmin = {
     addMinutes: function (date, minutes) {
         return new Date(date.getTime() + (minutes * 60000));
     },
+    setCustomRegistration: function () {
+        var inputs = jQuery('.custom-registration-settings input');
+        jQuery.each(inputs, function (i, elem) {
+            var el = jQuery(elem);
+            var value = el.val();
+            var numeric = el.attr('data-numeric');
+            var important = el.attr('data-important');
+            var css = el.attr('data-css');
+            var panel = el.attr('data-panel');
+            var template = el.attr('data-template');
+            var data = (numeric == '1') ? (value + 'px') : ('#' + value);
+            
+            if (important == '1') {
+                jQuery(panel).each(function () {
+                    this.style.setProperty(css, data, 'important');
+                });
+                jQuery(template).each(function () {
+                    this.style.setProperty(css, data, 'important');
+                });
+            } else {
+                jQuery(panel).css(css, data);
+                jQuery(template).css(css, data);
+            }
+        });
+    },
     setRegistrationPreview: function () {
-        var title = jQuery('.registration-tmp .sp_registration_title').val();
-        var description = jQuery('.registration-tmp .sp_registration_description').val();
-        var allow = jQuery('.registration-tmp .sp_registration_allow').val();
-        var disallow = jQuery('.registration-tmp .sp_registration_disallow').val();
-        var image = jQuery('.registration-tmp #image_preview').attr('src');
+        var title = jQuery('.registration-template .sp_registration_title').val();
+        var description = jQuery('.registration-template .sp_registration_description').val();
+        var allow = jQuery('.registration-template .sp_registration_allow').val();
+        var disallow = jQuery('.registration-template .sp_registration_disallow').val();
+        var image = jQuery('.registration-template #image_preview').attr('src');
 
         jQuery('.speedy-registration-notification .speedy-registration-notification-title').html(title);
         jQuery('.speedy-registration-notification .speedy-registration-notification-description').html(description);
@@ -64,7 +89,7 @@ var speedyAdmin = {
                     timer: 5000
                 });
             }
-            
+
             if (jQuery('#swal.notice-success').length) {
                 swal({
                     type: 'success',
@@ -91,7 +116,7 @@ var speedyAdmin = {
                         jQuery('.bulk-push-wr .right .pp img').attr('src', image_url);
                     });
             });
-            
+
             jQuery(document).ready(function() {
                 if (jQuery('#bulkTitle').val().length > 1) {
                     jQuery('#bulkTitle').trigger('keyup');
@@ -100,7 +125,7 @@ var speedyAdmin = {
                 }
 
                 jQuery('#testPush').click(function () {
-                    var validator = $('#bulkPushForm').validate();
+                    var validator = jQuery('#bulkPushForm').validate();
                     var isValid = validator.form();
                     if (isValid) {
                         speedy.options.isTest = '1';
@@ -115,7 +140,7 @@ var speedyAdmin = {
                     }
                 });
             });
-            
+
             jQuery(document).on('click', 'button.create-push', function () {
                 var tr = jQuery(this).parents('tr');
                 var image = jQuery('.data-image img', tr).attr('src');
@@ -161,11 +186,11 @@ var speedyAdmin = {
             jQuery('#bulkTitle').limit({limit: 50, result: jQuery('#bulkTitleLimit')}).keyup(function () {
                 jQuery('.pp .title').html(jQuery(this).val());
             });
-            
+
             jQuery('#bulkDescription').limit({limit: 100, result: jQuery('#bulkDescriptionLimit')}).keyup(function () {
                 jQuery('.pp .desc').html(jQuery(this).val());
             });
-            
+
             jQuery('#bulkUrl').limit({limit: 120, result: jQuery('#bulkUrlLimit')}).keyup(function () {
                 jQuery('.pp .url').html(jQuery(this).val());
             });
@@ -248,7 +273,7 @@ var speedyAdmin = {
             });
 
         } else if (pg == 'speedy-subscribers') { /* page: speedy-subscribers */
-            
+
             jQuery('#subscriptions').DataTable({
                 "processing": true,
                 "serverSide": true,
@@ -279,7 +304,7 @@ var speedyAdmin = {
                     {"width": "5%", "data": "action"}
                 ]
             });
-            
+
         } else if (pg == 'speedy-statistics') { /* page: speedy-statistics */
 
             if (tb == 'campaign') { /* tab: custom */
@@ -295,11 +320,11 @@ var speedyAdmin = {
                     jQuery('#stats > tbody > tr:eq(' + index + ') button.closeChart').show();
                     speedyAdmin.setCampaignChart(dates, stats);
                 });
-                
+
                 jQuery(document).on('click', 'button.closeChart', function () {
                     speedyAdmin.resetChart();
                 });
-                
+
                 $statDatatable = jQuery('#stats').DataTable({
                     "processing": true,
                     "serverSide": true,
@@ -342,7 +367,7 @@ var speedyAdmin = {
                         {"width": "0", "data": "stats", "className": "stats noShow"}
                     ]
                 });
-                
+
             } else if (tb == 'total' || tb == 'registration') { /* tab: total || registration */
 
                 jQuery('input[name="daterange"]').daterangepicker({
@@ -374,7 +399,7 @@ var speedyAdmin = {
                             speedyAdmin.setRegistrationPreview();
                         });
                 });
-        
+
                 jQuery('#show-position').click(function () {
                     speedyAdmin.setRegistrationPreview();
                     jQuery('#speedy-registration-notification').removeAttr('class')
@@ -382,7 +407,7 @@ var speedyAdmin = {
                         .addClass(jQuery('#sp_registration_position option:selected').val())
                         .show();
                 });
-                
+
                 jQuery('#sp_registration_position').change(function () {
                     speedyAdmin.setRegistrationPreview();
                     jQuery('#speedy-registration-notification').removeAttr('class')
@@ -390,10 +415,35 @@ var speedyAdmin = {
                         .addClass(jQuery('#sp_registration_position option:selected').val())
                         .show();
                 });
-                
-                jQuery('body').on('change click keyup keydown', '.registration-tmp', function () {
+
+                jQuery('body').on('change click keyup keydown', '.registration-template', function () {
                     speedyAdmin.setRegistrationPreview();
                 });
+
+                jQuery('#advance-settings').click(function () {
+                    jQuery(".custom-registration-settings").toggle();
+                });
+
+                jQuery('.custom-color').ColorPicker({
+                    onSubmit: function(hsb, hex, rgb, el) {
+                        jQuery(el).val(hex);
+                        jQuery(el).ColorPickerHide();
+                    },
+                    onBeforeShow: function () {
+                        jQuery(this).ColorPickerSetColor(this.value);
+                    }
+                }).bind('keyup', function(){
+                    jQuery(this).ColorPickerSetColor(this.value);
+                });
+
+                jQuery(document).on('change click keyup keydown', '.custom-registration-settings input', function () {
+                    speedyAdmin.setCustomRegistration();
+                });
+
+                jQuery(document).on('change click keyup keydown', '.colorpicker_submit', function () {
+                    speedyAdmin.setCustomRegistration();
+                });
+
             });
 
         }
@@ -421,7 +471,7 @@ var speedyAdmin = {
         data.description = jQuery('#bulkDescription').val();
         data.url = jQuery('#bulkUrl').val();
         data.image = jQuery('#image').val();
-        
+
         jQuery.post(ajaxurl, data, function (result) {
             console.log(result);
         });

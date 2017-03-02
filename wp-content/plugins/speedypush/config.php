@@ -26,14 +26,28 @@ $sp['limit'] = array(
 
 // notification settings
 $sp['notification'] = array(
-    'sp_notification_icon_url' => SPEEDY_PLUGIN_URL . 'assets/images/default-80-white.png',
+    'sp_notification_icon_url' => SPEEDY_PLUGIN_URL . 'assets/images/empty-80.png',
     'sp_notification_title' => __('Default notification title'),
     'sp_notification_description' => __('Default notification message'),
     'sp_notification_url' => site_url()
 );
 
+// general settings
+$sp['sp_general'] = array(
+    'sp_registrationType' => 0,
+    'sp_overlay' => 1,
+    'sp_overlayTime' => 5000,
+    'sp_helpMessages' => 1,
+    'sp_gaEvent' => 0,
+    'sp_debugMode' => 0,
+    'sp_isLoad' => 0,
+    'sp_pushSendingType' => 0,
+    'sp_registrationAllowTime' => 365,
+    'sp_registrationDisallowTime' => 2
+);
+
 // registration settings
-$sp['registration'] = array(
+$sp['sp_registration'] = array(
     'sp_registration_image_url' => SPEEDY_PLUGIN_URL . 'assets/images/default-64.png',
     'sp_registration_title' => __('Default subscription title'),
     'sp_registration_description' => __('Default subscription message'),
@@ -42,21 +56,8 @@ $sp['registration'] = array(
     'sp_registration_position' => 'topCenter'
 );
 
-// general settings
-$sp['general'] = array(
-    'sp_registrationType' => 0,
-    'sp_overlay' => 1,
-    'sp_helpMessages' => 1,
-    'sp_gaEvent' => 0,
-    'sp_debugMode' => 0,
-    'sp_pushSendingType' => 0,
-    'sp_registrationAllowTime' => 365,
-    'sp_registrationDisallowTime' => 2,
-    'sp_overlayTime' => 5000
-);
-
 // gcm settings
-$sp['gcm'] = array(
+$sp['sp_gcm'] = array(
     'sp_gcm_project_name' => '',
     'sp_gcm_sender_id' => '',
     'sp_gcm_api_key' => ''

@@ -3,8 +3,9 @@
 $push = array(
     'title' => '',
     'description' => '',
-    'url' => '',
+    'url' => site_url(),
     'src' => SPEEDY_PLUGIN_URL . 'assets/images/default-80-white.png',
+    'image' => SPEEDY_PLUGIN_URL . 'assets/images/empty-80.png',
     'previewTitle' => __('Title'),
     'previewDesc' => __('Description'),
     'previewUrl' => site_url()
@@ -33,7 +34,7 @@ if (!empty($_GET['id'])) {
                     <div class="thumbnail">
                         <img id="image_preview" src="<?php echo $push['src']; ?>"/>
                     </div>
-                    <input type="hidden" name="image" id="image" value="<?php echo $push['src']; ?>"/>
+                    <input type="hidden" name="image" id="image" value="<?php echo $push['image']; ?>"/>
                     <button type="button" id="speedy-media-button" class="button add_media"
                             data-editor="content"><span class="wp-media-buttons-icon"></span> <?php _e('Add Image'); ?>
                     </button>
@@ -60,7 +61,7 @@ if (!empty($_GET['id'])) {
                     <div class="h15"></div>
                     <div class="option">
                         <div>
-                            <?php SpeedyHelpers::showInfo(__('Your local time and server time can be different.')); ?>
+                            <?php SpeedyHelpers::showInfo(__('Your local time and server time can be different.'), $setting); ?>
                             <?php _e('Server time is'); ?> <?php echo date('M j, Y'); ?>,
                             <u><?php echo date('H:i'); ?></u>.
                         </div>
@@ -73,14 +74,14 @@ if (!empty($_GET['id'])) {
                                     <input type="radio" name="sendTime" value="now" checked> <?php _e('Send Now'); ?>
                                 </label>
                                 <label>
-                                    <?php SpeedyHelpers::showInfo(__('You can send your push notification  schedule it for a future time.')); ?>
+                                    <?php SpeedyHelpers::showInfo(__('You can send your push notification  schedule it for a future time.'), $setting); ?>
                                     <input type="radio" name="sendTime" value="schedule"> <?php _e('Send On'); ?>
                                 </label>
                             </div>
                             <div class="wr input-box">
                                 <?php _e('Send push after'); ?>
                                 <input type="number" name="hours" min="0"
-                                       max="<?php echo(get_option('sp_pushSendingType') == "1" ? '119' : '23'); ?>"
+                                       max="<?php echo(SpeedyHelpers::getOption('sp_pushSendingType', $setting) == "1" ? '119' : '23'); ?>"
                                        class="xSmall hours" value="0" minlength="1" maxlength="3" required/> <?php _e('hour(s)'); ?>
                                 <input type="number" name="minutes" min="0" max="59" class="xSmall minutes" value="0"
                                        minlength="1" maxlength="2" required/>
@@ -89,11 +90,11 @@ if (!empty($_GET['id'])) {
                         </div>
                     </div>
                     <div class="option">
-                        <?php SpeedyHelpers::showInfo(__('Time to live stands for the maximum time between the push is sent and a user received it. It is useful when the content is a time limited offer.')); ?>
+                        <?php SpeedyHelpers::showInfo(__('Time to live stands for the maximum time between the push is sent and a user received it. It is useful when the content is a time limited offer.'), $setting); ?>
                         <?php _e('Push time to live'); ?>
                         <label class="input-box">
                             <input type="number" name="ttl" min="1" max="360" class="xSmall" value="360" minlength="1" maxlength="3"
-                                <?php echo(get_option('sp_pushSendingType') != "1" ? 'disabled' : ''); ?> required/></label>
+                                <?php echo(SpeedyHelpers::getOption('sp_pushSendingType', $setting) != "1" ? 'disabled' : ''); ?> required/></label>
                         <?php _e('hour(s)'); ?>.
                     </div>
                 </div>

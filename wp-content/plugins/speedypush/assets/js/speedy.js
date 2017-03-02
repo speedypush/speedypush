@@ -1,5 +1,5 @@
 var speedy = {
-    options: speedy_options,
+    options: {},
     stats: {isSend: false, subsId: 0, orderId: null, spend: null, logs: {}},
     debugger: function (method, data) {
 
@@ -372,7 +372,7 @@ var speedy = {
                     if (!isRegister) {
                         var opt = document.getElementById("speedy-registration-notification");
                         if (opt) {
-                            opt.classList ? opt.classList.add('opened') : opt.className += ' opened';
+                            opt.classList ? opt.classList.add('speedy-opened') : opt.className += ' speedy-opened';
                             speedy.setSubscriptionStat(['custom']);
                             speedy.debugger('Speedy custom registration popup append.');
                         }
@@ -388,39 +388,51 @@ var speedy = {
             this.debugger("Service worker not supported.");
         }
     },
-    initialize: function (type) {
-        //Firstly init
-        this.debugger('Speedy Version: ' + this.options.version);
-
-        if ((this.options.isPanel != '1' || this.options.isTest == '1') &&
-            this.options.isLoad == '1' && this.checkBrowser('Chrome')) {
-
-            var isExpire = true;
-
-            var subsId = this.getCookie('speedy_subsId');
-            if (subsId) {
-                subsId = subsId.split('|');
-                if (subsId.length == 2) {
-                    this.stats.subsId = subsId[0];
-                    if (parseInt(this.getStringTime(this.setTime(0))) < parseInt(subsId[1])) {
-                        isExpire = false;
+    initialize: function (type) { /* Firstly initialize */
+        
+        if (typeof speedy_options != 'undefined') {
+            
+            var opt = this.options = speedy_options;
+            this.debugger('Speedy Version: ' + opt.version);
+        
+            if ((opt.isPanel != '1' || opt.isTest == '1') && opt.isLoad == '1' && this.checkBrowser('Chrome')) {
+    
+                // TODO: load jQuery if not exists
+                if (typeof jQuery == 'undefined') {
+                    this.debugger('jQuery is undefined error.');
+                    return;
+                }
+    
+                var isExpire = true;
+    
+                var subsId = this.getCookie('speedy_subsId');
+                if (subsId) {
+                    subsId = subsId.split('|');
+                    if (subsId.length == 2) {
+                        this.stats.subsId = subsId[0];
+                        if (parseInt(this.getStringTime(this.setTime(0))) < parseInt(subsId[1])) {
+                            isExpire = false;
+                        }
                     }
                 }
-            }
-            
-            if (this.options.isTest == '1') {
-                this.initRegistration();
-            }
-            else if (isExpire) {
-                if (this.options.type == '2') {
-                    this.initCustomRegistration();
-                }
-                else if (this.options.type == '1') {
+                
+                if (opt.isTest == '1') {
                     this.initRegistration();
                 }
+                else if (isExpire) {
+                    if (opt.type == '2') {
+                        this.initCustomRegistration();
+                    }
+                    else if (opt.type == '1') {
+                        this.initRegistration();
+                    }
+                }
+    
+                this.initStats();
             }
-
-            this.initStats();
+        } else {
+            this.debugger('Speedy Push options could not be loaded error.');
+            return;
         }
     }
 };
