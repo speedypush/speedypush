@@ -113,7 +113,7 @@ $positionArray = array(
     <div class="speedy-registration-notification-inner-container">
         <div class="speedy-registration-notification-image-container">
             <img src="<?php echo SpeedyHelpers::getOption('sp_registration_image_url', $registration, $type); ?>"
-                 class="speedy-registration-notification-image" width="80" height="80">
+                 class="speedy-registration-notification-image">
         </div>
         <div class="speedy-registration-notification-text-container">
             <div class="speedy-registration-notification-title">

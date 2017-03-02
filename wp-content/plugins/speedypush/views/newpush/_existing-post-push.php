@@ -8,7 +8,8 @@
                         <img id="image_preview"
                              src="<?php echo SPEEDY_PLUGIN_URL . 'assets/images/default-80-white.png'; ?>"/>
                     </div>
-                    <input type="hidden" name="image" id="image"/>
+                    <input type="hidden" name="image" id="image"
+                        value="<?php echo SPEEDY_PLUGIN_URL . 'assets/images/empty-80.png'; ?>"/>
                     <button type="button" id="speedy-media-button" class="button add_media"
                             data-editor="content"><span class="wp-media-buttons-icon"></span> <?php _e('Add Image'); ?>
                     </button>
