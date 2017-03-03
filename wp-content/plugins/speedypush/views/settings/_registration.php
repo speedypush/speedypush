@@ -19,17 +19,17 @@ $positionArray = array(
 
 ?>
 
-<form id="bulkPushForm" method="POST">
-    <div class="bulk-push-wr">
-        
+<form id="bulkPushForm" method="POST" class="registration-screen">
+    <div class="bulk-push-wr registration-form">
+
         <div class="left">
-            <div class="bulkPush">
+            <div class="bulkPush registration-form">
                 <div class="leftSide">
                     <div class="thumbnail">
                         <img id="image_preview"
-                            src="<?php echo SpeedyHelpers::getOption('sp_registration_image_url', $registration, $type) ? SpeedyHelpers::getOption('sp_registration_image_url', $registration, $type) : SPEEDY_PLUGIN_URL . 'assets/images/default-64.png'; ?>">
+                             src="<?php echo SpeedyHelpers::getOption('sp_registration_image_url', $registration, $type) ? SpeedyHelpers::getOption('sp_registration_image_url', $registration, $type) : SPEEDY_PLUGIN_URL . 'assets/images/default-64.png'; ?>">
                         <input type="hidden" name="sp_registration_image_url" id="image"
-                            value="<?php echo SpeedyHelpers::getOption('sp_registration_image_url', $registration, $type); ?>">
+                               value="<?php echo SpeedyHelpers::getOption('sp_registration_image_url', $registration, $type); ?>">
                     </div>
                     <button type="button" id="speedy-media-button" class="button add_media" data-editor="content">
                         <span class="wp-media-buttons-icon"></span> <?php _e('Add Logo'); ?>
@@ -38,42 +38,94 @@ $positionArray = array(
                 <div class="rightSide">
                     <div class="input-box">
                         <div class="label"><?php _e('Title'); ?></div>
-                        <input id="bulkTitle" type="text" name="sp_registration_title" placeholder="Title" minlength="5" maxlength="50"
-                            value="<?php echo SpeedyHelpers::getOption('sp_registration_title', $registration, $type); ?>"
-                            autocomplete="off" class="large title" required/>
+                        <input id="bulkTitle" type="text" name="sp_registration_title" placeholder="Title" minlength="5" maxlength="50" class="large title"
+                               value="<?php echo SpeedyHelpers::getOption('sp_registration_title', $registration, $type); ?>" required/>
                         <span id="bulkTitleLimit" class="limit"></span>
                     </div>
                     <div class="input-box">
                         <div class="label"><?php _e('Description'); ?></div>
-                        <textarea id="bulkDescription" name="sp_registration_description" placeholder="Description" minlength="5"
-                            value="<?php echo SpeedyHelpers::getOption('sp_registration_description', $registration, $type); ?>"
-                            maxlength="80" class="large desc" required></textarea>
+                        <input id="bulkDescription" type="text" name="sp_registration_description" placeholder="Description" minlength="5" maxlength="80" class="large title"
+                               value="<?php echo SpeedyHelpers::getOption('sp_registration_description', $registration, $type); ?>" required/>
                         <span id="bulkDescriptionLimit" class="limit"></span>
                     </div>
                     <div class="input-box">
                         <div class="label"><?php _e('Allow'); ?></div>
-                        <textarea id="bulkDescription" name="sp_registration_allow" placeholder="Allow" minlength="2"
-                            value="<?php echo SpeedyHelpers::getOption('sp_registration_allow', $registration, $type); ?>"
-                            maxlength="20" class="large desc" required></textarea>
+                        <input id="bulkDescription" type="text" name="sp_registration_allow" placeholder="Allow" minlength="2" maxlength="20" class="large title"
+                               value="<?php echo SpeedyHelpers::getOption('sp_registration_allow', $registration, $type); ?>" required/>
                         <span id="bulkDescriptionLimit" class="limit"></span>
                     </div>
                     <div class="input-box">
                         <div class="label"><?php _e('Disallow'); ?></div>
-                        <textarea id="bulkDescription" name="sp_registration_disallow" placeholder="Disallow" minlength="2"
-                            value="<?php echo SpeedyHelpers::getOption('sp_registration_disallow', $registration, $type); ?>"
-                            maxlength="20" class="large desc" required></textarea>
+                        <input id="bulkDescription" type="text" name="sp_registration_disallow" placeholder="Disallow" minlength="2" maxlength="20" class="large title"
+                               value="<?php echo SpeedyHelpers::getOption('sp_registration_disallow', $registration, $type); ?>" required/>
                         <span id="bulkDescriptionLimit" class="limit"></span>
                     </div>
+                    <div class="input-box">
+                        <fieldset>
+                            <div class="label"><?php _e('Window Position'); ?></div>
+                            <legend class="screen-reader-text"><span><?php _e('Default'); ?></span></legend>
+                            <select id="sp_registration_position" name="sp_registration_position">
+                                <?php
+                                foreach ($positionArray as $position => $text) {
+                                    echo '<option value="' . $position . '" ' .
+                                        (SpeedyHelpers::getOption('sp_registration_position', $registration, $type) ?
+                                            (SpeedyHelpers::getOption('sp_registration_position', $registration, $type) == $position ? 'selected' : '') :
+                                            ($position == 'topCenter') ? 'selected' : '') .
+                                        '>' . $text . '</option>';
+                                }
+                                ?>
+                            </select>
+                            <a id="show-position" class="button"><?php _e('Show Preview'); ?></a>
+                            <a id="advance-settings" class="button">
+                                <?php _e('Advance Settings'); ?>
+                                <i class="fa fa-caret-down" aria-hidden="true"></i>
+                            </a>
+                        </fieldset>
+                    </div>
+
+                    <div class="custom-registration-settings">
+                        <table class="table table-striped custom-registration-settings-table">
+                            <thead>
+                            <tr>
+                                <th></th>
+                                <th><?php _e('Window'); ?></th>
+                                <th><?php _e('Title'); ?></th>
+                                <th><?php _e('Description'); ?></th>
+                                <th><?php _e('Allow'); ?></th>
+                                <th><?php _e('Disallow'); ?></th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                            <?php foreach ($customCss as $default) { ?>
+                                <tr>
+                                    <td><?php echo $default['name']; ?></td>
+                                    <?php foreach ($default['data'] as $key => $data) { ?>
+                                        <td>
+                                            <?php if ($data != null) { ?>
+                                                <?php if ($default['numeric']) { ?>
+                                                    <input type="number" name="<?php echo $key; ?>" value="<?php echo $data['default']; ?>" class="custom-number" min="1" max="50"
+                                                           data-numeric="<?php echo ($default['numeric']) ? 1 : 0; ?>" data-important="<?php echo ($data['important']) ? 1 : 0; ?>"
+                                                           data-css="<?php echo $default['type']; ?>" data-panel="<?php echo $data['panel']; ?>" data-template="<?php echo $data['name']; ?>" />
+                                                <?php } else { ?>
+                                                    <input type="text" name="<?php echo $key; ?>" value="<?php echo $data['default']; ?>" class="custom-color" maxlength="6"
+                                                           data-numeric="<?php echo ($default['numeric']) ? 1 : 0; ?>" data-important="<?php echo ($data['important']) ? 1 : 0; ?>"
+                                                           data-css="<?php echo $default['type']; ?>" data-panel="<?php echo $data['panel']; ?>" data-template="<?php echo $data['name']; ?>" />
+                                                <?php } ?>
+                                            <?php } ?>
+                                        </td>
+                                    <?php } ?>
+                                </tr>
+                            <?php } ?>
+                            </tbody>
+                        </table>
+                    </div>
+
                 </div>
             </div>
         </div>
-        
-        <div class="previewRegistration">
-            
-        </div>
-        
+
     </div>
-    
+
     <input type="hidden" name="sp_registrationType" value="<?php echo $registrationType; ?>" />
     <input type="hidden" name="type" value="sp_registration" />
     <?php echo submit_button(); ?>
@@ -138,5 +190,5 @@ $positionArray = array(
             </div>
         </div>
     </div>
-    
+
 <?php } ?>

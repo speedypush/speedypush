@@ -128,7 +128,7 @@
 .bulk-push-wr {
     display: table;
     width: 100%;
-    min-height: 500px;
+    min-height: 450px;
     color: #444;
     background: white;
 }
@@ -233,7 +233,7 @@
 .bulkPush {
     position: relative;
     width: 100%;
-    min-height: 500px;
+    min-height: 450px;
     padding: 20px 20px 20px 150px;
     border: 1px solid #efefef;
     border-radius: 5px;
@@ -504,14 +504,17 @@
     overflow: hidden;
 }
 
-.registration-template #image_preview {
-    left: 23px;
+#speedy-media-button {
+    width: 100px;
 }
 
-.registration-template #speedy-media-button {
-    padding: 0 4px 0 2px;
-    font-size: 12px;
-    left: 8px;
+.registration-screen .submit {
+    margin: 0;
+    padding: 15px 0 0 0;
+}
+
+.registration-form {
+    min-height: 380px;
 }
 
 .form-table #sp_registration_position {
@@ -528,6 +531,7 @@
 
 .custom-registration-settings {
     display: none;
+    margin-top: 15px;
 }
 
 .custom-registration-settings-table thead tr th {

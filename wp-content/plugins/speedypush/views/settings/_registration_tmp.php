@@ -106,7 +106,7 @@ $positionArray = array(
 
     <input type="hidden" name="sp_registrationType" value="<?php echo $registrationType; ?>" />
     <input type="hidden" name="type" value="sp_registration" />
-    <?php echo submit_button(); ?>
+
 </form>
 
 
