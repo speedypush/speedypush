@@ -40,8 +40,8 @@ if (!class_exists("SpeedyAdmin")) {
          */
         public static function ajaxAdmin()
         {
-            global $sp;
-            $startDate = date('Y-m-d', $sp['limit']['startDate']);
+            global $speedy;
+            $startDate = date('Y-m-d', $speedy['limit']['startDate']);
             $endDate = date('Y-m-d');
 
             $params = array(
@@ -50,7 +50,7 @@ if (!class_exists("SpeedyAdmin")) {
                 'start_date' => (isset($_POST['start_date']) ? $_POST['start_date'] : $startDate),
                 'end_date' => (isset($_POST['end_date']) ? $_POST['end_date'] : $endDate),
                 'start' => (isset($_POST['start']) ? $_POST['start'] : 0),
-                'limit' => (isset($_POST['length']) ? $_POST['length'] : $sp['limit']['pagination']),
+                'limit' => (isset($_POST['length']) ? $_POST['length'] : $speedy['limit']['pagination']),
                 'draw' => (isset($_POST['draw']) ? $_POST['draw'] : 1),
                 'search' => (isset($_POST['search']['value']) ? $_POST['search']['value'] : false),
                 'order' => (isset($_POST['order'][0]['dir']) ? $_POST['order'][0]['dir'] : 'ASC'),
@@ -89,17 +89,17 @@ if (!class_exists("SpeedyAdmin")) {
     
             if ($subsId && $subsId > 0 && $apiKey != null) {
 
-                global $sp;
-                $setting = SpeedyHelpers::getSettingOptions('sp_general');
+                global $speedy;
+                global $spGeneral;
                 $pushId = rand(9999, 99999);
-                $url = isset($_POST['url']) ? $_POST['url'] : $sp['notification']['sp_notification_url'];
+                $url = isset($_POST['url']) ? $_POST['url'] : $speedy['notification']['sp_notification_url'];
                 $urlValidate = parse_url($url, PHP_URL_QUERY);
                 $url = ($urlValidate) ? ($url . '&testPushId=' . $pushId) : ($url . '?testPushId=' . $pushId);
     
                 $data['notification'] = array(
-                    'title' => isset($_POST['title']) ? $_POST['title'] : $sp['notification']['sp_notification_title'],
-                    'description' => isset($_POST['description']) ? $_POST['description'] : $sp['notification']['sp_notification_description'],
-                    'icon' => isset($_POST['image']) ? $_POST['image'] : $sp['notification']['sp_notification_icon_url'],
+                    'title' => isset($_POST['title']) ? $_POST['title'] : $speedy['notification']['sp_notification_title'],
+                    'description' => isset($_POST['description']) ? $_POST['description'] : $speedy['notification']['sp_notification_description'],
+                    'icon' => isset($_POST['image']) ? $_POST['image'] : $speedy['notification']['sp_notification_icon_url'],
                     'tag' => 'tag_test_' . $pushId,
                     'url' => $url,
                     'status' => 1,
@@ -108,7 +108,7 @@ if (!class_exists("SpeedyAdmin")) {
     
                 $pushData = json_encode($data['notification']);
     
-                if (SpeedyHelpers::getOption('sp_pushSendingType', $setting) == '1') { // Payload
+                if (SpeedyHelpers::getOption('sp_pushSendingType', $spGeneral) == '1') { // Payload
                     
                 	require_once(SPEEDY_PLUGIN_DIR . 'vendor/autoload.php');
                 	$auth = array('GCM' => $apiKey);
@@ -300,9 +300,9 @@ if (!class_exists("SpeedyAdmin")) {
          */
         public static function registerSettings()
         {
-            global $sp;
+            global $speedy;
 
-            foreach ($sp as $key => $values) {
+            foreach ($speedy as $key => $values) {
                 foreach ($values as $setting => $val) {
                     register_setting('sp_setting_' . $key, $setting);
                 }
@@ -318,7 +318,7 @@ if (!class_exists("SpeedyAdmin")) {
         public static function getExistingPosts($params, $result)
         {
             global $wpdb;
-            global $sp;
+            global $speedy;
             $search = $params['search'];
             $start = $params['start'];
             $limit = $params['limit'];
@@ -347,8 +347,8 @@ if (!class_exists("SpeedyAdmin")) {
                     $result['data'][] = array(
                         'id' => $post->ID,
                         'image' => (has_post_thumbnail() ? get_the_post_thumbnail(null, 'thumbnail', '') : ''),
-                        'title' => SpeedyHelpers::stringLimiter($post->post_title, $sp['limit']['title'], '...'),
-                        'description' => SpeedyHelpers::stringLimiter($post->post_content, $sp['limit']['content'], '...'),
+                        'title' => SpeedyHelpers::stringLimiter($post->post_title, $speedy['limit']['title'], '...'),
+                        'description' => SpeedyHelpers::stringLimiter($post->post_content, $speedy['limit']['content'], '...'),
                         'url' => get_permalink($post),
                         'date' => date('d M <br> H:i', strtotime($post->post_date)),
                         'action' => '<button class="button create-push page-title-action">' . __('Create Push') . '</button>'
@@ -435,7 +435,7 @@ if (!class_exists("SpeedyAdmin")) {
         public static function getSubscriptions($params, $result)
         {
             global $wpdb;
-            global $sp;
+            global $speedy;
             $status = $params['status'];
             $search = $params['search'];
             $start = $params['start'];
@@ -463,9 +463,9 @@ if (!class_exists("SpeedyAdmin")) {
                 foreach ($subscriptions as $subscription) {
                     $result['data'][] = array(
                         'id' => $subscription->id,
-                        'subscription_id' => SpeedyHelpers::stringLimiter($subscription->subscription_id, $sp['limit']['subscription'], '...'),
+                        'subscription_id' => SpeedyHelpers::stringLimiter($subscription->subscription_id, $speedy['limit']['subscription'], '...'),
                         'auth_id' => $subscription->auth_id,
-                        'p256dh' => SpeedyHelpers::stringLimiter($subscription->p256dh, $sp['limit']['p256dh'], '...'),
+                        'p256dh' => SpeedyHelpers::stringLimiter($subscription->p256dh, $speedy['limit']['p256dh'], '...'),
                         'date' => date('d M <br> H:i', strtotime($subscription->created_at)),
                         'action' => '<a href="' . $url . $subscription->id . '" class="button">' . $btn . '</a>'
                     );
@@ -1011,8 +1011,8 @@ if (!class_exists("SpeedyAdmin")) {
         public static function getTotalStatistics($startDate = false, $endDate = false)
         {
             global $wpdb;
-            global $sp;
-            $startDate = ($startDate) ? $startDate : date('Y-m-d', $sp['limit']['startDate']);
+            global $speedy;
+            $startDate = ($startDate) ? $startDate : date('Y-m-d', $speedy['limit']['startDate']);
             $endDate = ($endDate) ? $endDate : date('Y-m-d');
             $table = $wpdb->prefix . 'speedy_total_logs';
 
@@ -1089,10 +1089,10 @@ if (!class_exists("SpeedyAdmin")) {
          */
         public static function updateSettings($type)
         {
-            global $sp;
+            global $speedy;
             $data = array();
 
-            foreach ($sp[$type] as $key => $value) {
+            foreach ($speedy[$type] as $key => $value) {
                 $data[$key] = isset($_POST[$key]) ? $_POST[$key] : $value;
             }
 
@@ -1120,7 +1120,7 @@ if (!class_exists("SpeedyAdmin")) {
         public static function updateVersion()
         {
             global $wpdb;
-            global $sp;
+            global $speedy;
 
             // Firstly create tables
             self::createTables();
@@ -1138,7 +1138,7 @@ if (!class_exists("SpeedyAdmin")) {
                 $options = array('sp_general', 'sp_registration', 'sp_gcm');
 
                 foreach ($options as $option) {
-                    foreach ($sp[$option] as $key => $name) {
+                    foreach ($speedy[$option] as $key => $name) {
                         $settings[$option][$key] = get_option($key, $name);
                     }
                 }

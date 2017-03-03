@@ -108,8 +108,8 @@ if (!class_exists("SpeedyHelpers")) {
             $value = ($data && isset($data[$name])) ? $data[$name] : null;
             if ($value == null || $value === false) {
 
-                global $sp;
-                $value = $sp[$type][$name];
+                global $speedy;
+                $value = $speedy[$type][$name];
             }
 
             return $value;

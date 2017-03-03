@@ -447,8 +447,8 @@ if (!class_exists('Speedy')) {
          */
         public function getScriptsAndStyles()
         {
-            $setting = SpeedyHelpers::getSettingOptions('sp_general');
-            $type = SpeedyHelpers::getOption('sp_registrationType', $setting);
+            global $spGeneral;
+            $type = SpeedyHelpers::getOption('sp_registrationType', $spGeneral);
             $isPanel = (is_admin()) ? 1 : 0;
 
             wp_register_script('speedy-js', SPEEDY_PLUGIN_URL . 'assets/js/speedy.js', array('jquery'), SPEEDY_VERSION, true);
@@ -469,13 +469,13 @@ if (!class_exists('Speedy')) {
                 'isTest' => 0,
                 'isPanel' => $isPanel,
                 'type' => $type,
-                'isLoad' => SpeedyHelpers::getOption('sp_isLoad', $setting),
-                'debug' => SpeedyHelpers::getOption('sp_debugMode', $setting),
-                'overlay' => SpeedyHelpers::getOption('sp_overlay', $setting),
-                'overlayTime' => SpeedyHelpers::getOption('sp_overlayTime', $setting),
-                'gaEvent' => SpeedyHelpers::getOption('sp_gaEvent', $setting),
-                'allowTime' => SpeedyHelpers::getOption('sp_registrationAllowTime', $setting),
-                'disallowTime' => SpeedyHelpers::getOption('sp_registrationDisallowTime', $setting),
+                'isLoad' => SpeedyHelpers::getOption('sp_isLoad', $spGeneral),
+                'debug' => SpeedyHelpers::getOption('sp_debugMode', $spGeneral),
+                'overlay' => SpeedyHelpers::getOption('sp_overlay', $spGeneral),
+                'overlayTime' => SpeedyHelpers::getOption('sp_overlayTime', $spGeneral),
+                'gaEvent' => SpeedyHelpers::getOption('sp_gaEvent', $spGeneral),
+                'allowTime' => SpeedyHelpers::getOption('sp_registrationAllowTime', $spGeneral),
+                'disallowTime' => SpeedyHelpers::getOption('sp_registrationDisallowTime', $spGeneral),
                 'spend' => time()
             );
 
@@ -509,7 +509,7 @@ if (!class_exists('Speedy')) {
         public static function getPushData($pushId)
         {
             global $wpdb;
-            global $sp;
+            global $speedy;
             $table = $wpdb->prefix . 'speedy_pushes';
             $push = false;
 
@@ -526,14 +526,14 @@ if (!class_exists('Speedy')) {
             }
 
             $pushId = ($push) ? $push->id : $pushId;
-            $url = ($push) ? $push->url : $sp['notification']['sp_notification_url'];
+            $url = ($push) ? $push->url : $speedy['notification']['sp_notification_url'];
             $urlValidate = parse_url($url, PHP_URL_QUERY);
             $url = ($urlValidate) ? ($url . '&speedyPushId=' . $pushId) : ($url . '?speedyPushId=' . $pushId);
 
             $data['notification'] = array(
-                'title' => ($push) ? stripslashes($push->title) : $sp['notification']['sp_notification_title'],
-                'description' => ($push) ? stripslashes($push->description) : $sp['notification']['sp_notification_description'],
-                'icon' => ($push) ? $push->image : $sp['notification']['sp_notification_icon_url'],
+                'title' => ($push) ? stripslashes($push->title) : $speedy['notification']['sp_notification_title'],
+                'description' => ($push) ? stripslashes($push->description) : $speedy['notification']['sp_notification_description'],
+                'icon' => ($push) ? $push->image : $speedy['notification']['sp_notification_icon_url'],
                 'tag' => 'tag_' . $pushId,
                 'url' => $url,
                 'status' => ($push) ? $push->status : 0
