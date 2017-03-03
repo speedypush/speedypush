@@ -40,7 +40,7 @@
 }
 
 .speedy-registration-notification-text-container {
-    width: 210px;
+    width: 205px;
     float: left;
     padding: 5px;
 }
@@ -72,7 +72,7 @@
 }
 
 .speedy-registration-notification-button-container {
-    float: left;
+    float: right;
     width: 107px;
 }
 

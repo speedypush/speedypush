@@ -10,13 +10,13 @@ if ($_POST) {
         $setting = SpeedyHelpers::getSettingOptions('sp_general');
         $registrationType = ($_POST['sp_registrationType'] > 2) ? $_POST['sp_registrationType'] : 2;
         $setting['sp_registrationType'] = $registrationType;
-        SpeedyHelpers::addSetting('sp_general', json_encode($sendingType));
+        SpeedyHelpers::addSetting('sp_general', json_encode($setting));
     }
 }
 
 $setting = SpeedyHelpers::getSettingOptions('sp_general');
 $registrationType = SpeedyHelpers::getOption('sp_registrationType', $setting);
-$registrationType = (isset($_POST['template'])) ? $_POST['template'] : $registrationType;
+$registrationType = ($registrationType > 1 && isset($_GET['template'])) ? $_GET['template'] : $registrationType;
 
 if ($setting && $registrationType >= 2) {
     $arrayPages = ['general' => 'General', 'registration' => 'Custom Registration', 'firebase' => 'Firebase'];
