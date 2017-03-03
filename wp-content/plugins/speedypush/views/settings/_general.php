@@ -1,4 +1,5 @@
 <?php $type = SpeedyHelpers::getOption('sp_registrationType', $setting); ?>
+
 <form method="POST">
     <table class="form-table">
         <tbody>
