@@ -402,7 +402,7 @@ var speedyAdmin = {
 
             jQuery(document).ready(function () {
 
-                if (jQuery('#sp_registration_title').val().length > 1) {
+                if (jQuery('#sp_registration_title').length > 0 && jQuery('#sp_registration_title').val().length > 1) {
                     jQuery('#sp_registration_title').trigger('keyup');
                     jQuery('#sp_registration_description').trigger('keyup');
                     jQuery('#sp_registration_allow').trigger('keyup');

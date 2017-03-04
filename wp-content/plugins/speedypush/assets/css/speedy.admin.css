@@ -152,7 +152,7 @@
 
 .registration-default-template-2 {
     display: block !important;
-    position: absolute !important;
+    position: absolute;
     right: 40px;
     top: 240px;
     z-index: 1;
@@ -160,11 +160,11 @@
 
 .registration-default-template-3 {
     display: block !important;
-    position: absolute !important;
-    right: 40px !important;
+    position: absolute;
+    right: 40px;
     top: 240px;
-    height: 110px;
     z-index: 1;
+    max-height: 110px;
 }
 
 .registration-templates .nav-tabs li {
