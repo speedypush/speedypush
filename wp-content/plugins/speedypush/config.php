@@ -51,7 +51,7 @@ $speedy['sp_general'] = array(
 
 // registration settings
 $speedy['sp_registration'] = array(
-    'sp_registration_image_url' => SPEEDY_PLUGIN_URL . 'assets/images/default-64.png',
+    'sp_registration_image_url' => SPEEDY_PLUGIN_URL . 'assets/images/default-100.png',
     'sp_registration_title' => __('Default subscription title'),
     'sp_registration_description' => __('Default subscription message'),
     'sp_registration_disallow' => __('Later'),

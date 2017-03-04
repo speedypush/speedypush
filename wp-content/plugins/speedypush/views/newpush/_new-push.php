@@ -27,8 +27,8 @@ if (!empty($_GET['id'])) {
 
 <form id="bulkPushForm" method="POST">
     <div class="bulk-push-wr">
-        <div class="left">
 
+        <div class="left">
             <div class="bulkPush">
                 <div class="leftSide">
                     <div class="thumbnail">
@@ -98,9 +98,7 @@ if (!empty($_GET['id'])) {
                         <?php _e('hour(s)'); ?>.
                     </div>
                 </div>
-
             </div>
-
         </div>
 
         <div class="right">
@@ -115,7 +113,6 @@ if (!empty($_GET['id'])) {
                     <div class="url"><?php echo $push['previewUrl']; ?></div>
                 </div>
             </div>
-
         </div>
     </div>
     <input type="button" id="testPush" class="button button-warning alignright" value="<?php _e('Send as Test'); ?>"/>

@@ -455,7 +455,7 @@ if (!class_exists('Speedy')) {
             
             if ($type > 1 && !$isPanel) {
                 wp_enqueue_style('speedy-css', SPEEDY_PLUGIN_URL . 'assets/css/speedy.template-' . $type . '.css', array(), SPEEDY_VERSION);
-                wp_enqueue_style('custom-registration-css', SPEEDY_PLUGIN_URL . 'assets/css/speedy.custom.registration.css', array(), SPEEDY_VERSION);
+                wp_enqueue_style('custom-registration-css', SPEEDY_PLUGIN_URL . 'assets/css/speedy.custom.registration.css', array(), (SPEEDY_VERSION . rand(999, 9999)));
             }
 
             $options = array(
