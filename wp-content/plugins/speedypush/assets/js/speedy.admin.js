@@ -455,6 +455,10 @@ var speedyAdmin = {
                     },
                     onBeforeShow: function () {
                         jQuery(this).ColorPickerSetColor(this.value);
+                    },
+                    onChange: function (hsb, hex, rgb, el) {
+                        jQuery(el).val(hex);
+                        speedyAdmin.setCustomRegistration();
                     }
                 }).bind('keyup', function(){
                     jQuery(this).ColorPickerSetColor(this.value);
@@ -467,6 +471,7 @@ var speedyAdmin = {
                 jQuery(document).on('change click keyup keydown', '.colorpicker_submit', function () {
                     speedyAdmin.setCustomRegistration();
                 });
+
             });
 
         }

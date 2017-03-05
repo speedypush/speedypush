@@ -128,7 +128,7 @@
                 </fieldset>
             </td>
         </tr>
-        <?php if (SpeedyHelpers::getOption('sp_registrationType', $setting) == '2') { ?>
+        <?php if (SpeedyHelpers::getOption('sp_registrationType', $setting) >= 2) { ?>
             <tr>
                 <th scope="row">
                     <?php SpeedyHelpers::showInfo(__('Customer can show Custom Registration screen again after click Allow button.'), $setting); ?>

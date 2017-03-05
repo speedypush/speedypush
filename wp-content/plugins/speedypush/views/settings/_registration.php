@@ -86,7 +86,10 @@ $positionArray = array(
                                 }
                                 ?>
                             </select>
-                            <a id="show-position" class="button"><?php _e('Show Preview'); ?></a>
+                            <a id="show-position" class="button">
+                                <i class="fa fa-eye" aria-hidden="true"></i>
+                                <?php _e('Show Preview'); ?>
+                            </a>
                             <a id="advance-settings" class="button">
                                 <?php _e('Advance Settings'); ?>
                                 <i class="fa fa-caret-down" aria-hidden="true"></i>
