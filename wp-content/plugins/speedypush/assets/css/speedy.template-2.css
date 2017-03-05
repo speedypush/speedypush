@@ -1,0 +1,188 @@
+/* Frontend css */
+
+.speedy-hide {
+    display: none;
+}
+
+.speedy-registration-notification {
+    display: none;
+    width: 380px;
+    padding: 0;
+    border: 1px solid #bababa;
+    border-radius: 3px;
+    box-shadow: 0 4px 4px -2px #888;
+    background-color: #fbfbfb;
+    font-family: Arial, sans-serif;
+    position: fixed;
+    z-index: 16777269;
+}
+
+.speedy-registration-notification.speedy-opened {
+    display: block;
+}
+
+.speedy-registration-notification-inner-container {
+    margin: 0;
+    padding: 0 20px 10px 20px;
+}
+
+.speedy-registration-notification-image-container {
+    float: left;
+    margin: 13px 15px 0px 0px;
+}
+
+.speedy-registration-notification-image-container img {
+    width: 64px;
+    height: 64px;
+}
+
+.speedy-registration-notification-text-container {
+    position: relative !important;
+    padding: 10px 0 0 0 !important;
+    color: #000 !important;
+    text-align: left !important;
+    margin: 0 !important;
+    line-height: 1.4em !important;
+}
+
+.speedy-registration-notification-title {
+    margin-bottom: 5px;
+    text-align: left;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.4em;
+    color: #000;
+    word-break: break-word;
+    overflow: hidden;
+}
+
+.speedy-registration-notification-description {
+    font-size: 12px;
+    line-height: 1.4em;
+    margin: 10px 0;
+    padding: 0;
+    text-align: left;
+    word-break: break-word;
+    overflow: hidden;
+}
+
+.speedy-brand-logo {
+    float: left;
+    font-size: 10px;
+    margin-top: 8px;
+    line-height: 18px;
+}
+
+.speedy-brand-logo img {
+    width: 38px;
+    margin-left: 3px;
+    float: right;
+}
+
+.speedy-registration-notification-button-container {
+    float: right !important;
+}
+
+.speedy-registration-notification-button {
+    width: 90px;
+    height: 18px;
+    line-height: 18px;
+    margin-left: 3px;
+    padding: 5px;
+    border-radius: 1px;
+    display: inline-block;
+    font-size: 12px;
+    text-align: center;
+    cursor: pointer;
+    box-sizing: content-box;
+    overflow: hidden;
+}
+
+.speedy-registration-allow-button {
+    background: #00C33D !important;
+    color: #FFF !important;
+    border: 1px solid #059833;
+    font-weight: bold;
+}
+
+.speedy-registration-disallow-button {
+    background: #f9f9f9 !important;
+    color: #000 !important;
+    border: 1px solid #bababa;
+    font-weight: normal;
+}
+
+.speedy-registration-notification.topLeft {
+    top: 5px;
+    right: auto;
+    bottom: auto;
+    left: 5px;
+    margin-left: 0;
+}
+
+.speedy-registration-notification.topCenter {
+    top: 0;
+    right: auto;
+    bottom: auto;
+    left: 50%;
+    margin-left: -185px;
+}
+
+.speedy-registration-notification.topRight {
+    top: 5px;
+    right: 5px;
+    bottom: auto;
+    left: auto;
+    margin-left: 0;
+}
+
+.speedy-registration-notification.bottomRight {
+    top: auto;
+    right: 5px;
+    bottom: 10px;
+    left: auto;
+    margin-left: 0;
+}
+
+.speedy-registration-notification.bottomCenter {
+    top: auto;
+    right: auto;
+    bottom: 10px;
+    left: 50%;
+    margin-left: -185px;
+}
+
+.speedy-registration-notification.bottomLeft {
+    top: auto;
+    right: auto;
+    bottom: 10px;
+    left: 5px;
+    margin-left: 0;
+}
+
+#speedy-overlay {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    min-height: 100%;
+    top: 0;
+    left: 0;
+    background: #000000;
+    opacity: 0.7;
+    z-index: 16777269;
+}
+
+
+/* Should be end because overwrite speedy notification screen style on mobile devices */
+@media all and (max-width: 421px) {
+    .speedy-registration-notification {
+        display: none;
+        width: 100%;
+        left: 0;
+        margin: 0;
+        border-radius: 0;
+        border-left: 0;
+        border-right: 0;
+        border-top: 0;
+    }
+}

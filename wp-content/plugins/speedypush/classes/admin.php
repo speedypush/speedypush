@@ -40,8 +40,8 @@ if (!class_exists("SpeedyAdmin")) {
          */
         public static function ajaxAdmin()
         {
-            global $sp;
-            $startDate = date('Y-m-d', $sp['limit']['startDate']);
+            global $speedy;
+            $startDate = date('Y-m-d', $speedy['limit']['startDate']);
             $endDate = date('Y-m-d');
 
             $params = array(
@@ -50,7 +50,7 @@ if (!class_exists("SpeedyAdmin")) {
                 'start_date' => (isset($_POST['start_date']) ? $_POST['start_date'] : $startDate),
                 'end_date' => (isset($_POST['end_date']) ? $_POST['end_date'] : $endDate),
                 'start' => (isset($_POST['start']) ? $_POST['start'] : 0),
-                'limit' => (isset($_POST['length']) ? $_POST['length'] : $sp['limit']['pagination']),
+                'limit' => (isset($_POST['length']) ? $_POST['length'] : $speedy['limit']['pagination']),
                 'draw' => (isset($_POST['draw']) ? $_POST['draw'] : 1),
                 'search' => (isset($_POST['search']['value']) ? $_POST['search']['value'] : false),
                 'order' => (isset($_POST['order'][0]['dir']) ? $_POST['order'][0]['dir'] : 'ASC'),
@@ -89,17 +89,17 @@ if (!class_exists("SpeedyAdmin")) {
     
             if ($subsId && $subsId > 0 && $apiKey != null) {
 
-                global $sp;
-                $setting = SpeedyHelpers::getSettingOptions('sp_general');
+                global $speedy;
+                global $spGeneral;
                 $pushId = rand(9999, 99999);
-                $url = isset($_POST['url']) ? $_POST['url'] : $sp['notification']['sp_notification_url'];
+                $url = isset($_POST['url']) ? $_POST['url'] : $speedy['notification']['sp_notification_url'];
                 $urlValidate = parse_url($url, PHP_URL_QUERY);
                 $url = ($urlValidate) ? ($url . '&testPushId=' . $pushId) : ($url . '?testPushId=' . $pushId);
     
                 $data['notification'] = array(
-                    'title' => isset($_POST['title']) ? $_POST['title'] : $sp['notification']['sp_notification_title'],
-                    'description' => isset($_POST['description']) ? $_POST['description'] : $sp['notification']['sp_notification_description'],
-                    'icon' => isset($_POST['image']) ? $_POST['image'] : $sp['notification']['sp_notification_icon_url'],
+                    'title' => isset($_POST['title']) ? $_POST['title'] : $speedy['notification']['sp_notification_title'],
+                    'description' => isset($_POST['description']) ? $_POST['description'] : $speedy['notification']['sp_notification_description'],
+                    'icon' => isset($_POST['image']) ? $_POST['image'] : $speedy['notification']['sp_notification_icon_url'],
                     'tag' => 'tag_test_' . $pushId,
                     'url' => $url,
                     'status' => 1,
@@ -108,7 +108,7 @@ if (!class_exists("SpeedyAdmin")) {
     
                 $pushData = json_encode($data['notification']);
     
-                if (SpeedyHelpers::getOption('sp_pushSendingType', $setting) == '1') { // Payload
+                if (SpeedyHelpers::getOption('sp_pushSendingType', $spGeneral) == '1') { // Payload
                     
                 	require_once(SPEEDY_PLUGIN_DIR . 'vendor/autoload.php');
                 	$auth = array('GCM' => $apiKey);
@@ -176,6 +176,11 @@ if (!class_exists("SpeedyAdmin")) {
          */
         public static function getScriptsAndStyles()
         {
+            global $spGeneral;
+            $type = SpeedyHelpers::getOption('sp_registrationType', $spGeneral);
+            $type = (isset($_GET['template'])) ? $_GET['template'] : $type;
+            
+            wp_enqueue_style('speedy-css', SPEEDY_PLUGIN_URL . 'assets/css/speedy.template-' . $type . '.css', array(), SPEEDY_VERSION);
             wp_enqueue_style('admin-css', SPEEDY_PLUGIN_URL . 'assets/css/speedy.admin.css', array(), SPEEDY_VERSION);
             wp_enqueue_style('colorpicker-css', SPEEDY_PLUGIN_URL . 'assets/library/colorpicker/css/colorpicker.css', array(), SPEEDY_VERSION);
             wp_enqueue_style('font-awesome-css', SPEEDY_PLUGIN_URL . 'assets/library/fontawesome/css/font-awesome.min.css', array(), SPEEDY_VERSION);
@@ -185,8 +190,8 @@ if (!class_exists("SpeedyAdmin")) {
             wp_enqueue_style('sweetalert-css', SPEEDY_PLUGIN_URL . 'assets/library/sweetalert/sweetalert.css', array(), SPEEDY_VERSION);
             wp_enqueue_style('custom-registration-css', SPEEDY_PLUGIN_URL . 'assets/css/speedy.custom.registration.css', array(), (SPEEDY_VERSION . rand(999, 9999)));
 
-            wp_enqueue_script('colorpicker-js', SPEEDY_PLUGIN_URL . 'assets/library/colorpicker/js/colorpicker.js', array('jquery'), SPEEDY_VERSION);
             wp_enqueue_script('bootstrap-js', SPEEDY_PLUGIN_URL . 'assets/library/bootstrap/js/bootstrap.min.js', array('jquery'), SPEEDY_VERSION);
+            wp_enqueue_script('colorpicker-js', SPEEDY_PLUGIN_URL . 'assets/library/colorpicker/js/colorpicker.js', array('jquery'), SPEEDY_VERSION);
             wp_enqueue_script('chart-js', SPEEDY_PLUGIN_URL . 'assets/library/chartjs/Chart.min.js', array('jquery'), SPEEDY_VERSION);
             wp_enqueue_script('moment-js', SPEEDY_PLUGIN_URL . 'assets/library/momentjs/moment.min.js', array('jquery'), SPEEDY_VERSION);
             wp_enqueue_script('daterangepicker-js', SPEEDY_PLUGIN_URL . 'assets/library/daterangepicker/daterangepicker.js', array('jquery'), SPEEDY_VERSION);
@@ -300,9 +305,9 @@ if (!class_exists("SpeedyAdmin")) {
          */
         public static function registerSettings()
         {
-            global $sp;
+            global $speedy;
 
-            foreach ($sp as $key => $values) {
+            foreach ($speedy as $key => $values) {
                 foreach ($values as $setting => $val) {
                     register_setting('sp_setting_' . $key, $setting);
                 }
@@ -318,7 +323,7 @@ if (!class_exists("SpeedyAdmin")) {
         public static function getExistingPosts($params, $result)
         {
             global $wpdb;
-            global $sp;
+            global $speedy;
             $search = $params['search'];
             $start = $params['start'];
             $limit = $params['limit'];
@@ -347,8 +352,8 @@ if (!class_exists("SpeedyAdmin")) {
                     $result['data'][] = array(
                         'id' => $post->ID,
                         'image' => (has_post_thumbnail() ? get_the_post_thumbnail(null, 'thumbnail', '') : ''),
-                        'title' => SpeedyHelpers::stringLimiter($post->post_title, $sp['limit']['title'], '...'),
-                        'description' => SpeedyHelpers::stringLimiter($post->post_content, $sp['limit']['content'], '...'),
+                        'title' => SpeedyHelpers::stringLimiter($post->post_title, $speedy['limit']['title'], '...'),
+                        'description' => SpeedyHelpers::stringLimiter($post->post_content, $speedy['limit']['content'], '...'),
                         'url' => get_permalink($post),
                         'date' => date('d M <br> H:i', strtotime($post->post_date)),
                         'action' => '<button class="button create-push page-title-action">' . __('Create Push') . '</button>'
@@ -435,7 +440,7 @@ if (!class_exists("SpeedyAdmin")) {
         public static function getSubscriptions($params, $result)
         {
             global $wpdb;
-            global $sp;
+            global $speedy;
             $status = $params['status'];
             $search = $params['search'];
             $start = $params['start'];
@@ -463,9 +468,9 @@ if (!class_exists("SpeedyAdmin")) {
                 foreach ($subscriptions as $subscription) {
                     $result['data'][] = array(
                         'id' => $subscription->id,
-                        'subscription_id' => SpeedyHelpers::stringLimiter($subscription->subscription_id, $sp['limit']['subscription'], '...'),
+                        'subscription_id' => SpeedyHelpers::stringLimiter($subscription->subscription_id, $speedy['limit']['subscription'], '...'),
                         'auth_id' => $subscription->auth_id,
-                        'p256dh' => SpeedyHelpers::stringLimiter($subscription->p256dh, $sp['limit']['p256dh'], '...'),
+                        'p256dh' => SpeedyHelpers::stringLimiter($subscription->p256dh, $speedy['limit']['p256dh'], '...'),
                         'date' => date('d M <br> H:i', strtotime($subscription->created_at)),
                         'action' => '<a href="' . $url . $subscription->id . '" class="button">' . $btn . '</a>'
                     );
@@ -891,9 +896,8 @@ if (!class_exists("SpeedyAdmin")) {
          */
         public static function createCustomCssFile($customCss = [])
         {
-                
             $content = file_get_contents(SPEEDY_PLUGIN_DIR . 'assets/css/source/speedy.custom.registration.css');
-            
+
             if ($customCss) {
                 foreach ($customCss as $custom) {
                     $content = str_replace($custom['replace'], $custom['css'], $content);
@@ -1011,8 +1015,8 @@ if (!class_exists("SpeedyAdmin")) {
         public static function getTotalStatistics($startDate = false, $endDate = false)
         {
             global $wpdb;
-            global $sp;
-            $startDate = ($startDate) ? $startDate : date('Y-m-d', $sp['limit']['startDate']);
+            global $speedy;
+            $startDate = ($startDate) ? $startDate : date('Y-m-d', $speedy['limit']['startDate']);
             $endDate = ($endDate) ? $endDate : date('Y-m-d');
             $table = $wpdb->prefix . 'speedy_total_logs';
 
@@ -1089,10 +1093,10 @@ if (!class_exists("SpeedyAdmin")) {
          */
         public static function updateSettings($type)
         {
-            global $sp;
+            global $speedy;
             $data = array();
 
-            foreach ($sp[$type] as $key => $value) {
+            foreach ($speedy[$type] as $key => $value) {
                 $data[$key] = isset($_POST[$key]) ? $_POST[$key] : $value;
             }
 
@@ -1120,7 +1124,7 @@ if (!class_exists("SpeedyAdmin")) {
         public static function updateVersion()
         {
             global $wpdb;
-            global $sp;
+            global $speedy;
 
             // Firstly create tables
             self::createTables();
@@ -1138,7 +1142,7 @@ if (!class_exists("SpeedyAdmin")) {
                 $options = array('sp_general', 'sp_registration', 'sp_gcm');
 
                 foreach ($options as $option) {
-                    foreach ($sp[$option] as $key => $name) {
+                    foreach ($speedy[$option] as $key => $name) {
                         $settings[$option][$key] = get_option($key, $name);
                     }
                 }
@@ -1170,59 +1174,58 @@ if (!class_exists("SpeedyAdmin")) {
          */
         public static function getCustomRegistrationDefaultCss()
         {
-            
             $names = array(
-                'window' => array('frontend' => '.speedy-registration-notification', 'panel' =>'.registration-template'),
-                'title' => array('frontend' => '.speedy-registration-notification .speedy-registration-notification-title', 'panel' =>'.registration-template .sp_registration_title'),
-                'description' => array('frontend' => '.speedy-registration-notification .speedy-registration-notification-description', 'panel' =>'.registration-template .sp_registration_description'),
-                'allow' => array('frontend' => '.speedy-registration-notification .speedy-registration-allow-button', 'panel' =>'.registration-template .sp_registration_allow'),
-                'disallow' => array('frontend' => '.speedy-registration-notification .speedy-registration-disallow-button', 'panel' =>'.registration-template .sp_registration_disallow'),
+                'window' => array('frontend' => '.speedy-registration-notification'),
+                'title' => array('frontend' => '.speedy-registration-notification .speedy-registration-notification-title'),
+                'description' => array('frontend' => '.speedy-registration-notification .speedy-registration-notification-description'),
+                'allow' => array('frontend' => '.speedy-registration-notification .speedy-registration-allow-button'),
+                'disallow' => array('frontend' => '.speedy-registration-notification .speedy-registration-disallow-button'),
             );
             
             $customCss = array(
                 array('name' => 'Font Color', 'numeric' => false, 'prefix' => '#', 'suffix' => '', 'type' => 'color',
                     'data' => array(
                         null,
-                        'font-color-title' => array('name' => $names['title']['frontend'], 'default' => '000000', 'important' => false, 'panel' => $names['title']['panel']),
-                        'font-color-description' => array('name' => $names['description']['frontend'], 'default' => '000000', 'important' => false, 'panel' => $names['description']['panel']),
-                        'font-color-allow' => array('name' => $names['allow']['frontend'], 'default' => 'ffffff', 'important' => true, 'panel' => $names['allow']['panel']),
-                        'font-color-disallow' => array('name' => $names['disallow']['frontend'], 'default' => '000000', 'important' => true, 'panel' => $names['disallow']['panel']),
+                        'font-color-title' => array('name' => $names['title']['frontend'], 'default' => '000000', 'important' => false),
+                        'font-color-description' => array('name' => $names['description']['frontend'], 'default' => '000000', 'important' => false),
+                        'font-color-allow' => array('name' => $names['allow']['frontend'], 'default' => 'ffffff', 'important' => true),
+                        'font-color-disallow' => array('name' => $names['disallow']['frontend'], 'default' => '000000', 'important' => true),
                     )
                 ),
                 array('name' => 'Border Color', 'numeric' => false, 'prefix' => '#', 'suffix' => '', 'type' => 'border-color',
                     'data' => array(
-                        'border-color-window' => array('name' => $names['window']['frontend'], 'default' => 'bababa', 'important' => false, 'panel' => $names['window']['panel']),
+                        'border-color-window' => array('name' => $names['window']['frontend'], 'default' => 'bababa', 'important' => false),
                         null,
                         null,
-                        'border-color-allow' => array('name' => $names['allow']['frontend'], 'default' => '059833', 'important' => false, 'panel' => $names['allow']['panel']),
-                        'border-color-disallow' => array('name' => $names['disallow']['frontend'], 'default' => 'bababa', 'important' => false, 'panel' => $names['disallow']['panel']),
+                        'border-color-allow' => array('name' => $names['allow']['frontend'], 'default' => '059833', 'important' => false),
+                        'border-color-disallow' => array('name' => $names['disallow']['frontend'], 'default' => 'bababa', 'important' => false),
                     )
                 ),
                 array('name' => 'Background', 'numeric' => false, 'prefix' => '#', 'suffix' => '', 'type' => 'background-color',
                     'data' => array(
-                        'background-color-window' => array('name' => $names['window']['frontend'], 'default' => 'fbfbfb', 'important' => false, 'panel' => $names['window']['panel']),
+                        'background-color-window' => array('name' => $names['window']['frontend'], 'default' => 'fbfbfb', 'important' => false),
                         null,
                         null,
-                        'background-color-allow' => array('name' => $names['allow']['frontend'], 'default' => '00C33D', 'important' => true, 'panel' => $names['allow']['panel']),
-                        'background-color-disallow' => array('name' => $names['disallow']['frontend'], 'default' => 'f9f9f9', 'important' => true, 'panel' => $names['disallow']['panel']),
+                        'background-color-allow' => array('name' => $names['allow']['frontend'], 'default' => '00C33D', 'important' => true),
+                        'background-color-disallow' => array('name' => $names['disallow']['frontend'], 'default' => 'f9f9f9', 'important' => true),
                     )
                 ),
                 array('name' => 'Font Size', 'numeric' => true, 'prefix' => '', 'suffix' => 'px', 'type' => 'font-size',
                     'data' => array(
                         null,
-                        'font-size-title' => array('name' => $names['title']['frontend'], 'default' => 14, 'important' => false, 'panel' => $names['title']['panel']),
-                        'font-size-description' => array('name' => $names['description']['frontend'], 'default' => 12, 'important' => false, 'panel' => $names['description']['panel']),
-                        'font-size-allow' => array('name' => $names['allow']['frontend'], 'default' => 12, 'important' => false, 'panel' => $names['allow']['panel']),
-                        'font-size-disallow' => array('name' => $names['disallow']['frontend'], 'default' => 12, 'important' => false, 'panel' => $names['disallow']['panel']),
+                        'font-size-title' => array('name' => $names['title']['frontend'], 'default' => 14, 'important' => false),
+                        'font-size-description' => array('name' => $names['description']['frontend'], 'default' => 12, 'important' => false),
+                        'font-size-allow' => array('name' => $names['allow']['frontend'], 'default' => 12, 'important' => false),
+                        'font-size-disallow' => array('name' => $names['disallow']['frontend'], 'default' => 12, 'important' => false),
                     )
                 ),
                 array('name' => 'Border Width', 'numeric' => true, 'prefix' => '', 'suffix' => 'px', 'type' => 'border-width',
                     'data' => array(
-                        'border-width-window' => array('name' => $names['window']['frontend'], 'default' => 1, 'important' => false, 'panel' => $names['window']['panel']),
+                        'border-width-window' => array('name' => $names['window']['frontend'], 'default' => 1, 'important' => false),
                         null,
                         null,
-                        'border-width-allow' => array('name' => $names['allow']['frontend'], 'default' => 1, 'important' => false, 'panel' => $names['allow']['panel']),
-                        'border-width-disallow' => array('name' => $names['disallow']['frontend'], 'default' => 1, 'important' => false, 'panel' => $names['disallow']['panel']),
+                        'border-width-allow' => array('name' => $names['allow']['frontend'], 'default' => 1, 'important' => false),
+                        'border-width-disallow' => array('name' => $names['disallow']['frontend'], 'default' => 1, 'important' => false),
                     )
                 ),
             );
@@ -1259,7 +1262,6 @@ if (!class_exists("SpeedyAdmin")) {
         public static function createCustomRegistrationCss()
         {
             $frontend = array();
-            $panel = array();
             $json = array();
             $default = self::getCustomRegistrationDefaultCss();
 
@@ -1276,7 +1278,6 @@ if (!class_exists("SpeedyAdmin")) {
 
                         $json[$key] = $value;
                         $value = $css = $custom['prefix'] . $value . $custom['suffix'];
-                        $panel[] = $data['panel'] . '{' . $custom['type'] . ':' . $css . ';}';
                         $value .= ($data['important']) ? ' !important' : '';
                         $frontend[] = $data['name'] . '{' . $custom['type'] . ':' . $value . ';}';
                     }
@@ -1286,11 +1287,9 @@ if (!class_exists("SpeedyAdmin")) {
             if ($frontend) {
                 
                 $frontendCss = implode('', $frontend);
-                $panelCss = implode('', $panel);
-                
+
                 $customCss = array(
                     array('replace' => '/* {{SPEEDY_CUSTOM_CSS}} */', 'css' => $frontendCss),
-                    array('replace' => '/* {{SPEEDY_CUSTOM_PANEL_CSS}} */', 'css' => $panelCss)
                 );
                 
                 self::createCustomCssFile($customCss);

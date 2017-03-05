@@ -128,7 +128,7 @@
 .bulk-push-wr {
     display: table;
     width: 100%;
-    min-height: 500px;
+    min-height: 450px;
     color: #444;
     background: white;
 }
@@ -138,18 +138,44 @@
     vertical-align: top;
 }
 
-.bulk-push-wr .right {
+.bulk-push-wr .right, .registration-right {
     display: table-cell;
     vertical-align: top;
-    width: 350px;
+    width: 380px;
     padding: 20px;
     background: #F5FCFF;
+}
+
+.registration-right {
+    width: 440px;
+}
+
+.registration-default-template-2 {
+    display: block !important;
+    position: absolute;
+    right: 40px;
+    top: 240px;
+    z-index: 1;
+}
+
+.registration-default-template-3 {
+    display: block !important;
+    position: absolute;
+    right: 40px;
+    top: 240px;
+    z-index: 1;
+    max-height: 110px;
+}
+
+.registration-templates .nav-tabs li {
+    min-width: 100px;
+    text-align: center;
 }
 
 .bulk-push-wr .right .pp {
     position: relative;
     display: block;
-    max-width: 310px;
+    max-width: 340px;
     min-height: 90px;
     padding-left: 110px;
     margin: 0 auto;
@@ -182,7 +208,7 @@
 }
 
 .bulk-push-wr .right .pp .texts {
-    padding: 10px 10px 0 10px;
+    padding: 10px 10px 0 0;
     line-height: 15px;
     font-size: 11px;
 }
@@ -233,7 +259,7 @@
 .bulkPush {
     position: relative;
     width: 100%;
-    min-height: 500px;
+    min-height: 450px;
     padding: 20px 20px 20px 150px;
     border: 1px solid #efefef;
     border-radius: 5px;
@@ -504,14 +530,17 @@
     overflow: hidden;
 }
 
-.registration-template #image_preview {
-    left: 23px;
+#speedy-media-button {
+    width: 100px;
 }
 
-.registration-template #speedy-media-button {
-    padding: 0 4px 0 2px;
-    font-size: 12px;
-    left: 8px;
+.registration-screen .submit {
+    margin: 0;
+    padding: 15px 0 0 0;
+}
+
+.registration-form {
+    min-height: 360px;
 }
 
 .form-table #sp_registration_position {
@@ -528,6 +557,7 @@
 
 .custom-registration-settings {
     display: none;
+    margin-top: 15px;
 }
 
 .custom-registration-settings-table thead tr th {

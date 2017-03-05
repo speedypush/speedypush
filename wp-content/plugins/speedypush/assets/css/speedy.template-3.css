@@ -6,17 +6,18 @@
 
 .speedy-registration-notification {
     display: none;
-    width: 380px;
+    width: 420px;
     padding: 0;
     border: 1px solid #bababa;
     border-radius: 3px;
-    box-shadow: 0 4px 4px -2px #888;
-    background-color: #fbfbfb;
-    font-family: Arial, sans-serif;
+    box-shadow: 0 2px 2px -2px #2d2d2d;
+    background-color: #fff;
+    font-family: pt_sansregular,sans-serif;
     position: fixed;
-    top: 0;
-    left: 50%;
-    margin-left: -185px;
+    bottom: 10px;
+    font-style: normal;
+    font-stretch: normal;
+    font-weight: bold;
     z-index: 16777269;
 }
 
@@ -26,47 +27,35 @@
 
 .speedy-registration-notification-inner-container {
     margin: 0;
-    padding: 0 20px 10px 20px;
+    padding: 5px;
 }
 
 .speedy-registration-notification-image-container {
     float: left;
-    margin: 13px 15px 0px 0px;
 }
 
 .speedy-registration-notification-image-container img {
-    width: 64px;
-    height: 64px;
+    width: 90px;
+    height: 90px;
 }
 
 .speedy-registration-notification-text-container {
-    position: relative !important;
-    padding: 10px 0 0 0 !important;
-    color: #000 !important;
-    text-align: left !important;
-    margin: 0 !important;
-    line-height: 1.4em !important;
+    width: 205px;
+    float: left;
+    padding: 5px;
 }
 
 .speedy-registration-notification-title {
-    margin-bottom: 5px;
-    text-align: left;
     font-size: 14px;
-    font-weight: 700;
-    line-height: 1.4em;
-    color: #000;
-    word-break: break-word;
-    overflow: hidden;
+    font-weight: bold;
+    margin-bottom: 5px;
+    line-height: 1;
 }
 
 .speedy-registration-notification-description {
     font-size: 12px;
-    line-height: 1.4em;
-    margin: 10px 0;
-    padding: 0;
-    text-align: left;
-    word-break: break-word;
-    overflow: hidden;
+    line-height: 16px;
+    font-weight: 400;
 }
 
 .speedy-brand-logo {
@@ -83,7 +72,8 @@
 }
 
 .speedy-registration-notification-button-container {
-    float: right !important;
+    float: right;
+    width: 107px;
 }
 
 .speedy-registration-notification-button {
@@ -92,27 +82,31 @@
     line-height: 18px;
     margin-left: 3px;
     padding: 5px;
+    background: #f9f9f9;
+    border: 1px solid #bababa;
     border-radius: 1px;
     display: inline-block;
-    font-size: 12px;
+    font-size: 14px;
     text-align: center;
     cursor: pointer;
     box-sizing: content-box;
-    overflow: hidden;
 }
 
 .speedy-registration-allow-button {
     background: #00C33D !important;
     color: #FFF !important;
-    border: 1px solid #059833;
+    height: 50px;
+    margin-bottom: 5px;
+    line-height: 50px;
     font-weight: bold;
+    font-size: 16px;
+    border-color: #059833;
 }
 
 .speedy-registration-disallow-button {
     background: #f9f9f9 !important;
     color: #000 !important;
-    border: 1px solid #bababa;
-    font-weight: normal;
+    font-size: 11px;
 }
 
 .speedy-registration-notification.topLeft {

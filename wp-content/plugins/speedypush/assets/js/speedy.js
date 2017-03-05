@@ -420,7 +420,7 @@ var speedy = {
                     this.initRegistration();
                 }
                 else if (isExpire) {
-                    if (opt.type == '2') {
+                    if (opt.type >= 2) {
                         this.initCustomRegistration();
                     }
                     else if (opt.type == '1') {

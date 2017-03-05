@@ -11,11 +11,14 @@ define('GCM_URL', 'https://fcm.googleapis.com/fcm/send');
 define('SPEEDY_MINIMUM_WP_VERSION', '3.2');
 define('SPEEDY_PLUGIN_URL', plugin_dir_url(__FILE__));
 
+// load gereral settings to use
+$spGeneral = SpeedyHelpers::getSettingOptions();
+
 // default settings group
-$sp = array();
+$speedy = array();
 
 // listing settings for pages
-$sp['limit'] = array(
+$speedy['limit'] = array(
     'pagination' => 10,
     'title' => 100,
     'content' => 300,
@@ -25,7 +28,7 @@ $sp['limit'] = array(
 );
 
 // notification settings
-$sp['notification'] = array(
+$speedy['notification'] = array(
     'sp_notification_icon_url' => SPEEDY_PLUGIN_URL . 'assets/images/empty-80.png',
     'sp_notification_title' => __('Default notification title'),
     'sp_notification_description' => __('Default notification message'),
@@ -33,7 +36,7 @@ $sp['notification'] = array(
 );
 
 // general settings
-$sp['sp_general'] = array(
+$speedy['sp_general'] = array(
     'sp_registrationType' => 0,
     'sp_overlay' => 1,
     'sp_overlayTime' => 5000,
@@ -47,8 +50,8 @@ $sp['sp_general'] = array(
 );
 
 // registration settings
-$sp['sp_registration'] = array(
-    'sp_registration_image_url' => SPEEDY_PLUGIN_URL . 'assets/images/default-64.png',
+$speedy['sp_registration'] = array(
+    'sp_registration_image_url' => SPEEDY_PLUGIN_URL . 'assets/images/default-100.png',
     'sp_registration_title' => __('Default subscription title'),
     'sp_registration_description' => __('Default subscription message'),
     'sp_registration_disallow' => __('Later'),
@@ -57,7 +60,7 @@ $sp['sp_registration'] = array(
 );
 
 // gcm settings
-$sp['sp_gcm'] = array(
+$speedy['sp_gcm'] = array(
     'sp_gcm_project_name' => '',
     'sp_gcm_sender_id' => '',
     'sp_gcm_api_key' => ''

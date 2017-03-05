@@ -60,12 +60,20 @@ var speedyAdmin = {
             }
         });
     },
+    setDefaultPreviewPosition: function () {
+        var templateId = jQuery("input[name=sp_registrationType]").val();
+        var tempClass = 'registration-default-template-' + templateId;
+        jQuery('#speedy-registration-notification').removeAttr('class')
+            .addClass('speedy-registration-notification')
+            .addClass(tempClass)
+            .show();
+    },
     setRegistrationPreview: function () {
-        var title = jQuery('.registration-template .sp_registration_title').val();
-        var description = jQuery('.registration-template .sp_registration_description').val();
-        var allow = jQuery('.registration-template .sp_registration_allow').val();
-        var disallow = jQuery('.registration-template .sp_registration_disallow').val();
-        var image = jQuery('.registration-template #image_preview').attr('src');
+        var title = jQuery('.registration-screen #sp_registration_title').val();
+        var description = jQuery('.registration-screen #sp_registration_description').val();
+        var allow = jQuery('.registration-screen #sp_registration_allow').val();
+        var disallow = jQuery('.registration-screen #sp_registration_disallow').val();
+        var image = jQuery('.registration-screen #image_preview').attr('src');
 
         jQuery('.speedy-registration-notification .speedy-registration-notification-title').html(title);
         jQuery('.speedy-registration-notification .speedy-registration-notification-description').html(description);
@@ -118,6 +126,7 @@ var speedyAdmin = {
             });
 
             jQuery(document).ready(function() {
+
                 if (jQuery('#bulkTitle').val().length > 1) {
                     jQuery('#bulkTitle').trigger('keyup');
                     jQuery('#bulkDescription').trigger('keyup');
@@ -384,7 +393,22 @@ var speedyAdmin = {
 
         } else if (pg == 'speedy-settings') { /* page: speedy-settings */
 
+            jQuery('#customRegistrationForm').validate();
+
+            jQuery('#sp_registration_title').limit({limit: 60, result: jQuery('#sp_registration_title_limit')});
+            jQuery('#sp_registration_description').limit({limit: 80, result: jQuery('#sp_registration_description_limit')});
+            jQuery('#sp_registration_allow').limit({limit: 20, result: jQuery('#sp_registration_allow_limit')});
+            jQuery('#sp_registration_disallow').limit({limit: 20, result: jQuery('#sp_registration_disallow_limit')});
+
             jQuery(document).ready(function () {
+
+                if (jQuery('#sp_registration_title').length > 0 && jQuery('#sp_registration_title').val().length > 1) {
+                    jQuery('#sp_registration_title').trigger('keyup');
+                    jQuery('#sp_registration_description').trigger('keyup');
+                    jQuery('#sp_registration_allow').trigger('keyup');
+                    jQuery('#sp_registration_disallow').trigger('keyup');
+                }
+
                 jQuery('#speedy-media-button').click(function (e) {
                     e.preventDefault();
                     var image = wp.media({
@@ -416,7 +440,7 @@ var speedyAdmin = {
                         .show();
                 });
 
-                jQuery('body').on('change click keyup keydown', '.registration-template', function () {
+                jQuery('body').on('change click keyup keydown', '.registration-screen', function () {
                     speedyAdmin.setRegistrationPreview();
                 });
 
@@ -431,6 +455,10 @@ var speedyAdmin = {
                     },
                     onBeforeShow: function () {
                         jQuery(this).ColorPickerSetColor(this.value);
+                    },
+                    onChange: function (hsb, hex, rgb, el) {
+                        jQuery(el).val(hex);
+                        speedyAdmin.setCustomRegistration();
                     }
                 }).bind('keyup', function(){
                     jQuery(this).ColorPickerSetColor(this.value);
