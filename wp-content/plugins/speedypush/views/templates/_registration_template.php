@@ -22,15 +22,17 @@ $registration = SpeedyHelpers::getSettingOptions('sp_registration');
                     <?php echo SpeedyHelpers::getOption('sp_registration_description', $registration); ?>
                 </div>
             </div>
-            <div class="speedy-registration-notification-button-container">
-                <div class="speedy-registration-notification-button speedy-registration-allow-button"
-                     onclick="speedy.allowButton();"><?php echo SpeedyHelpers::getOption('sp_registration_allow', $registration); ?>
+            <div class="speedy-clear-both">
+                <div class="speedy-registration-notification-button-container">
+                    <div class="speedy-registration-notification-button speedy-registration-allow-button"
+                         onclick="speedy.allowButton();"><?php echo SpeedyHelpers::getOption('sp_registration_allow', $registration); ?>
+                    </div>
+                    <div class="speedy-registration-notification-button speedy-registration-disallow-button"
+                         onclick="speedy.disallowButton();"><?php echo SpeedyHelpers::getOption('sp_registration_disallow', $registration); ?>
+                    </div>
                 </div>
-                <div class="speedy-registration-notification-button speedy-registration-disallow-button"
-                     onclick="speedy.disallowButton();"><?php echo SpeedyHelpers::getOption('sp_registration_disallow', $registration); ?>
-                </div>
+                <div style="clear:both"></div>
             </div>
-            <div style="clear:both"></div>
         </div>
     </div>
 
