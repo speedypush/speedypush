@@ -261,5 +261,26 @@ if (!class_exists("SpeedyHelpers")) {
             return $options;
         }
 
+        public static function getCustomPostTypes()
+        {
+            $postTypes = array('post' => 'post', 'product' => 'product');
+            
+            foreach (get_post_types() as $key => $type) {
+                $postTypes[$key] = $type;
+            }
+            
+            return $postTypes;
+        }
+
+        public static function getPostTypes()
+        {
+            $defaultTypes = array('post' => 'post', 'product' => 'product');
+            $postTypes = self::getSettingOptions('sp_customPostTypes');
+            $postTypes = ($postTypes) ? array_merge($defaultTypes, $postTypes) : $defaultTypes;
+            $postTypes = "'" . implode("','", $postTypes) . "'";
+            
+            return $postTypes;
+        }
+
     }
 }

@@ -324,22 +324,23 @@ if (!class_exists("SpeedyAdmin")) {
         {
             global $wpdb;
             global $speedy;
+            $postTypes = SpeedyHelpers::getPostTypes();
             $search = $params['search'];
             $start = $params['start'];
             $limit = $params['limit'];
             $order = $params['order'];
 
             $query = "SELECT COUNT(*) FROM $wpdb->posts 
-                WHERE post_status = 'publish' AND (post_type = 'post' OR post_type = 'product')" .
+                WHERE post_status = 'publish' AND post_type IN ($postTypes)" .
                 ($search ? " AND (post_title LIKE '%$search%' OR post_content LIKE '%$search%')" : '');
             $result['recordsFiltered'] = $wpdb->get_var($query);
 
             $result['recordsTotal'] = (!$search) ? $result['recordsFiltered'] :
                 $wpdb->get_var("SELECT COUNT(*) FROM $wpdb->posts 
-                WHERE post_status = 'publish' AND (post_type = 'post' OR post_type = 'product')");
+                WHERE post_status = 'publish' AND post_type IN ($postTypes)");
 
             $query = "SELECT * FROM $wpdb->posts 
-                WHERE post_status = 'publish' AND (post_type = 'post' OR post_type = 'product')" .
+                WHERE post_status = 'publish' AND post_type IN ($postTypes)" .
                 ($search ? " AND (post_title LIKE '%$search%' OR post_content LIKE '%$search%')" : '') .
                 " ORDER BY id $order LIMIT $start, $limit";
             $posts = $wpdb->get_results($query);

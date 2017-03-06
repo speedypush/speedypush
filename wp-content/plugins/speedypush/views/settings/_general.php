@@ -168,13 +168,3 @@
     <input type="hidden" name="type" value="sp_general" />
     <?php echo submit_button(); ?>
 </form>
-
-<?php
-// TODO: custom post types
-/*
-$postTypes = get_post_types();
-foreach ($postTypes as $key => $type) {
-    echo $key . " : " . $type . "<br />";
-}
-*/
-?>
