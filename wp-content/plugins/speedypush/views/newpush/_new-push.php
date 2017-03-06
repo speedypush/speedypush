@@ -23,6 +23,8 @@ if (!empty($_GET['id'])) {
     }
 }
 
+// TODO: Emoji - http://tutorialzine.com/2014/12/you-dont-need-icons-here-are-100-unicode-symbols-that-you-can-use/
+// http://xahlee.info/comp/unicode_index.html
 ?>
 
 <form id="bulkPushForm" method="POST">
@@ -30,6 +32,57 @@ if (!empty($_GET['id'])) {
 
         <div class="left">
             <div class="bulkPush">
+
+                <style>
+                    .emoji ul {
+                        min-height: 50px;
+                    }
+                    .emoji ul li {
+                        float: left;
+                        margin-left: 7px;
+                    }
+                </style>
+                <div class="emoji">
+                    <ul>
+                        <li>☺</li>
+                        <li>♨</li>
+                        <li>➑</li>
+                        <li>☆</li>
+                        <li>★</li>
+                        <li>♡</li>
+                        <li>❤</li>
+                        <li>✈</li>
+                        <li>✂</li>
+                        <li>✄</li>
+                        <li>♕</li>
+                        <li>✝</li>
+                        <li>◑</li>
+                        <li>♪</li>
+                        <li>♫</li>
+                        <li>✣</li>
+                        <li>✪</li>
+                        <li>✰</li>
+                        <li>✧</li>
+                        <li>✦</li>
+                        <li>☑</li>
+                        <li>✔</li>
+                        <li>✘</li>
+                        <li>✎</li>
+                        <li>✍</li>
+                        <li>♀</li>
+                        <li>♂</li>
+                        <li>☎</li>
+                        <li>☏</li>
+                        <li>✉</li>
+                        <li>✆</li>
+                        <li>☀</li>
+                        <li>☼</li>
+                        <li>☁</li>
+                        <li>❆</li>
+                        <li>❄</li>
+                    </ul>
+                </div>
+
                 <div class="leftSide">
                     <div class="thumbnail">
                         <img id="image_preview" src="<?php echo $push['src']; ?>"/>

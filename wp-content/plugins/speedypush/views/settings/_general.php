@@ -1,5 +1,10 @@
 <?php $type = SpeedyHelpers::getOption('sp_registrationType', $setting); ?>
-
+<?php
+$a = get_post_types();
+print_r($a);
+die();
+?>
+?>
 <form method="POST">
     <table class="form-table">
         <tbody>
@@ -168,3 +173,13 @@
     <input type="hidden" name="type" value="sp_general" />
     <?php echo submit_button(); ?>
 </form>
+
+<?php
+// TODO: custom post types
+/*
+$postTypes = get_post_types();
+foreach ($postTypes as $key => $type) {
+    echo $key . " : " . $type . "<br />";
+}
+*/
+?>
