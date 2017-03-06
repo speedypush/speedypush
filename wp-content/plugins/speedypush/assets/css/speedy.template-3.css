@@ -105,7 +105,7 @@
 .speedy-registration-disallow-button {
     background: #f9f9f9 !important;
     color: #000 !important;
-    font-size: 11px;
+    font-size: 12px;
 }
 
 .speedy-registration-notification.topLeft {
@@ -170,7 +170,7 @@
 
 
 /* Should be end because overwrite speedy notification screen style on mobile devices */
-@media all and (max-width: 421px) {
+@media all and (max-width: 419px) {
     .speedy-clear-both {
         clear: both !important;
     }
@@ -228,7 +228,10 @@
         height: inherit;
         margin-bottom: 5px;
         line-height: 18px;
-        font-size: 12px;
+        font-size: 12px !important;
         box-sizing: inherit;
+    }
+    .speedy-registration-disallow-button {
+        font-size: 12px !important;
     }
 }
