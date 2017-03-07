@@ -127,6 +127,9 @@ var speedyAdmin = {
 
             jQuery(document).ready(function() {
 
+                var pushElement = jQuery('#bulkTitle');
+                var pushLength = 0;
+
                 if (jQuery('#bulkTitle').val().length > 1) {
                     jQuery('#bulkTitle').trigger('keyup');
                     jQuery('#bulkDescription').trigger('keyup');
@@ -148,6 +151,27 @@ var speedyAdmin = {
                         }, 200);
                     }
                 });
+
+                jQuery('#bulkTitle, #bulkDescription').click(function() {
+                    pushElement = jQuery(this);
+                    pushLength = pushElement.caret().start;
+                }).keyup(function() {
+                    pushElement = jQuery(this);
+                    pushLength = pushElement.caret().start;
+                }).keypress(function() {
+                    pushElement = jQuery(this);
+                    pushLength = pushElement.caret().start;
+                });
+
+                jQuery('.emoji ul li').click(function() {
+                    var emoji = jQuery(this).children('img').attr('alt');
+                    emoji = (typeof emoji == 'undefined') ? jQuery(this).html() : emoji;
+                    var data = pushElement.val();
+                    var output = [data.slice(0, pushLength), emoji, data.slice(pushLength)].join('');
+                    pushLength++;
+                    pushElement.val(output);
+                });
+
             });
 
             jQuery(document).on('click', 'button.create-push', function () {

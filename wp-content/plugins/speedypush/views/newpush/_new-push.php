@@ -32,16 +32,6 @@ if (!empty($_GET['id'])) {
 
         <div class="left">
             <div class="bulkPush">
-
-                <style>
-                    .emoji ul {
-                        min-height: 50px;
-                    }
-                    .emoji ul li {
-                        float: left;
-                        margin-left: 7px;
-                    }
-                </style>
                 <div class="emoji">
                     <ul>
                         <li>☺</li>
@@ -55,7 +45,6 @@ if (!empty($_GET['id'])) {
                         <li>✂</li>
                         <li>✄</li>
                         <li>♕</li>
-                        <li>✝</li>
                         <li>◑</li>
                         <li>♪</li>
                         <li>♫</li>
