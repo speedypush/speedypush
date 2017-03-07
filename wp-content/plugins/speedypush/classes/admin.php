@@ -91,15 +91,16 @@ if (!class_exists("SpeedyAdmin")) {
 
                 global $speedy;
                 global $spGeneral;
+                $notification = $speedy['notification'];
                 $pushId = rand(9999, 99999);
-                $url = isset($_POST['url']) ? $_POST['url'] : $speedy['notification']['sp_notification_url'];
+                $url = isset($_POST['url']) ? $_POST['url'] : $notification['sp_notification_url'];
                 $urlValidate = parse_url($url, PHP_URL_QUERY);
                 $url = ($urlValidate) ? ($url . '&testPushId=' . $pushId) : ($url . '?testPushId=' . $pushId);
     
                 $data['notification'] = array(
-                    'title' => isset($_POST['title']) ? $_POST['title'] : $speedy['notification']['sp_notification_title'],
-                    'description' => isset($_POST['description']) ? $_POST['description'] : $speedy['notification']['sp_notification_description'],
-                    'icon' => isset($_POST['image']) ? $_POST['image'] : $speedy['notification']['sp_notification_icon_url'],
+                    'title' => isset($_POST['title']) ? $_POST['title'] : $notification['sp_notification_title'],
+                    'description' => isset($_POST['description']) ? $_POST['description'] : $notification['sp_notification_description'],
+                    'icon' => isset($_POST['image']) ? $_POST['image'] : $notification['sp_notification_icon_url'],
                     'tag' => 'tag_test_' . $pushId,
                     'url' => $url,
                     'status' => 1,

@@ -29,7 +29,14 @@ if (!class_exists("SpeedyHelpers")) {
         public static function isPluginPage()
         {
             $status = false;
-            $pages = array('speedy-plugin', 'speedy-new', 'speedy-pushes', 'speedy-statistics', 'speedy-subscribers', 'speedy-settings');
+            $pages = array(
+                'speedy-plugin',
+                'speedy-new',
+                'speedy-pushes',
+                'speedy-statistics',
+                'speedy-subscribers',
+                'speedy-settings'
+            );
             $page = (isset($_GET['page'])) ? $_GET['page'] : null;
 
             if (in_array($page, $pages)) {
@@ -86,16 +93,20 @@ if (!class_exists("SpeedyHelpers")) {
                 echo '<link rel="manifest" href="' . $path . 'manifest.json">';
             }
         }
-
+        
         /**
-         * Get current datetime
-         * @return false|string
+         * Get setting items
+         * @param string $type
+         * @return array|mixed|null|object
          */
-        public static function getDateNow()
+        public static function getSettingOptions($type = 'sp_general')
         {
-            return date('Y-m-d H:i:s');
-        }
+            $options = self::getSetting($type);
+            $options = ($options && $options->value != null) ? json_decode($options->value, true) : null;
 
+            return $options;
+        }
+        
         /**
          * Get settings value (if null get default value)
          * @param string $name
@@ -116,14 +127,12 @@ if (!class_exists("SpeedyHelpers")) {
         }
 
         /**
-         * Calculate conversion rate
-         * @param int $numerator
-         * @param int $denominator
-         * @return int
+         * Get current datetime
+         * @return false|string
          */
-        public static function getConversionRate($numerator, $denominator)
+        public static function getDateNow()
         {
-            return ($denominator > 0) ? round((($numerator / $denominator) * 100), 2) : 0;
+            return date('Y-m-d H:i:s');
         }
 
         /**
@@ -177,6 +186,17 @@ if (!class_exists("SpeedyHelpers")) {
             if (self::getOption('sp_helpMessages', $setting) == '1') {
                 echo '<i class="fa fa-info-circle" title="' . $title . '"></i>';
             }
+        }
+
+        /**
+         * Calculate conversion rate
+         * @param int $numerator
+         * @param int $denominator
+         * @return int
+         */
+        public static function getConversionRate($numerator, $denominator)
+        {
+            return ($denominator > 0) ? round((($numerator / $denominator) * 100), 2) : 0;
         }
 
         /**
@@ -246,19 +266,6 @@ if (!class_exists("SpeedyHelpers")) {
             }
 
             return $result;
-        }
-
-        /**
-         * Get setting items
-         * @param string $type
-         * @return array|mixed|null|object
-         */
-        public static function getSettingOptions($type = 'sp_general')
-        {
-            $options = self::getSetting($type);
-            $options = ($options && $options->value != null) ? json_decode($options->value, true) : null;
-
-            return $options;
         }
 
         public static function getCustomPostTypes()
