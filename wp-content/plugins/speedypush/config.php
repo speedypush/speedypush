@@ -2,7 +2,7 @@
 
 // Make sure we don't expose any info if called directly
 if (!function_exists('add_action')) {
-    echo __('Hi there! It is a plugin, not much I can do when called directly.');
+    _e('Hi there! It is a plugin, not much I can do when called directly.');
     exit;
 }
 

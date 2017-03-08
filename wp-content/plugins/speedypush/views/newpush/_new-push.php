@@ -25,6 +25,8 @@ if (!empty($_GET['id'])) {
 
 // TODO: Emoji - http://tutorialzine.com/2014/12/you-dont-need-icons-here-are-100-unicode-symbols-that-you-can-use/
 // http://xahlee.info/comp/unicode_index.html
+
+$emojies = SpeedyPages::getEmojies();
 ?>
 
 <form id="bulkPushForm" method="POST">
@@ -34,41 +36,9 @@ if (!empty($_GET['id'])) {
             <div class="bulkPush">
                 <div class="emoji">
                     <ul>
-                        <li>☺</li>
-                        <li>♨</li>
-                        <li>➑</li>
-                        <li>☆</li>
-                        <li>★</li>
-                        <li>♡</li>
-                        <li>❤</li>
-                        <li>✈</li>
-                        <li>✂</li>
-                        <li>✄</li>
-                        <li>♕</li>
-                        <li>◑</li>
-                        <li>♪</li>
-                        <li>♫</li>
-                        <li>✣</li>
-                        <li>✪</li>
-                        <li>✰</li>
-                        <li>✧</li>
-                        <li>✦</li>
-                        <li>☑</li>
-                        <li>✔</li>
-                        <li>✘</li>
-                        <li>✎</li>
-                        <li>✍</li>
-                        <li>♀</li>
-                        <li>♂</li>
-                        <li>☎</li>
-                        <li>☏</li>
-                        <li>✉</li>
-                        <li>✆</li>
-                        <li>☀</li>
-                        <li>☼</li>
-                        <li>☁</li>
-                        <li>❆</li>
-                        <li>❄</li>
+                    <?php foreach ($emojies as $emoji) { ?>
+                        <li><?php _e($emoji); ?></li>
+                    <?php } ?>
                     </ul>
                 </div>
 
