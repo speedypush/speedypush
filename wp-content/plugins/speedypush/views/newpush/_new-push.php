@@ -26,7 +26,7 @@ if (!empty($_GET['id'])) {
 // TODO: Emoji - http://tutorialzine.com/2014/12/you-dont-need-icons-here-are-100-unicode-symbols-that-you-can-use/
 // http://xahlee.info/comp/unicode_index.html
 
-$emojies = SpeedyPages::getEmojies();
+$emojiList = SpeedyPages::getEmojiList();
 ?>
 
 <form id="bulkPushForm" method="POST">
@@ -36,11 +36,12 @@ $emojies = SpeedyPages::getEmojies();
             <div class="bulkPush">
                 <div class="emoji">
                     <ul>
-                    <?php foreach ($emojies as $emoji) { ?>
+                    <?php foreach ($emojiList as $emoji) { ?>
                         <li><?php _e($emoji); ?></li>
                     <?php } ?>
                     </ul>
                 </div>
+                <div style="clear: both"></div>
 
                 <div class="leftSide">
                     <div class="thumbnail">

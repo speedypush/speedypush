@@ -168,8 +168,9 @@ var speedyAdmin = {
                     emoji = (typeof emoji == 'undefined') ? jQuery(this).html() : emoji;
                     var data = pushElement.val();
                     var output = [data.slice(0, pushLength), emoji, data.slice(pushLength)].join('');
-                    pushLength++;
+                    pushLength = pushLength + 2;
                     pushElement.val(output);
+                    pushElement.trigger('keyup');
                 });
 
             });

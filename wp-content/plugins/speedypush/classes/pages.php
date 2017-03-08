@@ -5,18 +5,20 @@ if (!class_exists("SpeedyPages")) {
     class SpeedyPages
     {
         /**
-         * Initialize language file
+         * Emoji list
+         * @return array
          */
-        public static function getEmojies()
+        public static function getEmojiList()
         {
-            $emojies = array(
-                '☺', '♨', '➑', '☆', '★', '♡', '❤', '✈', '✂', '✄',
-                '♕', '◑', '♪', '♫', '✣', '✪', '✰', '✧', '✦', '☑',
-                '✔', '✘', '✎', '✍', '♀', '♂', '☎', '☏', '✉', '✆',
-                '☀', '☼', '☁', '❆', '❄'
+            $emojiList = array(
+                '😃', '😄', '😆', '😅', '😊', '😉', '😋', '😏', '😌', '😁',
+                '😀', '😂', '😳', '😍', '😎', '😛', '😜', '😝', '😐', '😑',
+                '😮', '😯', '😩', '😫', '😪', '😴', '😵', '😦', '😒', '😠',
+                '😡', '😇', '😈', '😤', '😣', '😧', '😓', '😰', '😱', '😲',
+                '😞', '😥', '😟', '😨', '😔', '😖', '😕', '😬', '😢', '😭',
             );
             
-            return $emojies;
+            return $emojiList;
         }
 
     }

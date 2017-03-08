@@ -654,14 +654,11 @@
     max-height: 50px;
 }
 
-.emoji ul {
-    min-height: 50px;
-}
-
 .emoji ul li {
     float: left;
     padding: 1px;
-    margin-left: 7px;
+    margin-right: 5px;
+    font-size: 20px;
     cursor: pointer;
 }
 
