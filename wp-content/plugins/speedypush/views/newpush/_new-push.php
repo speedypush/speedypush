@@ -35,10 +35,14 @@ $emojiList = SpeedyPages::getEmojiList();
         <div class="left">
             <div class="bulkPush">
                 <div class="emoji">
+                    <a id="emoji-list" class="button">
+                        <?php _e('Emoji List'); ?>
+                        <i class="fa fa-caret-down" aria-hidden="true"></i>
+                    </a>
                     <ul>
-                    <?php foreach ($emojiList as $emoji) { ?>
-                        <li><?php _e($emoji); ?></li>
-                    <?php } ?>
+                        <?php foreach ($emojiList as $emoji) { ?>
+                            <li><?php _e($emoji); ?></li>
+                        <?php } ?>
                     </ul>
                 </div>
                 <div style="clear: both"></div>

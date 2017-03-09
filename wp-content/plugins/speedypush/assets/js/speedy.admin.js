@@ -172,6 +172,10 @@ var speedyAdmin = {
                     pushElement.val(output);
                     pushElement.trigger('keyup');
                 });
+                
+                jQuery('.emoji a#emoji-list').click(function() {
+                    jQuery('.emoji ul').slideToggle();
+                });
 
             });
 
