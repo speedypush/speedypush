@@ -267,10 +267,23 @@ if (!class_exists("SpeedyHelpers")) {
 
             return $result;
         }
-
+        
+        /**
+         * Get default post types
+         * @return array
+         */
+        public static function getDefaultPostTypes()
+        {
+            return array('post' => 'post', 'product' => 'product');
+        }
+        
+        /**
+         * Get post types with defaults
+         * @return array
+         */
         public static function getCustomPostTypes()
         {
-            $postTypes = array('post' => 'post', 'product' => 'product');
+            $postTypes = self::getDefaultPostTypes();
             
             foreach (get_post_types() as $key => $type) {
                 $postTypes[$key] = $type;
@@ -279,9 +292,14 @@ if (!class_exists("SpeedyHelpers")) {
             return $postTypes;
         }
 
+        /**
+         * Get post types with defaults for using query
+         * @return string
+         */
         public static function getPostTypes()
         {
-            $defaultTypes = array('post' => 'post', 'product' => 'product');
+            $defaultTypes = self::getDefaultPostTypes();
+            $postTypes = self::getDefaultPostTypes();
             $postTypes = self::getSettingOptions('sp_customPostTypes');
             $postTypes = ($postTypes) ? array_merge($defaultTypes, $postTypes) : $defaultTypes;
             $postTypes = "'" . implode("','", $postTypes) . "'";

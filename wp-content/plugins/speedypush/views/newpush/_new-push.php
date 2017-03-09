@@ -25,8 +25,6 @@ if (!empty($_GET['id'])) {
 
 // TODO: Emoji - http://tutorialzine.com/2014/12/you-dont-need-icons-here-are-100-unicode-symbols-that-you-can-use/
 // http://xahlee.info/comp/unicode_index.html
-
-$emojiList = SpeedyPages::getEmojiList();
 ?>
 
 <form id="bulkPushForm" method="POST">
@@ -40,7 +38,7 @@ $emojiList = SpeedyPages::getEmojiList();
                         <i class="fa fa-caret-down" aria-hidden="true"></i>
                     </a>
                     <ul>
-                        <?php foreach ($emojiList as $emoji) { ?>
+                        <?php foreach (SpeedyPages::getEmojiList() as $emoji) { ?>
                             <li><?php _e($emoji); ?></li>
                         <?php } ?>
                     </ul>
@@ -56,6 +54,7 @@ $emojiList = SpeedyPages::getEmojiList();
                             data-editor="content"><span class="wp-media-buttons-icon"></span> <?php _e('Add Image'); ?>
                     </button>
                 </div>
+                
                 <div class="rightSide">
                     <div class="input-box">
                         <div class="label"><?php _e('Title'); ?></div>
@@ -131,6 +130,7 @@ $emojiList = SpeedyPages::getEmojiList();
                 </div>
             </div>
         </div>
+        
     </div>
     <input type="button" id="testPush" class="button button-warning alignright" value="<?php _e('Send as Test'); ?>"/>
     <input type="submit" name="submit" id="submit" class="button button-primary alignright"
