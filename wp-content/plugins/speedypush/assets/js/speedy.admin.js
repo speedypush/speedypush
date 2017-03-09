@@ -105,6 +105,8 @@ var speedyAdmin = {
             speedyAdmin.pushElement.val(output);
             speedyAdmin.pushElement.trigger('keyup');
             speedyAdmin.pushLength = pushLength + 2;
+            speedyAdmin.pushElement.focus();
+            //speedyAdmin.pushElement.caret({start: speedyAdmin.pushLength, end: speedyAdmin.pushLength});
         });
         
         jQuery('.emoji a#emoji-list').click(function() {
