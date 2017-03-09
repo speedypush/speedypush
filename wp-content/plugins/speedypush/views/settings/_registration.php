@@ -1,12 +1,12 @@
 <?php
 
 if ($_POST) {
-    SpeedyAdmin::createCustomRegistrationCss();
+    SpeedyPages::createCustomRegistrationCss();
 }
 
 $type = 'sp_registration';
 $registration = SpeedyHelpers::getSettingOptions($type);
-$customCss = SpeedyAdmin::getCustomRegistrationCss();
+$customCss = SpeedyPages::getCustomRegistrationCss();
 
 $positionArray = array(
     'topLeft' => 'Top Left',
