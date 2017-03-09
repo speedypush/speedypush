@@ -85,7 +85,7 @@ var speedyAdmin = {
         speedyAdmin.pushElement = (jQuery('#bulkTitle').length > 0) ? jQuery('#bulkTitle') : jQuery('#sp_registration_title');
         speedyAdmin.pushLength = (typeof speedyAdmin.pushElement.val() != 'undefined') ? speedyAdmin.pushElement.val().length : 0;
         
-        jQuery('#bulkTitle, #bulkDescription, #sp_registration_title, #sp_registration_description').click(function() {
+        jQuery('#bulkTitle, #bulkDescription, #sp_registration_title, #sp_registration_description, #sp_registration_disallow, #sp_registration_allow').click(function() {
             speedyAdmin.pushElement = jQuery(this);
             speedyAdmin.pushLength = speedyAdmin.pushElement.caret().start;
         }).keyup(function() {
@@ -105,8 +105,7 @@ var speedyAdmin = {
             speedyAdmin.pushElement.val(output);
             speedyAdmin.pushElement.trigger('keyup');
             speedyAdmin.pushLength = pushLength + 2;
-            speedyAdmin.pushElement.focus();
-            //speedyAdmin.pushElement.caret({start: speedyAdmin.pushLength, end: speedyAdmin.pushLength});
+            speedyAdmin.pushElement.caret({start: speedyAdmin.pushLength, end: speedyAdmin.pushLength});
         });
         
         jQuery('.emoji a#emoji-list').click(function() {

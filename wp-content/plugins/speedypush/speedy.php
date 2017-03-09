@@ -5,7 +5,7 @@
  * Plugin Name: Speedy Push
  * Plugin URI: http://speedypush.com
  * Description: Speedy Push is a browser notification plugin developed for Wordpress & Woocommerce.
- * Version: 1.3.0
+ * Version: 1.3.3
  * Author: speedypush
  * Author URI: http://speedypush.com
  * License: GPLv2 or later
@@ -18,7 +18,7 @@ if (!function_exists('add_action')) {
     exit;
 }
 
-define('SPEEDY_VERSION', '1.3.0');
+define('SPEEDY_VERSION', '1.3.3');
 define('WP_BASE_DIR', ABSPATH); // If you changed base path, you should change ABSPATH to your own!
 define('SPEEDY_PLUGIN_DIR', plugin_dir_path(__FILE__));
 
