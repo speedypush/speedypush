@@ -1,6 +1,6 @@
 <?php
 
-global $spGeneral;
+$spGeneral = SpeedyHelpers::getSettingOptions();
 $registration = SpeedyHelpers::getSettingOptions('sp_registration');
 
 ?>

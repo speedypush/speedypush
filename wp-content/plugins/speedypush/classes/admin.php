@@ -90,7 +90,7 @@ if (!class_exists("SpeedyAdmin")) {
             if ($subsId && $subsId > 0 && $apiKey != null) {
 
                 global $speedy;
-                global $spGeneral;
+                $spGeneral = SpeedyHelpers::getSettingOptions();
                 $notification = $speedy['notification'];
                 $pushId = rand(9999, 99999);
                 $url = isset($_POST['url']) ? $_POST['url'] : $notification['sp_notification_url'];
@@ -177,7 +177,7 @@ if (!class_exists("SpeedyAdmin")) {
          */
         public static function getScriptsAndStyles()
         {
-            global $spGeneral;
+            $spGeneral = SpeedyHelpers::getSettingOptions();
             $type = SpeedyHelpers::getOption('sp_registrationType', $spGeneral);
             $type = (isset($_GET['template'])) ? $_GET['template'] : $type;
             
@@ -1114,7 +1114,7 @@ if (!class_exists("SpeedyAdmin")) {
          */
         public static function updateLoadStatus()
         {
-            $general = SpeedyHelpers::getSettingOptions('sp_general');
+            $general = SpeedyHelpers::getSettingOptions();
             $general['sp_isLoad'] = (SpeedyHelpers::checkManifestJsonFile()) ? 1 : 0;
             $result = SpeedyHelpers::addSetting('sp_general', json_encode($general));
             

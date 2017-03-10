@@ -447,7 +447,7 @@ if (!class_exists('Speedy')) {
          */
         public function getScriptsAndStyles()
         {
-            global $spGeneral;
+            $spGeneral = SpeedyHelpers::getSettingOptions();
             $type = SpeedyHelpers::getOption('sp_registrationType', $spGeneral);
             $isPanel = (is_admin()) ? 1 : 0;
 
