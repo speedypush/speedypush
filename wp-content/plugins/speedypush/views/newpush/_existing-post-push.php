@@ -1,8 +1,21 @@
 <form id="bulkPushForm" class="noShow" method="POST">
     <div class="bulk-push-wr">
+        
         <div class="left">
-
             <div class="bulkPush">
+                <div class="emoji">
+                    <a id="emoji-list" class="button">
+                        <?php _e('Emoji List'); ?>
+                        <i class="fa fa-caret-down" aria-hidden="true"></i>
+                    </a>
+                    <ul>
+                        <?php foreach (SpeedyPages::getEmojiList() as $emoji) { ?>
+                            <li><?php _e($emoji); ?></li>
+                        <?php } ?>
+                    </ul>
+                </div>
+                <div style="clear: both"></div>
+                
                 <div class="leftSide">
                     <div class="thumbnail">
                         <img id="image_preview"
@@ -14,6 +27,7 @@
                             data-editor="content"><span class="wp-media-buttons-icon"></span> <?php _e('Add Image'); ?>
                     </button>
                 </div>
+                
                 <div class="rightSide">
                     <div class="input-box">
                         <div class="label"><?php _e('Title'); ?></div>
@@ -73,10 +87,9 @@
                     </div>
                 </div>
             </div>
-
         </div>
+        
         <div class="right">
-
             <div class="pp">
                 <i class="fa fa-close"></i>
                 <div class="img">
@@ -88,8 +101,8 @@
                     <div class="url"><?php echo site_url(); ?></div>
                 </div>
             </div>
-
         </div>
+        
     </div>
     <input type="button" id="testPush" class="button button-warning alignright" value="<?php _e('Send as Test'); ?>"/>
     <input type="submit" name="submit" id="submit" class="button button-primary alignright"

@@ -90,16 +90,17 @@ if (!class_exists("SpeedyAdmin")) {
             if ($subsId && $subsId > 0 && $apiKey != null) {
 
                 global $speedy;
-                global $spGeneral;
+                $spGeneral = SpeedyHelpers::getSettingOptions();
+                $notification = $speedy['notification'];
                 $pushId = rand(9999, 99999);
-                $url = isset($_POST['url']) ? $_POST['url'] : $speedy['notification']['sp_notification_url'];
+                $url = isset($_POST['url']) ? $_POST['url'] : $notification['sp_notification_url'];
                 $urlValidate = parse_url($url, PHP_URL_QUERY);
                 $url = ($urlValidate) ? ($url . '&testPushId=' . $pushId) : ($url . '?testPushId=' . $pushId);
     
                 $data['notification'] = array(
-                    'title' => isset($_POST['title']) ? $_POST['title'] : $speedy['notification']['sp_notification_title'],
-                    'description' => isset($_POST['description']) ? $_POST['description'] : $speedy['notification']['sp_notification_description'],
-                    'icon' => isset($_POST['image']) ? $_POST['image'] : $speedy['notification']['sp_notification_icon_url'],
+                    'title' => isset($_POST['title']) ? $_POST['title'] : $notification['sp_notification_title'],
+                    'description' => isset($_POST['description']) ? $_POST['description'] : $notification['sp_notification_description'],
+                    'icon' => isset($_POST['image']) ? $_POST['image'] : $notification['sp_notification_icon_url'],
                     'tag' => 'tag_test_' . $pushId,
                     'url' => $url,
                     'status' => 1,
@@ -176,7 +177,7 @@ if (!class_exists("SpeedyAdmin")) {
          */
         public static function getScriptsAndStyles()
         {
-            global $spGeneral;
+            $spGeneral = SpeedyHelpers::getSettingOptions();
             $type = SpeedyHelpers::getOption('sp_registrationType', $spGeneral);
             $type = (isset($_GET['template'])) ? $_GET['template'] : $type;
             
@@ -201,6 +202,7 @@ if (!class_exists("SpeedyAdmin")) {
             wp_enqueue_script('maskedinput-js', SPEEDY_PLUGIN_URL . 'assets/library/maskedinput/jquery.maskedinput.js', array('jquery'), SPEEDY_VERSION);
             wp_enqueue_script('limit-js', SPEEDY_PLUGIN_URL . 'assets/library/limitjs/jQuery.limit.js', array('jquery'), SPEEDY_VERSION);
             wp_enqueue_script('sweetalert-js', SPEEDY_PLUGIN_URL . 'assets/library/sweetalert/sweetalert.min.js', array('jquery'), SPEEDY_VERSION);
+            wp_enqueue_script('caret-js', SPEEDY_PLUGIN_URL . 'assets/library/caret/jquery.caret.min.js', array('jquery'), SPEEDY_VERSION);
             wp_enqueue_script('admin-js', SPEEDY_PLUGIN_URL . 'assets/js/speedy.admin.js', array('jquery'), SPEEDY_VERSION);
         }
 
@@ -324,22 +326,23 @@ if (!class_exists("SpeedyAdmin")) {
         {
             global $wpdb;
             global $speedy;
+            $postTypes = SpeedyHelpers::getPostTypes();
             $search = $params['search'];
             $start = $params['start'];
             $limit = $params['limit'];
             $order = $params['order'];
 
             $query = "SELECT COUNT(*) FROM $wpdb->posts 
-                WHERE post_status = 'publish' AND (post_type = 'post' OR post_type = 'product')" .
+                WHERE post_status = 'publish' AND post_type IN ($postTypes)" .
                 ($search ? " AND (post_title LIKE '%$search%' OR post_content LIKE '%$search%')" : '');
             $result['recordsFiltered'] = $wpdb->get_var($query);
 
             $result['recordsTotal'] = (!$search) ? $result['recordsFiltered'] :
                 $wpdb->get_var("SELECT COUNT(*) FROM $wpdb->posts 
-                WHERE post_status = 'publish' AND (post_type = 'post' OR post_type = 'product')");
+                WHERE post_status = 'publish' AND post_type IN ($postTypes)");
 
             $query = "SELECT * FROM $wpdb->posts 
-                WHERE post_status = 'publish' AND (post_type = 'post' OR post_type = 'product')" .
+                WHERE post_status = 'publish' AND post_type IN ($postTypes)" .
                 ($search ? " AND (post_title LIKE '%$search%' OR post_content LIKE '%$search%')" : '') .
                 " ORDER BY id $order LIMIT $start, $limit";
             $posts = $wpdb->get_results($query);
@@ -1111,7 +1114,7 @@ if (!class_exists("SpeedyAdmin")) {
          */
         public static function updateLoadStatus()
         {
-            $general = SpeedyHelpers::getSettingOptions('sp_general');
+            $general = SpeedyHelpers::getSettingOptions();
             $general['sp_isLoad'] = (SpeedyHelpers::checkManifestJsonFile()) ? 1 : 0;
             $result = SpeedyHelpers::addSetting('sp_general', json_encode($general));
             
@@ -1168,136 +1171,5 @@ if (!class_exists("SpeedyAdmin")) {
             }
         }
 
-        /**
-         * Custom registration screen default inputs
-         * @return array
-         */
-        public static function getCustomRegistrationDefaultCss()
-        {
-            $names = array(
-                'window' => array('frontend' => '.speedy-registration-notification'),
-                'title' => array('frontend' => '.speedy-registration-notification .speedy-registration-notification-title'),
-                'description' => array('frontend' => '.speedy-registration-notification .speedy-registration-notification-description'),
-                'allow' => array('frontend' => '.speedy-registration-notification .speedy-registration-allow-button'),
-                'disallow' => array('frontend' => '.speedy-registration-notification .speedy-registration-disallow-button'),
-            );
-            
-            $customCss = array(
-                array('name' => 'Font Color', 'numeric' => false, 'prefix' => '#', 'suffix' => '', 'type' => 'color',
-                    'data' => array(
-                        null,
-                        'font-color-title' => array('name' => $names['title']['frontend'], 'default' => '000000', 'important' => false),
-                        'font-color-description' => array('name' => $names['description']['frontend'], 'default' => '000000', 'important' => false),
-                        'font-color-allow' => array('name' => $names['allow']['frontend'], 'default' => 'ffffff', 'important' => true),
-                        'font-color-disallow' => array('name' => $names['disallow']['frontend'], 'default' => '000000', 'important' => true),
-                    )
-                ),
-                array('name' => 'Border Color', 'numeric' => false, 'prefix' => '#', 'suffix' => '', 'type' => 'border-color',
-                    'data' => array(
-                        'border-color-window' => array('name' => $names['window']['frontend'], 'default' => 'bababa', 'important' => false),
-                        null,
-                        null,
-                        'border-color-allow' => array('name' => $names['allow']['frontend'], 'default' => '059833', 'important' => false),
-                        'border-color-disallow' => array('name' => $names['disallow']['frontend'], 'default' => 'bababa', 'important' => false),
-                    )
-                ),
-                array('name' => 'Background', 'numeric' => false, 'prefix' => '#', 'suffix' => '', 'type' => 'background-color',
-                    'data' => array(
-                        'background-color-window' => array('name' => $names['window']['frontend'], 'default' => 'fbfbfb', 'important' => false),
-                        null,
-                        null,
-                        'background-color-allow' => array('name' => $names['allow']['frontend'], 'default' => '00C33D', 'important' => true),
-                        'background-color-disallow' => array('name' => $names['disallow']['frontend'], 'default' => 'f9f9f9', 'important' => true),
-                    )
-                ),
-                array('name' => 'Font Size', 'numeric' => true, 'prefix' => '', 'suffix' => 'px', 'type' => 'font-size',
-                    'data' => array(
-                        null,
-                        'font-size-title' => array('name' => $names['title']['frontend'], 'default' => 14, 'important' => false),
-                        'font-size-description' => array('name' => $names['description']['frontend'], 'default' => 12, 'important' => false),
-                        'font-size-allow' => array('name' => $names['allow']['frontend'], 'default' => 12, 'important' => false),
-                        'font-size-disallow' => array('name' => $names['disallow']['frontend'], 'default' => 12, 'important' => false),
-                    )
-                ),
-                array('name' => 'Border Width', 'numeric' => true, 'prefix' => '', 'suffix' => 'px', 'type' => 'border-width',
-                    'data' => array(
-                        'border-width-window' => array('name' => $names['window']['frontend'], 'default' => 1, 'important' => false),
-                        null,
-                        null,
-                        'border-width-allow' => array('name' => $names['allow']['frontend'], 'default' => 1, 'important' => false),
-                        'border-width-disallow' => array('name' => $names['disallow']['frontend'], 'default' => 1, 'important' => false),
-                    )
-                ),
-            );
-
-            return $customCss;
-        }
-
-        /**
-         * Get custom registration css or default
-         * @return array
-         */
-        public static function getCustomRegistrationCss()
-        {
-            $defaultCss = self::getCustomRegistrationDefaultCss();
-            $css = SpeedyHelpers::getSettingOptions('sp_customRegistrationCss');
-
-            if ($css) {
-
-                foreach ($defaultCss as $index => $default) {
-                    foreach ($default['data'] as $key => $data) {
-                        if ($data != null) {
-                            $defaultCss[$index]['data'][$key]['default'] = $css[$key];
-                        }
-                    }
-                }
-            }
-
-            return $defaultCss;
-        }
-
-        /**
-         * Create custom registration screen css
-         */
-        public static function createCustomRegistrationCss()
-        {
-            $frontend = array();
-            $json = array();
-            $default = self::getCustomRegistrationDefaultCss();
-
-            foreach ($default as $custom) {
-                foreach ($custom['data'] as $key => $data) {
-                    if ($data != null) {
-
-                        $value = (isset($_POST[$key])) ? $_POST[$key] : null;
-                        $value = ($value != null) ? $value : $data['default'];
-
-                        if ($custom['numeric']) {
-                            $value = (is_numeric($value)) ? $value : $data['default'];
-                        }
-
-                        $json[$key] = $value;
-                        $value = $css = $custom['prefix'] . $value . $custom['suffix'];
-                        $value .= ($data['important']) ? ' !important' : '';
-                        $frontend[] = $data['name'] . '{' . $custom['type'] . ':' . $value . ';}';
-                    }
-                }
-            }
-            
-            if ($frontend) {
-                
-                $frontendCss = implode('', $frontend);
-
-                $customCss = array(
-                    array('replace' => '/* {{SPEEDY_CUSTOM_CSS}} */', 'css' => $frontendCss),
-                );
-                
-                self::createCustomCssFile($customCss);
-                SpeedyHelpers::addSetting('sp_customRegistrationCss', json_encode($json));
-            }
-        }
-
     }
 }
-
-// TODO: Emoji - http://tutorialzine.com/2014/12/you-dont-need-icons-here-are-100-unicode-symbols-that-you-can-use/

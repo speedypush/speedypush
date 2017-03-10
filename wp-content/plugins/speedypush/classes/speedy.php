@@ -447,7 +447,7 @@ if (!class_exists('Speedy')) {
          */
         public function getScriptsAndStyles()
         {
-            global $spGeneral;
+            $spGeneral = SpeedyHelpers::getSettingOptions();
             $type = SpeedyHelpers::getOption('sp_registrationType', $spGeneral);
             $isPanel = (is_admin()) ? 1 : 0;
 
@@ -506,8 +506,9 @@ if (!class_exists('Speedy')) {
         {
             global $wpdb;
             global $speedy;
-            $table = $wpdb->prefix . 'speedy_pushes';
             $push = false;
+            $notification = $speedy['notification'];
+            $table = $wpdb->prefix . 'speedy_pushes';
 
             if ($pushId > 0) {
 
@@ -522,14 +523,14 @@ if (!class_exists('Speedy')) {
             }
 
             $pushId = ($push) ? $push->id : $pushId;
-            $url = ($push) ? $push->url : $speedy['notification']['sp_notification_url'];
+            $url = ($push) ? $push->url : $notification['sp_notification_url'];
             $urlValidate = parse_url($url, PHP_URL_QUERY);
             $url = ($urlValidate) ? ($url . '&speedyPushId=' . $pushId) : ($url . '?speedyPushId=' . $pushId);
 
             $data['notification'] = array(
-                'title' => ($push) ? stripslashes($push->title) : $speedy['notification']['sp_notification_title'],
-                'description' => ($push) ? stripslashes($push->description) : $speedy['notification']['sp_notification_description'],
-                'icon' => ($push) ? $push->image : $speedy['notification']['sp_notification_icon_url'],
+                'title' => ($push) ? stripslashes($push->title) : $notification['sp_notification_title'],
+                'description' => ($push) ? stripslashes($push->description) : $notification['sp_notification_description'],
+                'icon' => ($push) ? $push->image : $notification['sp_notification_icon_url'],
                 'tag' => 'tag_' . $pushId,
                 'url' => $url,
                 'status' => ($push) ? $push->status : 0
@@ -571,7 +572,14 @@ if (!class_exists('Speedy')) {
                     $pushData = self::getPushTestData();
                 }
                 
-                // TODO: test push zaman kontrol max 1-2 dk
+                // Test push time limit (60 seconds)
+                if ($pushData) {
+                    $createAt = $pushData['notification']->date;
+                    $limit = date('Y-m-d H:i:s', (strtotime($createAt) + 60));
+                    if ($limit < SpeedyHelpers::getDateNow()) {
+                        $pushData = false;
+                    }
+                }
                 
                 if (!$pushData) {
                     $pushData = self::getPushData($pushId);

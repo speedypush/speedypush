@@ -1,12 +1,12 @@
 <?php
 
 if ($_POST) {
-    SpeedyAdmin::createCustomRegistrationCss();
+    SpeedyPages::createCustomRegistrationCss();
 }
 
 $type = 'sp_registration';
 $registration = SpeedyHelpers::getSettingOptions($type);
-$customCss = SpeedyAdmin::getCustomRegistrationCss();
+$customCss = SpeedyPages::getCustomRegistrationCss();
 
 $positionArray = array(
     'topLeft' => 'Top Left',
@@ -35,6 +35,19 @@ $positionArray = array(
 
         <div class="left">
             <div class="bulkPush registration-form">
+                <div class="emoji">
+                    <a id="emoji-list" class="button">
+                        <?php _e('Emoji List'); ?>
+                        <i class="fa fa-caret-down" aria-hidden="true"></i>
+                    </a>
+                    <ul>
+                        <?php foreach (SpeedyPages::getEmojiList() as $emoji) { ?>
+                            <li><?php _e($emoji); ?></li>
+                        <?php } ?>
+                    </ul>
+                </div>
+                <div style="clear: both"></div>
+                
                 <div class="leftSide">
                     <div class="thumbnail">
                         <img id="image_preview"
@@ -46,6 +59,7 @@ $positionArray = array(
                         <span class="wp-media-buttons-icon"></span> <?php _e('Add Logo'); ?>
                     </button>
                 </div>
+                
                 <div class="rightSide">
                     <div class="input-box">
                         <div class="label"><?php _e('Title'); ?></div>
@@ -101,6 +115,7 @@ $positionArray = array(
         </div>
 
         <div class="registration-right"></div>
+        
     </div>
 
     <div class="custom-registration-settings">

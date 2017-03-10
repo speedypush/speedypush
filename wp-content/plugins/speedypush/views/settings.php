@@ -7,14 +7,14 @@ if ($_POST) {
     SpeedyAdmin::updateLoadStatus();
     
     if ($type != 'sp_general' && isset($_POST['sp_registrationType'])) {
-        $setting = SpeedyHelpers::getSettingOptions('sp_general');
+        $setting = SpeedyHelpers::getSettingOptions();
         $registrationType = ($_POST['sp_registrationType'] > 2) ? $_POST['sp_registrationType'] : 2;
         $setting['sp_registrationType'] = $registrationType;
         SpeedyHelpers::addSetting('sp_general', json_encode($setting));
     }
 }
 
-$setting = SpeedyHelpers::getSettingOptions('sp_general');
+$setting = SpeedyHelpers::getSettingOptions();
 $registrationType = SpeedyHelpers::getOption('sp_registrationType', $setting);
 $registrationType = ($registrationType > 1 && isset($_GET['template'])) ? $_GET['template'] : $registrationType;
 

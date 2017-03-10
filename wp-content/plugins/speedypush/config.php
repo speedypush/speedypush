@@ -2,7 +2,7 @@
 
 // Make sure we don't expose any info if called directly
 if (!function_exists('add_action')) {
-    echo __('Hi there! It is a plugin, not much I can do when called directly.');
+    _e('Hi there! It is a plugin, not much I can do when called directly.');
     exit;
 }
 
@@ -10,9 +10,6 @@ define('WP_ADMIN_DIR', SpeedyHelpers::getAdminDir());
 define('GCM_URL', 'https://fcm.googleapis.com/fcm/send');
 define('SPEEDY_MINIMUM_WP_VERSION', '3.2');
 define('SPEEDY_PLUGIN_URL', plugin_dir_url(__FILE__));
-
-// load gereral settings to use
-$spGeneral = SpeedyHelpers::getSettingOptions();
 
 // default settings group
 $speedy = array();

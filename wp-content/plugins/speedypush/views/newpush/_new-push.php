@@ -23,6 +23,8 @@ if (!empty($_GET['id'])) {
     }
 }
 
+// TODO: Emoji - http://tutorialzine.com/2014/12/you-dont-need-icons-here-are-100-unicode-symbols-that-you-can-use/
+// http://xahlee.info/comp/unicode_index.html
 ?>
 
 <form id="bulkPushForm" method="POST">
@@ -30,6 +32,19 @@ if (!empty($_GET['id'])) {
 
         <div class="left">
             <div class="bulkPush">
+                <div class="emoji">
+                    <a id="emoji-list" class="button">
+                        <?php _e('Emoji List'); ?>
+                        <i class="fa fa-caret-down" aria-hidden="true"></i>
+                    </a>
+                    <ul>
+                        <?php foreach (SpeedyPages::getEmojiList() as $emoji) { ?>
+                            <li><?php _e($emoji); ?></li>
+                        <?php } ?>
+                    </ul>
+                </div>
+                <div style="clear: both"></div>
+
                 <div class="leftSide">
                     <div class="thumbnail">
                         <img id="image_preview" src="<?php echo $push['src']; ?>"/>
@@ -39,6 +54,7 @@ if (!empty($_GET['id'])) {
                             data-editor="content"><span class="wp-media-buttons-icon"></span> <?php _e('Add Image'); ?>
                     </button>
                 </div>
+                
                 <div class="rightSide">
                     <div class="input-box">
                         <div class="label"><?php _e('Title'); ?></div>
@@ -114,6 +130,7 @@ if (!empty($_GET['id'])) {
                 </div>
             </div>
         </div>
+        
     </div>
     <input type="button" id="testPush" class="button button-warning alignright" value="<?php _e('Send as Test'); ?>"/>
     <input type="submit" name="submit" id="submit" class="button button-primary alignright"

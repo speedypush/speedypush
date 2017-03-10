@@ -147,7 +147,7 @@
 }
 
 .registration-right {
-    width: 440px;
+    width: 430px;
 }
 
 .registration-default-template-2 {
@@ -652,6 +652,28 @@
     display: block;
     max-width: 50px;
     max-height: 50px;
+}
+
+.emoji {
+    margin-bottom: 10px;
+}
+
+.emoji ul {
+    display: none;
+}
+
+.emoji ul li {
+    float: left;
+    padding: 1px;
+    margin-right: 5px;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+.emoji a#emoji-list {
+    width: 100%;
+    text-align: center;
+    margin-bottom: 5px;
 }
 
 /* docs.css */

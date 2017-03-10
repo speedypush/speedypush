@@ -81,6 +81,37 @@ var speedyAdmin = {
         jQuery('.speedy-registration-notification .speedy-registration-disallow-button').html(disallow);
         jQuery('.speedy-registration-notification .speedy-registration-notification-image-container img').attr('src', image);
     },
+    setEmoji: function () {
+        speedyAdmin.pushElement = (jQuery('#bulkTitle').length > 0) ? jQuery('#bulkTitle') : jQuery('#sp_registration_title');
+        speedyAdmin.pushLength = (typeof speedyAdmin.pushElement.val() != 'undefined') ? speedyAdmin.pushElement.val().length : 0;
+        
+        jQuery('#bulkTitle, #bulkDescription, #sp_registration_title, #sp_registration_description, #sp_registration_disallow, #sp_registration_allow').click(function() {
+            speedyAdmin.pushElement = jQuery(this);
+            speedyAdmin.pushLength = speedyAdmin.pushElement.caret().start;
+        }).keyup(function() {
+            speedyAdmin.pushElement = jQuery(this);
+            speedyAdmin.pushLength = speedyAdmin.pushElement.caret().start;
+        }).keypress(function() {
+            speedyAdmin.pushElement = jQuery(this);
+            speedyAdmin.pushLength = speedyAdmin.pushElement.caret().start;
+        });
+        
+        jQuery('.emoji ul li').click(function() {
+            var pushLength = speedyAdmin.pushLength;
+            var emoji = jQuery(this).children('img').attr('alt');
+            emoji = (typeof emoji == 'undefined') ? jQuery(this).html() : emoji;
+            var data = speedyAdmin.pushElement.val();
+            var output = [data.slice(0, pushLength), emoji, data.slice(pushLength)].join('');
+            speedyAdmin.pushElement.val(output);
+            speedyAdmin.pushElement.trigger('keyup');
+            speedyAdmin.pushLength = pushLength + 2;
+            speedyAdmin.pushElement.caret({start: speedyAdmin.pushLength, end: speedyAdmin.pushLength});
+        });
+        
+        jQuery('.emoji a#emoji-list').click(function() {
+            jQuery('.emoji ul').slideToggle();
+        });
+    },
     afterLoadingPage: function () {
 
         var pg = speedyAdmin.pageName;
@@ -128,9 +159,9 @@ var speedyAdmin = {
             jQuery(document).ready(function() {
 
                 if (jQuery('#bulkTitle').val().length > 1) {
-                    jQuery('#bulkTitle').trigger('keyup');
-                    jQuery('#bulkDescription').trigger('keyup');
                     jQuery('#bulkUrl').trigger('keyup');
+                    jQuery('#bulkDescription').trigger('keyup');
+                    jQuery('#bulkTitle').trigger('keyup');
                 }
 
                 jQuery('#testPush').click(function () {
@@ -148,6 +179,9 @@ var speedyAdmin = {
                         }, 200);
                     }
                 });
+                
+                speedyAdmin.setEmoji();
+
             });
 
             jQuery(document).on('click', 'button.create-push', function () {
@@ -158,11 +192,11 @@ var speedyAdmin = {
                 var url = jQuery('.data-url', tr).html();
 
                 jQuery('#bulkPushForm').slideDown();
-                var length = jQuery('#bulkTitle').attr('maxlength');
-                jQuery('#bulkTitle').val(title.substring(0, length)).trigger('keyup');
+                jQuery('#bulkUrl').val(url).trigger('keyup');
                 var length = jQuery('#bulkDescription').attr('maxlength');
                 jQuery('#bulkDescription').val(desc.substring(0, length)).trigger('keyup');
-                jQuery('#bulkUrl').val(url).trigger('keyup');
+                length = jQuery('#bulkTitle').attr('maxlength');
+                jQuery('#bulkTitle').val(title.substring(0, length)).trigger('keyup');
                 jQuery('#bulkPushForm #image_preview').attr('src', image);
                 jQuery('#bulkPushForm #image').val(image);
                 jQuery('.bulk-push-wr .right .pp img').attr('src', image);
@@ -403,10 +437,10 @@ var speedyAdmin = {
             jQuery(document).ready(function () {
 
                 if (jQuery('#sp_registration_title').length > 0 && jQuery('#sp_registration_title').val().length > 1) {
-                    jQuery('#sp_registration_title').trigger('keyup');
-                    jQuery('#sp_registration_description').trigger('keyup');
                     jQuery('#sp_registration_allow').trigger('keyup');
                     jQuery('#sp_registration_disallow').trigger('keyup');
+                    jQuery('#sp_registration_description').trigger('keyup');
+                    jQuery('#sp_registration_title').trigger('keyup');
                 }
 
                 jQuery('#speedy-media-button').click(function (e) {
@@ -471,6 +505,8 @@ var speedyAdmin = {
                 jQuery(document).on('change click keyup keydown', '.colorpicker_submit', function () {
                     speedyAdmin.setCustomRegistration();
                 });
+                
+                speedyAdmin.setEmoji();
 
             });
 

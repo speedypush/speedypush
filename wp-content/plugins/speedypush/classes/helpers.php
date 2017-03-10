@@ -4,6 +4,8 @@ if (!class_exists("SpeedyHelpers")) {
 
     class SpeedyHelpers
     {
+        public static $spSettings = array();
+        
         /**
          * Initialize language file
          */
@@ -29,7 +31,14 @@ if (!class_exists("SpeedyHelpers")) {
         public static function isPluginPage()
         {
             $status = false;
-            $pages = array('speedy-plugin', 'speedy-new', 'speedy-pushes', 'speedy-statistics', 'speedy-subscribers', 'speedy-settings');
+            $pages = array(
+                'speedy-plugin',
+                'speedy-new',
+                'speedy-pushes',
+                'speedy-statistics',
+                'speedy-subscribers',
+                'speedy-settings'
+            );
             $page = (isset($_GET['page'])) ? $_GET['page'] : null;
 
             if (in_array($page, $pages)) {
@@ -86,16 +95,25 @@ if (!class_exists("SpeedyHelpers")) {
                 echo '<link rel="manifest" href="' . $path . 'manifest.json">';
             }
         }
-
+        
         /**
-         * Get current datetime
-         * @return false|string
+         * Get setting items
+         * @param string $type
+         * @return array|mixed|null|object
          */
-        public static function getDateNow()
+        public static function getSettingOptions($type = 'sp_general')
         {
-            return date('Y-m-d H:i:s');
-        }
+            if (isset(self::$spSettings[$type])) {
+                $options = self::$spSettings[$type];
+            } else {
+                $options = self::getSetting($type);
+                $options = ($options && $options->value != null) ? json_decode($options->value, true) : null;
+                self::$spSettings[$type] = $options;
+            }
 
+            return $options;
+        }
+        
         /**
          * Get settings value (if null get default value)
          * @param string $name
@@ -116,14 +134,12 @@ if (!class_exists("SpeedyHelpers")) {
         }
 
         /**
-         * Calculate conversion rate
-         * @param int $numerator
-         * @param int $denominator
-         * @return int
+         * Get current datetime
+         * @return false|string
          */
-        public static function getConversionRate($numerator, $denominator)
+        public static function getDateNow()
         {
-            return ($denominator > 0) ? round((($numerator / $denominator) * 100), 2) : 0;
+            return date('Y-m-d H:i:s');
         }
 
         /**
@@ -177,6 +193,17 @@ if (!class_exists("SpeedyHelpers")) {
             if (self::getOption('sp_helpMessages', $setting) == '1') {
                 echo '<i class="fa fa-info-circle" title="' . $title . '"></i>';
             }
+        }
+
+        /**
+         * Calculate conversion rate
+         * @param int $numerator
+         * @param int $denominator
+         * @return int
+         */
+        public static function getConversionRate($numerator, $denominator)
+        {
+            return ($denominator > 0) ? round((($numerator / $denominator) * 100), 2) : 0;
         }
 
         /**
@@ -247,18 +274,44 @@ if (!class_exists("SpeedyHelpers")) {
 
             return $result;
         }
+        
+        /**
+         * Get default post types
+         * @return array
+         */
+        public static function getDefaultPostTypes()
+        {
+            return array('post' => 'post', 'product' => 'product');
+        }
+        
+        /**
+         * Get post types with defaults
+         * @return array
+         */
+        public static function getCustomPostTypes()
+        {
+            $postTypes = self::getDefaultPostTypes();
+            
+            foreach (get_post_types() as $key => $type) {
+                $postTypes[$key] = $type;
+            }
+            
+            return $postTypes;
+        }
 
         /**
-         * Get setting items
-         * @param string $type
-         * @return array|mixed|null|object
+         * Get post types with defaults for using query
+         * @return string
          */
-        public static function getSettingOptions($type = 'sp_general')
+        public static function getPostTypes()
         {
-            $options = self::getSetting($type);
-            $options = ($options && $options->value != null) ? json_decode($options->value, true) : null;
-
-            return $options;
+            $defaultTypes = self::getDefaultPostTypes();
+            $postTypes = self::getDefaultPostTypes();
+            $postTypes = self::getSettingOptions('sp_customPostTypes');
+            $postTypes = ($postTypes) ? array_merge($defaultTypes, $postTypes) : $defaultTypes;
+            $postTypes = "'" . implode("','", $postTypes) . "'";
+            
+            return $postTypes;
         }
 
     }
