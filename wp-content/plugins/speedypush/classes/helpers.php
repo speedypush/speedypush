@@ -4,6 +4,8 @@ if (!class_exists("SpeedyHelpers")) {
 
     class SpeedyHelpers
     {
+        public static $spSettings = array();
+        
         /**
          * Initialize language file
          */
@@ -101,8 +103,13 @@ if (!class_exists("SpeedyHelpers")) {
          */
         public static function getSettingOptions($type = 'sp_general')
         {
-            $options = self::getSetting($type);
-            $options = ($options && $options->value != null) ? json_decode($options->value, true) : null;
+            if (isset(self::$spSettings[$type])) {
+                $options = self::$spSettings[$type];
+            } else {
+                $options = self::getSetting($type);
+                $options = ($options && $options->value != null) ? json_decode($options->value, true) : null;
+                self::$spSettings[$type] = $options;
+            }
 
             return $options;
         }
