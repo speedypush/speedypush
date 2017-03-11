@@ -187,6 +187,7 @@ if (!class_exists("SpeedyHelpers")) {
         /**
          * Show info icon and text (if info settings option active)
          * @param $title
+         * @param $setting
          */
         public static function showInfo($title, $setting)
         {
@@ -232,7 +233,9 @@ if (!class_exists("SpeedyHelpers")) {
             $table = $wpdb->prefix . 'speedy_settings';
 
             $query = "SELECT id, name, value FROM $table WHERE name = %s LIMIT 1";
-            return $wpdb->get_row($wpdb->prepare($query, $name));
+            $settings = $wpdb->get_row($wpdb->prepare($query, $name));
+
+            return $settings;
         }
 
         /**
@@ -306,7 +309,6 @@ if (!class_exists("SpeedyHelpers")) {
         public static function getPostTypes()
         {
             $defaultTypes = self::getDefaultPostTypes();
-            $postTypes = self::getDefaultPostTypes();
             $postTypes = self::getSettingOptions('sp_customPostTypes');
             $postTypes = ($postTypes) ? array_merge($defaultTypes, $postTypes) : $defaultTypes;
             $postTypes = "'" . implode("','", $postTypes) . "'";

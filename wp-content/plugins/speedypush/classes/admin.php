@@ -815,6 +815,7 @@ if (!class_exists("SpeedyAdmin")) {
                 'date' => SpeedyHelpers::getDateNow(),
                 'ip' => SpeedyHelpers::getIp()
             );
+
             return Speedy::statActions($stat);
         }
 
@@ -1109,7 +1110,7 @@ if (!class_exists("SpeedyAdmin")) {
         }
 
         /**
-         * Update speedy rady to use status
+         * Update speedy ready to use status
          * @return false|int
          */
         public static function updateLoadStatus()
