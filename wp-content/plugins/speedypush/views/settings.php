@@ -5,7 +5,7 @@ if ($_POST) {
     $type = (isset($_POST['type'])) ? $_POST['type'] : null;
     SpeedyAdmin::updateSettings($type);
     SpeedyAdmin::updateLoadStatus();
-    
+
     if ($type != 'sp_general' && isset($_POST['sp_registrationType'])) {
         $setting = SpeedyHelpers::getSettingOptions();
         $registrationType = ($_POST['sp_registrationType'] > 2) ? $_POST['sp_registrationType'] : 2;

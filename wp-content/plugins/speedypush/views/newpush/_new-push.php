@@ -77,7 +77,7 @@ if (!empty($_GET['id'])) {
                     <div class="h15"></div>
                     <div class="option">
                         <div>
-                            <?php SpeedyHelpers::showInfo(__('Your local time and server time can be different.'), $setting); ?>
+                            <?php SpeedyPages::showInfo(__('Your local time and server time can be different.'), $setting); ?>
                             <?php _e('Server time is'); ?> <?php echo date('M j, Y'); ?>,
                             <u><?php echo date('H:i'); ?></u>.
                         </div>
@@ -90,7 +90,7 @@ if (!empty($_GET['id'])) {
                                     <input type="radio" name="sendTime" value="now" checked> <?php _e('Send Now'); ?>
                                 </label>
                                 <label>
-                                    <?php SpeedyHelpers::showInfo(__('You can send your push notification  schedule it for a future time.'), $setting); ?>
+                                    <?php SpeedyPages::showInfo(__('You can send your push notification  schedule it for a future time.'), $setting); ?>
                                     <input type="radio" name="sendTime" value="schedule"> <?php _e('Send On'); ?>
                                 </label>
                             </div>
@@ -106,7 +106,7 @@ if (!empty($_GET['id'])) {
                         </div>
                     </div>
                     <div class="option">
-                        <?php SpeedyHelpers::showInfo(__('Time to live stands for the maximum time between the push is sent and a user received it. It is useful when the content is a time limited offer.'), $setting); ?>
+                        <?php SpeedyPages::showInfo(__('Time to live stands for the maximum time between the push is sent and a user received it. It is useful when the content is a time limited offer.'), $setting); ?>
                         <?php _e('Push time to live'); ?>
                         <label class="input-box">
                             <input type="number" name="ttl" min="1" max="360" class="xSmall" value="360" minlength="1" maxlength="3"
