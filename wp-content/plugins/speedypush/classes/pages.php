@@ -197,7 +197,10 @@ if (!class_exists("SpeedyPages")) {
          */
         public static function getDefaultPostTypes()
         {
-            return array('post' => 'post', 'product' => 'product');
+            $defaultTypes = array('post' => 'post', 'product' => 'product');
+            $postTypes = SpeedyHelpers::getSettingOptions('sp_customPostTypes');
+
+            return ($postTypes) ? $postTypes : $defaultTypes;
         }
 
         /**
@@ -208,9 +211,11 @@ if (!class_exists("SpeedyPages")) {
         {
             $postTypes = self::getDefaultPostTypes();
 
-            foreach (get_post_types() as $key => $type) {
-                $postTypes[$key] = $type;
+            foreach (get_post_types() as $type) {
+                $postTypes[$type] = $type;
             }
+
+            $postTypes = array_unique($postTypes);
 
             return $postTypes;
         }
@@ -221,9 +226,7 @@ if (!class_exists("SpeedyPages")) {
          */
         public static function getStringPostTypes()
         {
-            $defaultTypes = self::getDefaultPostTypes();
-            $postTypes = SpeedyHelpers::getSettingOptions('sp_customPostTypes');
-            $postTypes = ($postTypes) ? array_merge($defaultTypes, $postTypes) : $defaultTypes;
+            $postTypes = self::getDefaultPostTypes();
             $postTypes = "'" . implode("','", $postTypes) . "'";
 
             return $postTypes;

@@ -164,18 +164,20 @@
             <?php } ?>
             <tr>
                 <th scope="row">
-                    <?php SpeedyPages::showInfo(__('Add Custom Post Types to existing posts list.'), $setting); ?>
+                    <?php SpeedyPages::showInfo(__('Select Custom Post Types to show content on existing posts list.'), $setting); ?>
                     <?php _e('Custom Post Types'); ?>
                 </th>
                 <td>
                     <fieldset>
-                        <label title="active">
-                            <select name="sp_customPostTypes">
-                                <?php foreach (SpeedyPages::getCustomPostTypes() as $key => $option) { ?>
-                                    <option value="<?php echo $key; ?>"><?php echo $option; ?></option>
-                                <?php } ?>
-                            </select>
-                        </label><br>
+                        <?php foreach (SpeedyPages::getCustomPostTypes() as $option) { ?>
+                            <div>
+                                <label style="margin: 0 0 2px 0 !important;">
+                                    <input type="checkbox" name="sp_customPostTypes[]" value="<?php echo $option; ?>"
+                                        <?php echo (in_array($option, SpeedyPages::getDefaultPostTypes('sp_customPostTypes'))) ? 'checked="checked"' : ''; ?> />
+                                    <span><?php echo $option; ?></span>
+                                </label>
+                            </div>
+                        <?php } ?>
                     </fieldset>
                 </td>
             </tr>
