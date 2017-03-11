@@ -5,7 +5,7 @@ if ($_POST) {
 }
 
 $type = 'sp_registration';
-$registration = SpeedyHelpers::getSettingOptions($type);
+$registration = SpeedyHelpers::getSettingOptions($type, true);
 $customCss = SpeedyPages::getCustomRegistrationCss();
 
 $positionArray = array(

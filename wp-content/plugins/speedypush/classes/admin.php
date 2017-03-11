@@ -326,7 +326,7 @@ if (!class_exists("SpeedyAdmin")) {
         {
             global $wpdb;
             global $speedy;
-            $postTypes = SpeedyHelpers::getPostTypes();
+            $postTypes = SpeedyPages::getStringPostTypes();
             $search = $params['search'];
             $start = $params['start'];
             $limit = $params['limit'];
@@ -355,8 +355,8 @@ if (!class_exists("SpeedyAdmin")) {
                     $result['data'][] = array(
                         'id' => $post->ID,
                         'image' => (has_post_thumbnail() ? get_the_post_thumbnail(null, 'thumbnail', '') : ''),
-                        'title' => SpeedyHelpers::stringLimiter($post->post_title, $speedy['limit']['title'], '...'),
-                        'description' => SpeedyHelpers::stringLimiter($post->post_content, $speedy['limit']['content'], '...'),
+                        'title' => SpeedyPages::stringLimiter($post->post_title, $speedy['limit']['title'], '...'),
+                        'description' => SpeedyPages::stringLimiter($post->post_content, $speedy['limit']['content'], '...'),
                         'url' => get_permalink($post),
                         'date' => date('d M <br> H:i', strtotime($post->post_date)),
                         'action' => '<button class="button create-push page-title-action">' . __('Create Push') . '</button>'
@@ -471,9 +471,9 @@ if (!class_exists("SpeedyAdmin")) {
                 foreach ($subscriptions as $subscription) {
                     $result['data'][] = array(
                         'id' => $subscription->id,
-                        'subscription_id' => SpeedyHelpers::stringLimiter($subscription->subscription_id, $speedy['limit']['subscription'], '...'),
+                        'subscription_id' => SpeedyPages::stringLimiter($subscription->subscription_id, $speedy['limit']['subscription'], '...'),
                         'auth_id' => $subscription->auth_id,
-                        'p256dh' => SpeedyHelpers::stringLimiter($subscription->p256dh, $speedy['limit']['p256dh'], '...'),
+                        'p256dh' => SpeedyPages::stringLimiter($subscription->p256dh, $speedy['limit']['p256dh'], '...'),
                         'date' => date('d M <br> H:i', strtotime($subscription->created_at)),
                         'action' => '<a href="' . $url . $subscription->id . '" class="button">' . $btn . '</a>'
                     );
@@ -815,6 +815,7 @@ if (!class_exists("SpeedyAdmin")) {
                 'date' => SpeedyHelpers::getDateNow(),
                 'ip' => SpeedyHelpers::getIp()
             );
+
             return Speedy::statActions($stat);
         }
 
@@ -1002,8 +1003,8 @@ if (!class_exists("SpeedyAdmin")) {
                     $datas['total'][$log['label']] = (isset($datas['logs'][$logId])) ? array_sum($datas['logs'][$logId]) : 0;
                 }
 
-                $datas['total']['CTR'] = SpeedyHelpers::getConversionRate($datas['total']['Click'], $datas['total']['Impression']);
-                $datas['total']['SCR'] = SpeedyHelpers::getConversionRate($datas['total']['Sales'], $datas['total']['Impression']);
+                $datas['total']['CTR'] = SpeedyPages::getConversionRate($datas['total']['Click'], $datas['total']['Impression']);
+                $datas['total']['SCR'] = SpeedyPages::getConversionRate($datas['total']['Sales'], $datas['total']['Impression']);
             }
 
             return $datas;
@@ -1061,8 +1062,8 @@ if (!class_exists("SpeedyAdmin")) {
                 $stats['labels'] = implode(',', $stats['labels']);
                 $stats['totals'] = implode(',', $stats['totals']);
                 
-                $stats['DCR'] = SpeedyHelpers::getConversionRate($stats['registration'], $stats['native']);
-                $stats['CCR'] = SpeedyHelpers::getConversionRate($stats['registration'], $stats['custom']);
+                $stats['DCR'] = SpeedyPages::getConversionRate($stats['registration'], $stats['native']);
+                $stats['CCR'] = SpeedyPages::getConversionRate($stats['registration'], $stats['custom']);
             }
 
             return $stats;
@@ -1109,12 +1110,12 @@ if (!class_exists("SpeedyAdmin")) {
         }
 
         /**
-         * Update speedy rady to use status
+         * Update speedy ready to use status
          * @return false|int
          */
         public static function updateLoadStatus()
         {
-            $general = SpeedyHelpers::getSettingOptions();
+            $general = SpeedyHelpers::getSettingOptions('sp_general', true);
             $general['sp_isLoad'] = (SpeedyHelpers::checkManifestJsonFile()) ? 1 : 0;
             $result = SpeedyHelpers::addSetting('sp_general', json_encode($general));
             

@@ -95,15 +95,16 @@ if (!class_exists("SpeedyHelpers")) {
                 echo '<link rel="manifest" href="' . $path . 'manifest.json">';
             }
         }
-        
+
         /**
          * Get setting items
          * @param string $type
+         * @param bool $refresh
          * @return array|mixed|null|object
          */
-        public static function getSettingOptions($type = 'sp_general')
+        public static function getSettingOptions($type = 'sp_general', $refresh = false)
         {
-            if (isset(self::$spSettings[$type])) {
+            if (!$refresh && isset(self::$spSettings[$type])) {
                 $options = self::$spSettings[$type];
             } else {
                 $options = self::getSetting($type);
@@ -167,46 +168,6 @@ if (!class_exists("SpeedyHelpers")) {
         }
 
         /**
-         * Control string length
-         * @param string $string
-         * @param int $limit
-         * @param string $end
-         * @return string
-         */
-        public static function stringLimiter($string = '', $limit = 10, $end = '')
-        {
-            $string = trim(strip_tags($string));
-
-            if (mb_strlen($string) <= $limit) {
-                return stripslashes($string);
-            } else {
-                return stripslashes(mb_substr($string, 0, $limit, 'UTF-8')) . $end;
-            }
-        }
-
-        /**
-         * Show info icon and text (if info settings option active)
-         * @param $title
-         */
-        public static function showInfo($title, $setting)
-        {
-            if (self::getOption('sp_helpMessages', $setting) == '1') {
-                echo '<i class="fa fa-info-circle" title="' . $title . '"></i>';
-            }
-        }
-
-        /**
-         * Calculate conversion rate
-         * @param int $numerator
-         * @param int $denominator
-         * @return int
-         */
-        public static function getConversionRate($numerator, $denominator)
-        {
-            return ($denominator > 0) ? round((($numerator / $denominator) * 100), 2) : 0;
-        }
-
-        /**
          * Debug pre method
          * @param string $value
          * @param bool $die
@@ -232,7 +193,9 @@ if (!class_exists("SpeedyHelpers")) {
             $table = $wpdb->prefix . 'speedy_settings';
 
             $query = "SELECT id, name, value FROM $table WHERE name = %s LIMIT 1";
-            return $wpdb->get_row($wpdb->prepare($query, $name));
+            $settings = $wpdb->get_row($wpdb->prepare($query, $name));
+
+            return $settings;
         }
 
         /**
@@ -273,45 +236,6 @@ if (!class_exists("SpeedyHelpers")) {
             }
 
             return $result;
-        }
-        
-        /**
-         * Get default post types
-         * @return array
-         */
-        public static function getDefaultPostTypes()
-        {
-            return array('post' => 'post', 'product' => 'product');
-        }
-        
-        /**
-         * Get post types with defaults
-         * @return array
-         */
-        public static function getCustomPostTypes()
-        {
-            $postTypes = self::getDefaultPostTypes();
-            
-            foreach (get_post_types() as $key => $type) {
-                $postTypes[$key] = $type;
-            }
-            
-            return $postTypes;
-        }
-
-        /**
-         * Get post types with defaults for using query
-         * @return string
-         */
-        public static function getPostTypes()
-        {
-            $defaultTypes = self::getDefaultPostTypes();
-            $postTypes = self::getDefaultPostTypes();
-            $postTypes = self::getSettingOptions('sp_customPostTypes');
-            $postTypes = ($postTypes) ? array_merge($defaultTypes, $postTypes) : $defaultTypes;
-            $postTypes = "'" . implode("','", $postTypes) . "'";
-            
-            return $postTypes;
         }
 
     }

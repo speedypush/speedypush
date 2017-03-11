@@ -154,7 +154,7 @@
     display: block !important;
     position: absolute;
     right: 40px;
-    top: 240px;
+    top: 300px;
     z-index: 1;
 }
 
@@ -162,7 +162,7 @@
     display: block !important;
     position: absolute;
     right: 40px;
-    top: 240px;
+    top: 300px;
     z-index: 1;
     max-height: 110px;
 }

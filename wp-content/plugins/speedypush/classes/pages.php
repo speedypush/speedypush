@@ -20,7 +20,6 @@ if (!class_exists("SpeedyPages")) {
             
             return $emojiList;
         }
-        
 
         /**
          * Custom registration screen default inputs
@@ -149,6 +148,88 @@ if (!class_exists("SpeedyPages")) {
             }
 
             return $defaultCss;
+        }
+
+        /**
+         * Show info icon and text (if info settings option active)
+         * @param $title
+         * @param $setting
+         */
+        public static function showInfo($title, $setting)
+        {
+            if (SpeedyHelpers::getOption('sp_helpMessages', $setting) == '1') {
+                echo '<i class="fa fa-info-circle" title="' . $title . '"></i>';
+            }
+        }
+
+        /**
+         * Calculate conversion rate
+         * @param int $numerator
+         * @param int $denominator
+         * @return int
+         */
+        public static function getConversionRate($numerator, $denominator)
+        {
+            return ($denominator > 0) ? round((($numerator / $denominator) * 100), 2) : 0;
+        }
+
+        /**
+         * Control string length
+         * @param string $string
+         * @param int $limit
+         * @param string $end
+         * @return string
+         */
+        public static function stringLimiter($string = '', $limit = 10, $end = '')
+        {
+            $string = trim(strip_tags($string));
+
+            if (mb_strlen($string) <= $limit) {
+                return stripslashes($string);
+            } else {
+                return stripslashes(mb_substr($string, 0, $limit, 'UTF-8')) . $end;
+            }
+        }
+
+        /**
+         * Get default post types
+         * @return array
+         */
+        public static function getDefaultPostTypes()
+        {
+            $defaultTypes = array('post' => 'post', 'product' => 'product');
+            $postTypes = SpeedyHelpers::getSettingOptions('sp_customPostTypes');
+
+            return ($postTypes) ? $postTypes : $defaultTypes;
+        }
+
+        /**
+         * Get post types with defaults
+         * @return array
+         */
+        public static function getCustomPostTypes()
+        {
+            $postTypes = self::getDefaultPostTypes();
+
+            foreach (get_post_types() as $type) {
+                $postTypes[$type] = $type;
+            }
+
+            $postTypes = array_unique($postTypes);
+
+            return $postTypes;
+        }
+
+        /**
+         * Get post types with defaults for using query
+         * @return string
+         */
+        public static function getStringPostTypes()
+        {
+            $postTypes = self::getDefaultPostTypes();
+            $postTypes = "'" . implode("','", $postTypes) . "'";
+
+            return $postTypes;
         }
 
     }
