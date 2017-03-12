@@ -505,6 +505,10 @@ var speedyAdmin = {
                 jQuery(document).on('change click keyup keydown', '.colorpicker_submit', function () {
                     speedyAdmin.setCustomRegistration();
                 });
+
+                jQuery(document).on('click', '.speedy-post-types', function () {
+                    jQuery('.post-types').slideToggle();
+                });
                 
                 speedyAdmin.setEmoji();
 
