@@ -1,4 +1,10 @@
-<?php $type = SpeedyHelpers::getOption('sp_registrationType', $setting); ?>
+<?php
+
+$type = SpeedyHelpers::getOption('sp_registrationType', $setting);
+$postTypes = SpeedyPages::getCustomPostTypes();
+$defaultPostTypes = SpeedyPages::getDefaultPostTypes();
+
+?>
 
 <form method="POST">
     <table class="form-table">
@@ -168,17 +174,28 @@
                     <?php _e('Custom Post Types'); ?>
                 </th>
                 <td>
-                    <fieldset>
-                        <?php foreach (SpeedyPages::getCustomPostTypes() as $option) { ?>
-                            <div>
-                                <label style="margin: 0 0 2px 0 !important;">
-                                    <input type="checkbox" name="sp_customPostTypes[]" value="<?php echo $option; ?>"
-                                        <?php echo (in_array($option, SpeedyPages::getDefaultPostTypes('sp_customPostTypes'))) ? 'checked="checked"' : ''; ?> />
-                                    <span><?php echo $option; ?></span>
-                                </label>
-                            </div>
+                    <div>
+                        <?php foreach ($defaultPostTypes as $option) { ?>
+                            <span class="tag label label-primary"><?php echo $option; ?></span>
                         <?php } ?>
-                    </fieldset>
+                        <span class="tag label label-default speedy-post-types">
+                            expand
+                            <i class="fa fa-caret-down" aria-hidden="true"></i>
+                        </span>
+                    </div>
+                    <div class="post-types">
+                        <fieldset>
+                            <?php foreach ($postTypes as $option) { ?>
+                                <div>
+                                    <label style="margin: 0 0 2px 0 !important;">
+                                        <input type="checkbox" name="sp_customPostTypes[]" value="<?php echo $option; ?>"
+                                            <?php echo (in_array($option, $defaultPostTypes)) ? 'checked="checked"' : ''; ?> />
+                                        <span><?php echo $option; ?></span>
+                                    </label>
+                                </div>
+                            <?php } ?>
+                        </fieldset>
+                    </div>
                 </td>
             </tr>
         </tbody>

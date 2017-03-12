@@ -172,6 +172,17 @@
     text-align: center;
 }
 
+.speedy-post-types {
+    cursor: pointer;
+    min-width: 90px;
+    margin-left: 5px;
+}
+
+.post-types {
+    display: none;
+    margin-top: 5px;
+}
+
 .bulk-push-wr .right .pp {
     position: relative;
     display: block;
