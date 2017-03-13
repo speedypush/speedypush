@@ -42,16 +42,20 @@
                 <li>Choose expire date for notification.</li>
                 <li>Easy Google Analytics integration.</li>
                 <li>Google Chrome desktop & mobile support.</li>
+                <li>Push notification testing before sending to subscribers.</li>
+                <li>Custom post types support.</li>
+                <li>Send notification with lovely emojies.</li>
+                <li>Slim registration template.</li>
+                <li>Registration template customizations (color, border, size etc.)</li>
+                <li>Firefox browser push notification support.</li>
             </ul>
 
             <h4>Coming Soon</h4>
             <ul>
                 <li>Segmented push notification.</li>
-                <li>Push notification testing before sending to subscribers.</li>
                 <li>New registration templates.</li>
                 <li>A/B testing for push notification and registration templates.</li>
-                <li>Send notification with lovely emojies.</li>
-                <li>Firefox and Safari browser push notification support.</li>
+                <li>Safari browser push notification support.</li>
             </ul>
 
             <h4>Requirements</h4>
@@ -70,8 +74,17 @@
             <h4>Changelog</h4>
             <ul>
                 <li>
-                    <div>01/03/2017 - v1.1.0</div>
-                    <div>- Push notification testing before sending</div>
+                    <div>21/03/2017 - v1.5.0</div>
+                    <div>+ Custom post types support</div>
+                    <div>+ Send notification with lovely emojies</div>
+                    <div>+ Slim registration template</div>
+                    <div>+ Registration template customizations (color, border, size etc.)</div>
+                    <div>+ Firefox browser push notification support</div>
+                </li>
+                
+                <li>
+                    <div>03/03/2017 - v1.1.0</div>
+                    <div>+ Push notification testing before sending</div>
                     <div>- SQL old version table create fix</div>
                 </li>
     
