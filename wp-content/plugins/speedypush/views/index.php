@@ -55,7 +55,7 @@
         <h4>Changelog</h4>
         <ul>
             <li>
-                <div>01/03/2017 - v1.1.0</div>
+                <div>03/03/2017 - v1.1.0</div>
                 <div>- Push notification testing before sending</div>
                 <div>- SQL old version table create fix</div>
             </li>
