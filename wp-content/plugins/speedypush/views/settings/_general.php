@@ -180,18 +180,25 @@ $defaultPostTypes = SpeedyPages::getDefaultPostTypes();
                         <?php } ?>
                         <span class="tag label label-default speedy-post-types">
                             expand
-                            <i class="fa fa-caret-down" aria-hidden="true"></i>
+                            <i class="fa fa-angle-double-down" aria-hidden="true"></i>
                         </span>
                     </div>
                     <div class="post-types">
                         <fieldset>
-                            <?php foreach ($postTypes as $option) { ?>
-                                <div>
-                                    <label style="margin: 0 0 2px 0 !important;">
-                                        <input type="checkbox" name="sp_customPostTypes[]" value="<?php echo $option; ?>"
-                                            <?php echo (in_array($option, $defaultPostTypes)) ? 'checked="checked"' : ''; ?> />
-                                        <span><?php echo $option; ?></span>
-                                    </label>
+                            <?php foreach ([0, 1] as $count) { ?>
+                                <div class="expand-float-left">
+                                    <?php foreach ($postTypes as $option) { ?>
+                                        <?php if (($count % 2) == 0) { ?>
+                                            <div>
+                                                <label style="margin: 0 0 2px 0 !important;">
+                                                    <input type="checkbox" name="sp_customPostTypes[]" value="<?php echo $option; ?>"
+                                                        <?php echo (in_array($option, $defaultPostTypes)) ? 'checked="checked"' : ''; ?> />
+                                                    <span><?php echo $option; ?></span>
+                                                </label>
+                                            </div>
+                                        <?php } ?>
+                                        <?php $count++; ?>
+                                    <?php } ?>
                                 </div>
                             <?php } ?>
                         </fieldset>

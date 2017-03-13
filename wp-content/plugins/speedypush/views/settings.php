@@ -6,8 +6,8 @@ if ($_POST) {
     SpeedyAdmin::updateSettings($type);
     SpeedyAdmin::updateLoadStatus();
 
-    if ($type == 'sp_general' && isset($_POST['sp_customPostTypes'])) {
-        $posTypes = $_POST['sp_customPostTypes'];
+    if ($type == 'sp_general') {
+        $posTypes = isset($_POST['sp_customPostTypes']) ? $_POST['sp_customPostTypes'] : SpeedyPages::getDefaultPostTypes(true);
         SpeedyHelpers::addSetting('sp_customPostTypes', json_encode($posTypes));
     }
 
