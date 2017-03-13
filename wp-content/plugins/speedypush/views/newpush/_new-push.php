@@ -35,7 +35,7 @@ if (!empty($_GET['id'])) {
                 <div class="emoji">
                     <a id="emoji-list" class="button">
                         <?php _e('Emoji List'); ?>
-                        <i class="fa fa-caret-down" aria-hidden="true"></i>
+                        <i class="fa fa-angle-double-down" aria-hidden="true"></i>
                     </a>
                     <ul>
                         <?php foreach (SpeedyPages::getEmojiList() as $emoji) { ?>

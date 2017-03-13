@@ -174,13 +174,18 @@
 
 .speedy-post-types {
     cursor: pointer;
-    min-width: 90px;
-    margin-left: 5px;
+    padding: .2em 1.5em .3em !important;
+    margin-left: 7px;
 }
 
 .post-types {
     display: none;
-    margin-top: 5px;
+    margin-top: 7px;
+}
+
+.expand-float-left {
+    float: left;
+    margin-right: 30px;
 }
 
 .bulk-push-wr .right .pp {
@@ -676,7 +681,7 @@
 .emoji ul li {
     float: left;
     padding: 1px;
-    margin-right: 5px;
+    margin-right: 4px;
     font-size: 20px;
     cursor: pointer;
 }

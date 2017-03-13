@@ -193,12 +193,13 @@ if (!class_exists("SpeedyPages")) {
 
         /**
          * Get default post types
+         * @param bool $default
          * @return array
          */
-        public static function getDefaultPostTypes()
+        public static function getDefaultPostTypes($default = false)
         {
             $defaultTypes = array('post' => 'post', 'product' => 'product');
-            $postTypes = SpeedyHelpers::getSettingOptions('sp_customPostTypes');
+            $postTypes = ($default) ? $defaultTypes : SpeedyHelpers::getSettingOptions('sp_customPostTypes');
 
             return ($postTypes) ? $postTypes : $defaultTypes;
         }
