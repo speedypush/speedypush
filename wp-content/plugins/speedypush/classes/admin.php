@@ -750,6 +750,22 @@ if (!class_exists("SpeedyAdmin")) {
         }
 
         /**
+         * Update faulty pushes
+         * @return mixed
+         */
+        public static function updateFaultyPushes()
+        {
+            global $wpdb;
+            $updatedAt = date('Y-m-d H:i:s', strtotime('-15 minutes'));
+            $table = $wpdb->prefix . 'speedy_pushes';
+
+            $query = "UPDATE $table SET status = %d WHERE scheduled_at < %s AND status != %d";
+            $result = $wpdb->query($wpdb->prepare($query, '0', $updatedAt, '0'));
+
+            return $result;
+        }
+
+        /**
          * Get subscribers for sending push
          * @param null $type
          * @param int $limit
