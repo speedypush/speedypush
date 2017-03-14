@@ -162,7 +162,7 @@ $positionArray = array(
 
 <?php if ($registrationType == 3) { ?>
 
-    <div id="speedy-registration-notification" class="speedy-registration-notification registration-default-template-3"
+    <div id="speedy-registration-notification" class="speedy-registration-notification speedy-template registration-default-template-3"
          onclick="speedyAdmin.setDefaultPreviewPosition();">
         <div class="speedy-registration-notification-inner-container">
             <div class="speedy-registration-notification-image-container">
@@ -191,7 +191,7 @@ $positionArray = array(
 
 <?php } else { ?>
 
-    <div id="speedy-registration-notification" class="speedy-registration-notification registration-default-template-2"
+    <div id="speedy-registration-notification" class="speedy-registration-notification speedy-template registration-default-template-2"
          onclick="speedyAdmin.setDefaultPreviewPosition();">
         <div class="speedy-registration-notification-inner-container">
             <div class="speedy-registration-notification-image-container">

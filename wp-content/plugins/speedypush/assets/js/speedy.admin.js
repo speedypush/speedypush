@@ -35,6 +35,36 @@ var speedyAdmin = {
     addMinutes: function (date, minutes) {
         return new Date(date.getTime() + (minutes * 60000));
     },
+    setCustomRegistrationPosition: function () {
+        var elem = jQuery('.speedy-template');
+
+        if (elem.length > 0) {
+            var fTop = jQuery('#emoji-list').offset().top;
+            var fLimit = fTop + 200;
+
+            elem.css({'top': fTop});
+
+            jQuery(window).scroll(function() {
+                var eTop = elem.offset().top - jQuery(window).scrollTop();
+
+                if (eTop < 100 ) {
+                    var top = elem.css('top').replace(/\D+/g, '');
+                    if (top < fLimit) {
+                        var position = (parseInt(top) + (100 - eTop));
+                        elem.css({'top': position + 'px'});
+                    }
+                }
+
+                if (eTop > fTop ) {
+                    var top = elem.css('top').replace(/\D+/g, '');
+                    var position = (parseInt(top) - (eTop - fTop));
+                    if (position > fTop) {
+                        elem.css({'top': position + 'px'});
+                    }
+                }
+            });
+        }
+    },
     setCustomRegistration: function () {
         var inputs = jQuery('.custom-registration-settings input');
         jQuery.each(inputs, function (i, elem) {
@@ -65,6 +95,7 @@ var speedyAdmin = {
         var tempClass = 'registration-default-template-' + templateId;
         jQuery('#speedy-registration-notification').removeAttr('class')
             .addClass('speedy-registration-notification')
+            .addClass('speedy-template')
             .addClass(tempClass)
             .show();
     },
@@ -435,6 +466,8 @@ var speedyAdmin = {
             jQuery('#sp_registration_disallow').limit({limit: 20, result: jQuery('#sp_registration_disallow_limit')});
 
             jQuery(document).ready(function () {
+                
+                speedyAdmin.setCustomRegistrationPosition();
 
                 if (jQuery('#sp_registration_title').length > 0 && jQuery('#sp_registration_title').val().length > 1) {
                     jQuery('#sp_registration_allow').trigger('keyup');
@@ -461,6 +494,7 @@ var speedyAdmin = {
                 jQuery('#show-position').click(function () {
                     speedyAdmin.setRegistrationPreview();
                     jQuery('#speedy-registration-notification').removeAttr('class')
+                        .removeAttr('style')
                         .addClass('speedy-registration-notification')
                         .addClass(jQuery('#sp_registration_position option:selected').val())
                         .show();
@@ -469,6 +503,7 @@ var speedyAdmin = {
                 jQuery('#sp_registration_position').change(function () {
                     speedyAdmin.setRegistrationPreview();
                     jQuery('#speedy-registration-notification').removeAttr('class')
+                        .removeAttr('style')
                         .addClass('speedy-registration-notification')
                         .addClass(jQuery('#sp_registration_position option:selected').val())
                         .show();
