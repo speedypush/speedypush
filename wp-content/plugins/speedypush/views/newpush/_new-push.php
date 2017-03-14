@@ -20,11 +20,10 @@ if (!empty($_GET['id'])) {
         $push['previewTitle'] = $push['title'];
         $push['previewDesc'] = $push['description'];
         $push['previewUrl'] = $push['url'];
+        $push['image'] = $push['src'];
     }
 }
 
-// TODO: Emoji - http://tutorialzine.com/2014/12/you-dont-need-icons-here-are-100-unicode-symbols-that-you-can-use/
-// http://xahlee.info/comp/unicode_index.html
 ?>
 
 <form id="bulkPushForm" method="POST">

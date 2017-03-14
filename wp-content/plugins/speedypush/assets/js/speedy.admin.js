@@ -198,7 +198,9 @@ var speedyAdmin = {
                 length = jQuery('#bulkTitle').attr('maxlength');
                 jQuery('#bulkTitle').val(title.substring(0, length)).trigger('keyup');
                 jQuery('#bulkPushForm #image_preview').attr('src', image);
-                jQuery('#bulkPushForm #image').val(image);
+                if (typeof image != 'undefined') {
+                    jQuery('#bulkPushForm #image').val(image);
+                }
                 jQuery('.bulk-push-wr .right .pp img').attr('src', image);
             });
 

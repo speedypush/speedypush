@@ -40,7 +40,6 @@ if (!empty($_POST)) {
             $query = "INSERT INTO $table (title, description, url, image, send_type, ttl, scheduled_at, updated_at, created_at, ip, status)
                         VALUES 
                       (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)";
-        
             $insert = $wpdb->query(
                 $wpdb->prepare(
                     $query,

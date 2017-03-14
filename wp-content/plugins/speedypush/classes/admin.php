@@ -408,8 +408,8 @@ if (!class_exists("SpeedyAdmin")) {
                     $rawData = array(
                         'id' => $push->id,
                         'image' => ($push->image != '' ? '<img src="' . $push->image . '" />' : ''),
-                        'title' => $push->title,
-                        'description' => $push->description,
+                        'title' => stripslashes($push->title),
+                        'description' => stripslashes($push->description),
                         'url' => $push->url,
                         'date' => date('d M <br> H:i', strtotime($push->scheduled_at)),
                         'action' => ''
@@ -745,6 +745,22 @@ if (!class_exists("SpeedyAdmin")) {
 
             $query = "UPDATE $table SET status = %d, updated_at = %s WHERE id = %d LIMIT 1";
             $result = $wpdb->query($wpdb->prepare($query, $status, $updatedAt, $pushId));
+
+            return $result;
+        }
+
+        /**
+         * Update faulty pushes
+         * @return mixed
+         */
+        public static function updateFaultyPushes()
+        {
+            global $wpdb;
+            $updatedAt = date('Y-m-d H:i:s', strtotime('-15 minutes'));
+            $table = $wpdb->prefix . 'speedy_pushes';
+
+            $query = "UPDATE $table SET status = %d WHERE scheduled_at < %s AND status != %d";
+            $result = $wpdb->query($wpdb->prepare($query, '0', $updatedAt, '0'));
 
             return $result;
         }
