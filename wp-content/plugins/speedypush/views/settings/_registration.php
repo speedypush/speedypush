@@ -21,11 +21,11 @@ $positionArray = array(
 
 <div class="registration-templates">
     <ul class="nav nav-tabs">
-        <li class="<?php echo ($registrationType == 2) ? 'active' : ''; ?>">
-            <a href="admin.php?page=speedy-settings&tab=registration&template=2">Classic</a>
+        <li class="<?php echo ($template == 1) ? 'active' : ''; ?>">
+            <a href="admin.php?page=speedy-settings&tab=registration&template=1">Classic</a>
         </li>
-        <li class="<?php echo ($registrationType == 3) ? 'active' : ''; ?>">
-            <a href="admin.php?page=speedy-settings&tab=registration&template=3">Slim</a>
+        <li class="<?php echo ($template == 2) ? 'active' : ''; ?>">
+            <a href="admin.php?page=speedy-settings&tab=registration&template=2">Slim</a>
         </li>
     </ul>
 </div>
@@ -155,14 +155,14 @@ $positionArray = array(
         </table>
     </div>
 
-    <input type="hidden" name="sp_registrationType" value="<?php echo $registrationType; ?>" />
+    <input type="hidden" name="sp_template" value="<?php echo $template; ?>" />
     <input type="hidden" name="type" value="sp_registration" />
     <?php echo submit_button(); ?>
 </form>
 
-<?php if ($registrationType == 3) { ?>
+<?php if ($template == 2) { ?>
 
-    <div id="speedy-registration-notification" class="speedy-registration-notification registration-default-template-3"
+    <div id="speedy-registration-notification" class="speedy-registration-notification registration-default-template-2"
          onclick="speedyAdmin.setDefaultPreviewPosition();">
         <div class="speedy-registration-notification-inner-container">
             <div class="speedy-registration-notification-image-container">
@@ -191,7 +191,7 @@ $positionArray = array(
 
 <?php } else { ?>
 
-    <div id="speedy-registration-notification" class="speedy-registration-notification registration-default-template-2"
+    <div id="speedy-registration-notification" class="speedy-registration-notification registration-default-template-1"
          onclick="speedyAdmin.setDefaultPreviewPosition();">
         <div class="speedy-registration-notification-inner-container">
             <div class="speedy-registration-notification-image-container">

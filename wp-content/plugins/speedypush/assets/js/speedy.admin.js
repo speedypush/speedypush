@@ -61,7 +61,7 @@ var speedyAdmin = {
         });
     },
     setDefaultPreviewPosition: function () {
-        var templateId = jQuery("input[name=sp_registrationType]").val();
+        var templateId = jQuery("input[name=sp_template]").val();
         var tempClass = 'registration-default-template-' + templateId;
         jQuery('#speedy-registration-notification').removeAttr('class')
             .addClass('speedy-registration-notification')

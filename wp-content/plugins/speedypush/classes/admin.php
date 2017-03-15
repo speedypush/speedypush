@@ -178,10 +178,10 @@ if (!class_exists("SpeedyAdmin")) {
         public static function getScriptsAndStyles()
         {
             $spGeneral = SpeedyHelpers::getSettingOptions();
-            $type = SpeedyHelpers::getOption('sp_registrationType', $spGeneral);
-            $type = (isset($_GET['template'])) ? $_GET['template'] : $type;
+            $template = SpeedyHelpers::getOption('sp_template', $spGeneral);
+            $template = (isset($_GET['template'])) ? $_GET['template'] : $template;
             
-            wp_enqueue_style('speedy-css', SPEEDY_PLUGIN_URL . 'assets/css/speedy.template-' . $type . '.css', array(), SPEEDY_VERSION);
+            wp_enqueue_style('speedy-css', SPEEDY_PLUGIN_URL . 'assets/css/speedy.template-' . $template . '.css', array(), SPEEDY_VERSION);
             wp_enqueue_style('admin-css', SPEEDY_PLUGIN_URL . 'assets/css/speedy.admin.css', array(), SPEEDY_VERSION);
             wp_enqueue_style('colorpicker-css', SPEEDY_PLUGIN_URL . 'assets/library/colorpicker/css/colorpicker.css', array(), SPEEDY_VERSION);
             wp_enqueue_style('font-awesome-css', SPEEDY_PLUGIN_URL . 'assets/library/fontawesome/css/font-awesome.min.css', array(), SPEEDY_VERSION);

@@ -5,7 +5,7 @@ $registration = SpeedyHelpers::getSettingOptions('sp_registration');
 
 ?>
 
-<?php if (SpeedyHelpers::getOption('sp_registrationType', $spGeneral) == '3') { ?>
+<?php if (SpeedyHelpers::getOption('sp_template', $spGeneral) == '2') { ?>
 
     <div id="speedy-registration-notification"
          class="speedy-registration-notification <?php echo SpeedyHelpers::getOption('sp_registration_position', $registration); ?>">
