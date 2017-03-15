@@ -1155,7 +1155,7 @@ if (!class_exists("SpeedyAdmin")) {
             $query = "SELECT * FROM $settingsTable WHERE name = %s LIMIT 1";
             $version = $wpdb->query($wpdb->prepare($query, 'sp_version'));
 
-            if (!$version || $version->value != SPEEDY_VERSION) { // Version control
+            if (!$version) { // Version control
 
                 // Move settings (delete old settings and move speedy_settings table)
                 $settings = array();
@@ -1179,13 +1179,13 @@ if (!class_exists("SpeedyAdmin")) {
                         }
                     }
                 }
-                
-                // Update speedy load status
-                self::updateLoadStatus();
-
-                // Add lastest version
-                SpeedyHelpers::addSetting('sp_version', SPEEDY_VERSION);
             }
+            
+            // Update speedy load status
+            self::updateLoadStatus();
+
+            // Add lastest version
+            SpeedyHelpers::addSetting('sp_version', SPEEDY_VERSION);
         }
 
     }

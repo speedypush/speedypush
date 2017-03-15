@@ -9,11 +9,11 @@
     </div>
 
     <div class="tab-container">
-        <?php if (!$version) { ?>
+        <?php if (!$version || $version->value != SPEEDY_VERSION) { ?>
             <p>
                 <div class="bs-callout bs-callout-info speedy-extra-info">
                     <form method="POST">
-                        <span>Speedy Push Wordpress plugin new version alive. </span>
+                        <span>Speedy Push Wordpress plugin <?php _e(SPEEDY_VERSION); ?> version alive. </span>
                         <a href="admin.php?page=speedy-plugin&update=<?php _e(SPEEDY_VERSION); ?>">Update</a>
                         Speedy Push now.
                     </form>
