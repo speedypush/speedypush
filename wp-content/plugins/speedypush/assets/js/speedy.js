@@ -388,7 +388,7 @@ var speedy = {
             this.debugger("Service worker not supported.");
         }
     },
-    initialize: function (type) { /* Firstly initialize */
+    initialize: function () { /* Firstly initialize */
         
         if (typeof speedy_options != 'undefined') {
             
@@ -420,7 +420,7 @@ var speedy = {
                     this.initRegistration();
                 }
                 else if (isExpire) {
-                    if (opt.type >= 2) {
+                    if (opt.type == '2') {
                         this.initCustomRegistration();
                     }
                     else if (opt.type == '1') {

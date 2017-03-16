@@ -6,13 +6,13 @@
 
 .speedy-registration-notification {
     display: none;
-    width: 380px;
+    width: 410px;
     padding: 0;
     border: 1px solid #bababa;
     border-radius: 3px;
-    box-shadow: 0 4px 4px -2px #888;
-    background-color: #fbfbfb;
-    font-family: Arial, sans-serif;
+    box-shadow: 0 2px 2px -2px #2d2d2d;
+    background-color: #fff;
+    font-family: pt_sansregular,sans-serif;
     position: fixed;
     font-style: normal;
     font-stretch: normal;
@@ -26,47 +26,35 @@
 
 .speedy-registration-notification-inner-container {
     margin: 0;
-    padding: 0 20px 10px 20px;
+    padding: 5px;
 }
 
 .speedy-registration-notification-image-container {
     float: left;
-    margin: 13px 15px 0px 0px;
 }
 
 .speedy-registration-notification-image-container img {
-    width: 64px;
-    height: 64px;
+    width: 90px;
+    height: 90px;
 }
 
 .speedy-registration-notification-text-container {
-    position: relative !important;
-    padding: 10px 0 0 0 !important;
-    color: #000 !important;
-    text-align: left !important;
-    margin: 0 !important;
-    line-height: 1.4em !important;
+    width: 198px;
+    float: left;
+    padding: 5px 2px 5px 5px;
 }
 
 .speedy-registration-notification-title {
-    margin-bottom: 5px;
-    text-align: left;
     font-size: 14px;
     font-weight: bold;
-    line-height: 1.4em;
-    color: #000;
-    word-break: break-word;
-    overflow: hidden;
+    margin-bottom: 5px;
+    line-height: 1em;
 }
 
 .speedy-registration-notification-description {
     font-size: 12px;
-    line-height: 1.4em;
-    margin: 10px 0;
-    padding: 0;
-    text-align: left;
-    word-break: break-word;
-    overflow: hidden;
+    line-height: 16px;
+    font-weight: normal;
 }
 
 .speedy-brand-logo {
@@ -83,7 +71,8 @@
 }
 
 .speedy-registration-notification-button-container {
-    float: right !important;
+    float: right;
+    width: 106px;
 }
 
 .speedy-registration-notification-button {
@@ -92,27 +81,31 @@
     line-height: 18px;
     margin-left: 3px;
     padding: 5px;
+    background: #f9f9f9;
+    border: 1px solid #bababa;
     border-radius: 1px;
     display: inline-block;
-    font-size: 12px;
+    font-size: 14px;
     text-align: center;
     cursor: pointer;
     box-sizing: content-box;
-    overflow: hidden;
 }
 
 .speedy-registration-allow-button {
     background: #00C33D !important;
     color: #FFF !important;
-    border: 1px solid #059833;
+    border-color: #059833;
     font-weight: bold;
+    height: 50px;
+    margin-bottom: 5px;
+    line-height: 50px;
+    font-size: 16px;
 }
 
 .speedy-registration-disallow-button {
     background: #f9f9f9 !important;
     color: #000 !important;
-    border: 1px solid #bababa;
-    font-weight: normal;
+    font-size: 12px;
 }
 
 .speedy-registration-notification.topLeft {
@@ -177,7 +170,10 @@
 
 
 /* Should be end because overwrite speedy notification screen style on mobile devices */
-@media all and (max-width: 421px) {
+@media all and (max-width: 419px) {
+    .speedy-clear-both {
+        clear: both !important;
+    }
     .speedy-registration-notification {
         display: none;
         width: 100%;
@@ -188,8 +184,52 @@
         border-right: 0;
         border-top: 0;
     }
+    .speedy-registration-notification-text-container {
+        width: auto;
+        float: none;
+        position: relative !important;
+        padding: 10px 0 0 0 !important;
+        color: #000 !important;
+        text-align: left !important;
+        margin: 0 !important;
+        line-height: 1.4em !important;
+    }
+    .speedy-registration-notification-inner-container {
+        padding: 0 20px 10px 20px;
+    }
+    .speedy-registration-notification-image-container {
+        margin: 13px 15px 0px 0px;
+    }
+    .speedy-registration-notification-image-container img {
+        width: 64px;
+        height: 64px;
+    }
+    .speedy-registration-notification-title {
+        text-align: left;
+        font-weight: bold;
+        line-height: 1.4em;
+        color: #000;
+        word-break: break-word;
+        overflow: hidden;
+    }
+    .speedy-registration-notification-description {
+        font-size: 12px;
+        line-height: 1.4em;
+        margin: 10px 0;
+        padding: 0;
+        text-align: left;
+        word-break: break-word;
+        overflow: hidden;
+    }
+    .speedy-registration-notification-button-container {
+        width: auto;
+    }
     .speedy-registration-allow-button {
+        height: inherit;
+        margin-bottom: 5px;
+        line-height: 18px;
         font-size: 12px !important;
+        box-sizing: inherit;
     }
     .speedy-registration-disallow-button {
         font-size: 12px !important;

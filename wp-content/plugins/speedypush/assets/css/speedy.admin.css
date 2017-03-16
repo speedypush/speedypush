@@ -150,7 +150,7 @@
     width: 430px;
 }
 
-.registration-default-template-2 {
+.registration-default-template-1 {
     display: block !important;
     position: absolute;
     right: 40px;
@@ -158,7 +158,7 @@
     z-index: 1;
 }
 
-.registration-default-template-3 {
+.registration-default-template-2 {
     display: block !important;
     position: absolute;
     right: 40px;

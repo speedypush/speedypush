@@ -28,7 +28,7 @@ $defaultPostTypes = SpeedyPages::getDefaultPostTypes();
                         </label><br>
                         <label title="active">
                             <input type="radio" name="sp_registrationType"
-                                   value="<?php echo $type > 2 ? $type : 2 ?>" <?php echo $type >= 2 ? 'checked="checked"' : ''; ?> />
+                                   value="2" <?php echo SpeedyHelpers::getOption('sp_registrationType', $setting) == 2 ? 'checked="checked"' : ''; ?> />
                             <?php _e('Custom Registration'); ?>
                         </label><br>
                     </fieldset>
@@ -134,7 +134,7 @@ $defaultPostTypes = SpeedyPages::getDefaultPostTypes();
                     </fieldset>
                 </td>
             </tr>
-            <?php if (SpeedyHelpers::getOption('sp_registrationType', $setting) >= 2) { ?>
+            <?php if (SpeedyHelpers::getOption('sp_registrationType', $setting) == 2) { ?>
                 <tr>
                     <th scope="row">
                         <?php SpeedyPages::showInfo(__('Customer can show Custom Registration screen again after click Allow button.'), $setting); ?>
@@ -208,6 +208,7 @@ $defaultPostTypes = SpeedyPages::getDefaultPostTypes();
         </tbody>
     </table>
 
+    <input type="hidden" name="sp_template" value="<?php echo $template; ?>" />
     <input type="hidden" name="type" value="sp_general" />
     <?php echo submit_button(); ?>
 </form>

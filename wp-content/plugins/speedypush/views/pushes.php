@@ -6,5 +6,5 @@ $activeTab = (isset($_GET['tab']) && isset($arrayPages[$_GET['tab']]) ? $_GET['t
 $colorScheme = 'info';
 $page_title = __('Pushes');
 $page_link = 'speedy-pushes';
-$page_dir = 'campaigns';
+$page_dir = 'pushes';
 SpeedyAdmin::updateFaultyPushes();

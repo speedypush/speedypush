@@ -11,19 +11,19 @@ if ($_POST) {
         SpeedyHelpers::addSetting('sp_customPostTypes', json_encode($posTypes));
     }
 
-    if ($type != 'sp_general' && isset($_POST['sp_registrationType'])) {
+    if ($type == 'sp_registration' && isset($_POST['sp_template'])) {
         $setting = SpeedyHelpers::getSettingOptions();
-        $registrationType = ($_POST['sp_registrationType'] > 2) ? $_POST['sp_registrationType'] : 2;
-        $setting['sp_registrationType'] = $registrationType;
+        $setting['sp_template'] = $_POST['sp_template'];
         SpeedyHelpers::addSetting('sp_general', json_encode($setting));
     }
 }
 
-$setting = SpeedyHelpers::getSettingOptions();
+$setting = SpeedyHelpers::getSettingOptions('sp_general', true);
 $registrationType = SpeedyHelpers::getOption('sp_registrationType', $setting);
-$registrationType = ($registrationType > 1 && isset($_GET['template'])) ? $_GET['template'] : $registrationType;
+$template = SpeedyHelpers::getOption('sp_template', $setting);
+$template = (isset($_GET['template'])) ? $_GET['template'] : $template;
 
-if ($setting && $registrationType >= 2) {
+if ($setting && $registrationType == 2) {
     $arrayPages = ['general' => 'General', 'registration' => 'Custom Registration', 'firebase' => 'Firebase'];
     $arrayIcons = ['general' => 'fa fa-cog', 'registration' => 'fa fa-magic', 'firebase' => 'fa-cloud'];
 } else {
