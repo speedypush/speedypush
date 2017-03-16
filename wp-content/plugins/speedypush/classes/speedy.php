@@ -454,7 +454,7 @@ if (!class_exists('Speedy')) {
 
             wp_register_script('speedy-js', SPEEDY_PLUGIN_URL . 'assets/js/speedy.js', array('jquery'), SPEEDY_VERSION, true);
             
-            if ($type > 1 && !$isPanel) {
+            if ($type == 2 && !$isPanel) {
                 wp_enqueue_style('speedy-css', SPEEDY_PLUGIN_URL . 'assets/css/speedy.template-' . $template . '.css', array(), SPEEDY_VERSION);
                 wp_enqueue_style('custom-registration-css', SPEEDY_PLUGIN_URL . 'assets/css/speedy.custom.registration.css', array(), (SPEEDY_VERSION . rand(999, 9999)));
             }
