@@ -11,19 +11,19 @@ if ($_POST) {
         SpeedyHelpers::addSetting('sp_customPostTypes', json_encode($posTypes));
     }
 
-    if (isset($_POST['sp_template'])) {
+    if ($type == 'sp_registration' && isset($_POST['sp_template'])) {
         $setting = SpeedyHelpers::getSettingOptions();
         $setting['sp_template'] = $_POST['sp_template'];
         SpeedyHelpers::addSetting('sp_general', json_encode($setting));
     }
 }
 
-$setting = SpeedyHelpers::getSettingOptions();
+$setting = SpeedyHelpers::getSettingOptions('sp_general', true);
 $registrationType = SpeedyHelpers::getOption('sp_registrationType', $setting);
 $template = SpeedyHelpers::getOption('sp_template', $setting);
 $template = (isset($_GET['template'])) ? $_GET['template'] : $template;
 
-if ($setting && $registrationType >= 2) {
+if ($setting && $registrationType == 2) {
     $arrayPages = ['general' => 'General', 'registration' => 'Custom Registration', 'firebase' => 'Firebase'];
     $arrayIcons = ['general' => 'fa fa-cog', 'registration' => 'fa fa-magic', 'firebase' => 'fa-cloud'];
 } else {
