@@ -845,6 +845,7 @@ if (!class_exists("SpeedyAdmin")) {
                 echo $message;
                 wp_die();
             } else {
+                self::updateVersion();
                 self::createCustomCssFile();
                 self::createSwFile();
                 self::createManifestJsonFile();

@@ -1,6 +1,6 @@
 var speedy = {
     options: {},
-    stats: {isSend: false, subsId: 0, orderId: null, spend: null, logs: {}},
+    stats: {isSend: false, subsId: 0, spend: 0, orderId: null, logs: {}},
     debugger: function (method, data) {
 
         if (this.options.debug == '1') {
@@ -70,6 +70,7 @@ var speedy = {
             while (c.charAt(0) == ' ') c = c.substring(1);
             if (c.indexOf(cName) == 0) return c.substring(cName.length, c.length);
         }
+
         return false;
     },
     sender: function (data) {
@@ -156,8 +157,8 @@ var speedy = {
 
             if (pushId && pushId > 0) {
 
-                this.stats.spend = this.getCookie('speedy_spend');
-                this.setCookie('speedy_spend', speedy.options.spend);
+                var spend = this.getCookie('speedy_spend');
+                this.stats.spend = (spend) ? parseInt(spend) : Math.floor(new Date().getTime() / 1000);
 
                 var log = this.getCookie('speedy_pushId_' + pushId);
 
@@ -181,6 +182,9 @@ var speedy = {
 
             if (isSend && this.stats.subsId) {
                 this.stats.isSend = true;
+                var spend = Math.floor(new Date().getTime() / 1000);
+                this.setCookie('speedy_spend', spend);
+                this.stats.spend = spend - this.stats.spend;
                 this.sender({action: 'saveStats', stats: encodeURIComponent(JSON.stringify(this.stats))});
             }
         }

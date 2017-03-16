@@ -195,7 +195,7 @@ if (!class_exists('Speedy')) {
             if ($stats) {
 
                 $stats = json_decode(rawurldecode($stats));
-                $spend = (isset($stats->spend) && $stats->spend > 0) ? (time() - $stats->spend) : 0;
+                $spend = (isset($stats->spend)) ? (($stats->spend > 360) ? 360 : $stats->spend) : 0;
                 $orderId = (isset($stats->orderId) && $stats->orderId > 0) ? $stats->orderId : null;
 
                 if ($stats->subsId > 0) {
@@ -472,8 +472,7 @@ if (!class_exists('Speedy')) {
                 'overlayTime' => SpeedyHelpers::getOption('sp_overlayTime', $spGeneral),
                 'gaEvent' => SpeedyHelpers::getOption('sp_gaEvent', $spGeneral),
                 'allowTime' => SpeedyHelpers::getOption('sp_registrationAllowTime', $spGeneral),
-                'disallowTime' => SpeedyHelpers::getOption('sp_registrationDisallowTime', $spGeneral),
-                'spend' => time()
+                'disallowTime' => SpeedyHelpers::getOption('sp_registrationDisallowTime', $spGeneral)
             );
 
             wp_localize_script('speedy-js', 'speedy_options', $options);
