@@ -44,6 +44,7 @@
                 <li>Google Chrome desktop & mobile support.</li>
                 <li>Push notification testing before sending to subscribers.</li>
                 <li>Custom post types support.</li>
+                <li>Control panel access level (administrator, editor or author).</li>
                 <li>Send notification with lovely emojies.</li>
                 <li>Slim registration template.</li>
                 <li>Registration template customizations (color, border, size etc.)</li>
@@ -74,8 +75,9 @@
             <h4>Changelog</h4>
             <ul>
                 <li>
-                    <div>21/03/2017 - v1.5.0</div>
+                    <div>21/03/2017 - v1.6.0</div>
                     <div>+ Custom post types support</div>
+                    <div>+ Control panel access level</div>
                     <div>+ Send notification with lovely emojies</div>
                     <div>+ Slim registration template</div>
                     <div>+ Registration template customizations (color, border, size etc.)</div>

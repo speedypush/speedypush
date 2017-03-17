@@ -44,7 +44,8 @@ $speedy['sp_general'] = array(
     'sp_isLoad' => 0,
     'sp_pushSendingType' => 0,
     'sp_registrationAllowTime' => 365,
-    'sp_registrationDisallowTime' => 2
+    'sp_registrationDisallowTime' => 2,
+    'sp_accessLevel' => 'manage_options'
 );
 
 // registration settings
