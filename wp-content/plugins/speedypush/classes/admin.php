@@ -212,15 +212,17 @@ if (!class_exists("SpeedyAdmin")) {
         public static function speedyPluginMenu()
         {
             global $menu;
+            $spGeneral = SpeedyHelpers::getSettingOptions();
+            $access = SpeedyHelpers::getOption('sp_accessLevel', $spGeneral);
 
             $menu['45.1'] = array('', 'read', 'separator-speedy', '', 'wp-menu-separator');
 
-            add_menu_page('Speedy', 'Speedy', 'manage_options', 'speedy-plugin', array('SpeedyAdmin', 'pageWelcome'), 'dashicons-image-rotate', '45.2');
-            add_submenu_page('speedy-plugin', 'New Push', 'New Push', 'manage_options', 'speedy-new', array('SpeedyAdmin', 'pageNewPush'));
-            add_submenu_page('speedy-plugin', 'Pushes', 'Pushes', 'manage_options', 'speedy-pushes', array('SpeedyAdmin', 'pagePushes'));
-            add_submenu_page('speedy-plugin', 'Statistics', 'Statistics', 'manage_options', 'speedy-statistics', array('SpeedyAdmin', 'pageStatistics'));
-            add_submenu_page('speedy-plugin', 'Subscribers', 'Subscribers', 'manage_options', 'speedy-subscribers', array('SpeedyAdmin', 'pageSubscribers'));
-            add_submenu_page('speedy-plugin', 'Settings', 'Settings', 'manage_options', 'speedy-settings', array('SpeedyAdmin', 'pageSettings'));
+            add_menu_page('Speedy', 'Speedy', $access, 'speedy-plugin', array('SpeedyAdmin', 'pageWelcome'), 'dashicons-image-rotate', '45.2');
+            add_submenu_page('speedy-plugin', 'New Push', 'New Push', $access, 'speedy-new', array('SpeedyAdmin', 'pageNewPush'));
+            add_submenu_page('speedy-plugin', 'Pushes', 'Pushes', $access, 'speedy-pushes', array('SpeedyAdmin', 'pagePushes'));
+            add_submenu_page('speedy-plugin', 'Statistics', 'Statistics', $access, 'speedy-statistics', array('SpeedyAdmin', 'pageStatistics'));
+            add_submenu_page('speedy-plugin', 'Subscribers', 'Subscribers', $access, 'speedy-subscribers', array('SpeedyAdmin', 'pageSubscribers'));
+            add_submenu_page('speedy-plugin', 'Settings', 'Settings', $access, 'speedy-settings', array('SpeedyAdmin', 'pageSettings'));
         }
 
         /**

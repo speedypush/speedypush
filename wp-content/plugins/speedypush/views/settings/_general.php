@@ -18,17 +18,17 @@ $defaultPostTypes = SpeedyPages::getDefaultPostTypes();
                     <fieldset>
                         <label title="active">
                             <input type="radio" name="sp_registrationType"
-                                   value="0" <?php echo SpeedyHelpers::getOption('sp_registrationType', $setting) == 0 ? 'checked="checked"' : ''; ?> />
+                                   value="0" <?php echo SpeedyHelpers::getOption('sp_registrationType', $setting) == 0 ? 'checked' : ''; ?> />
                             <?php _e('Disabled (Off)'); ?>
                         </label><br>
                         <label title="active">
                             <input type="radio" name="sp_registrationType"
-                                   value="1" <?php echo SpeedyHelpers::getOption('sp_registrationType', $setting) == 1 ? 'checked="checked"' : ''; ?> />
+                                   value="1" <?php echo SpeedyHelpers::getOption('sp_registrationType', $setting) == 1 ? 'checked' : ''; ?> />
                             <?php _e('Native Registration'); ?>
                         </label><br>
                         <label title="active">
                             <input type="radio" name="sp_registrationType"
-                                   value="2" <?php echo SpeedyHelpers::getOption('sp_registrationType', $setting) == 2 ? 'checked="checked"' : ''; ?> />
+                                   value="2" <?php echo SpeedyHelpers::getOption('sp_registrationType', $setting) == 2 ? 'checked' : ''; ?> />
                             <?php _e('Custom Registration'); ?>
                         </label><br>
                     </fieldset>
@@ -43,12 +43,12 @@ $defaultPostTypes = SpeedyPages::getDefaultPostTypes();
                     <fieldset>
                         <label title="passive">
                             <input type="radio" name="sp_overlay"
-                                   value="0" <?php echo SpeedyHelpers::getOption('sp_overlay', $setting) == 0 ? 'checked="checked"' : ''; ?> />
+                                   value="0" <?php echo SpeedyHelpers::getOption('sp_overlay', $setting) == 0 ? 'checked' : ''; ?> />
                             <?php _e('Disabled (Off)'); ?>
                         </label><br>
                         <label title="active">
                             <input type="radio" name="sp_overlay"
-                                   value="1" <?php echo SpeedyHelpers::getOption('sp_overlay', $setting) == 1 ? 'checked="checked"' : ''; ?> />
+                                   value="1" <?php echo SpeedyHelpers::getOption('sp_overlay', $setting) == 1 ? 'checked' : ''; ?> />
                             <?php _e('Show'); ?>
                         </label><br>
                     </fieldset>
@@ -63,12 +63,12 @@ $defaultPostTypes = SpeedyPages::getDefaultPostTypes();
                     <fieldset>
                         <label title="passive">
                             <input type="radio" name="sp_helpMessages"
-                                   value="0" <?php echo SpeedyHelpers::getOption('sp_helpMessages', $setting) == 0 ? 'checked="checked"' : ''; ?> />
+                                   value="0" <?php echo SpeedyHelpers::getOption('sp_helpMessages', $setting) == 0 ? 'checked' : ''; ?> />
                             <?php _e('Disabled (Off)'); ?>
                         </label><br>
                         <label title="active">
                             <input type="radio" name="sp_helpMessages"
-                                   value="1" <?php echo SpeedyHelpers::getOption('sp_helpMessages', $setting) == 1 ? 'checked="checked"' : ''; ?> />
+                                   value="1" <?php echo SpeedyHelpers::getOption('sp_helpMessages', $setting) == 1 ? 'checked' : ''; ?> />
                             <?php _e('Show'); ?>
                         </label><br>
                     </fieldset>
@@ -83,12 +83,12 @@ $defaultPostTypes = SpeedyPages::getDefaultPostTypes();
                     <fieldset>
                         <label title="passive">
                             <input type="radio" name="sp_gaEvent"
-                                   value="0" <?php echo SpeedyHelpers::getOption('sp_gaEvent', $setting) == 0 ? 'checked="checked"' : ''; ?> />
+                                   value="0" <?php echo SpeedyHelpers::getOption('sp_gaEvent', $setting) == 0 ? 'checked' : ''; ?> />
                             <?php _e('Disabled (Off)'); ?>
                         </label><br>
                         <label title="active">
                             <input type="radio" name="sp_gaEvent"
-                                   value="1" <?php echo SpeedyHelpers::getOption('sp_gaEvent', $setting) == 1 ? 'checked="checked"' : ''; ?> />
+                                   value="1" <?php echo SpeedyHelpers::getOption('sp_gaEvent', $setting) == 1 ? 'checked' : ''; ?> />
                             <?php _e('Send'); ?>
                         </label><br>
                     </fieldset>
@@ -103,12 +103,12 @@ $defaultPostTypes = SpeedyPages::getDefaultPostTypes();
                     <fieldset>
                         <label title="passive">
                             <input type="radio" name="sp_debugMode"
-                                   value="0" <?php echo SpeedyHelpers::getOption('sp_debugMode', $setting) == 0 ? 'checked="checked"' : ''; ?> />
+                                   value="0" <?php echo SpeedyHelpers::getOption('sp_debugMode', $setting) == 0 ? 'checked' : ''; ?> />
                             <?php _e('Disabled (Off)'); ?>
                         </label><br>
                         <label title="active">
                             <input type="radio" name="sp_debugMode"
-                                   value="1" <?php echo SpeedyHelpers::getOption('sp_debugMode', $setting) == 1 ? 'checked="checked"' : ''; ?> />
+                                   value="1" <?php echo SpeedyHelpers::getOption('sp_debugMode', $setting) == 1 ? 'checked' : ''; ?> />
                             <?php _e('Active'); ?>
                         </label><br>
                     </fieldset>
@@ -123,12 +123,12 @@ $defaultPostTypes = SpeedyPages::getDefaultPostTypes();
                     <fieldset>
                         <label title="active">
                             <input type="radio" name="sp_pushSendingType"
-                                   value="0" <?php echo SpeedyHelpers::getOption('sp_pushSendingType', $setting) == 0 ? 'checked="checked"' : ''; ?> />
+                                   value="0" <?php echo SpeedyHelpers::getOption('sp_pushSendingType', $setting) == 0 ? 'checked' : ''; ?> />
                             <?php _e('Simple Method'); ?>
                         </label><br>
                         <label title="active">
                             <input type="radio" name="sp_pushSendingType"
-                                   value="1" <?php echo SpeedyHelpers::getOption('sp_pushSendingType', $setting) == 1 ? 'checked="checked"' : ''; ?> />
+                                   value="1" <?php echo SpeedyHelpers::getOption('sp_pushSendingType', $setting) == 1 ? 'checked' : ''; ?> />
                             <?php _e('Payload'); ?>
                         </label><br>
                     </fieldset>
@@ -170,7 +170,24 @@ $defaultPostTypes = SpeedyPages::getDefaultPostTypes();
             <?php } ?>
             <tr>
                 <th scope="row">
-                    <?php SpeedyPages::showInfo(__('Select Custom Post Types to show content on existing posts list.'), $setting); ?>
+                    <?php SpeedyPages::showInfo(__('Select control panel minimum access level.'), $setting); ?>
+                    <?php _e('Access Level'); ?>
+                </th>
+                <td>
+                    <fieldset>
+                        <label title="active">
+                            <select name="sp_accessLevel">
+                                <option value="manage_options" <?php echo SpeedyHelpers::getOption('sp_accessLevel', $setting) == 'manage_options' ? 'selected' : ''; ?>>Administrator</option>
+                                <option value="publish_pages" <?php echo SpeedyHelpers::getOption('sp_accessLevel', $setting) == 'publish_pages' ? 'selected' : ''; ?>>Editor</option>
+                                <option value="publish_posts" <?php echo SpeedyHelpers::getOption('sp_accessLevel', $setting) == 'publish_posts' ? 'selected' : ''; ?>>Author</option>
+                            </select>
+                        </label>
+                    </fieldset>
+                </td>
+            </tr>
+            <tr>
+                <th scope="row">
+                    <?php SpeedyPages::showInfo(__('Select custom post types to show content on existing posts list.'), $setting); ?>
                     <?php _e('Custom Post Types'); ?>
                 </th>
                 <td>
@@ -192,7 +209,7 @@ $defaultPostTypes = SpeedyPages::getDefaultPostTypes();
                                             <div>
                                                 <label style="margin: 0 0 2px 0 !important;">
                                                     <input type="checkbox" name="sp_customPostTypes[]" value="<?php echo $option; ?>"
-                                                        <?php echo (in_array($option, $defaultPostTypes)) ? 'checked="checked"' : ''; ?> />
+                                                        <?php echo (in_array($option, $defaultPostTypes)) ? 'checked' : ''; ?> />
                                                     <span><?php echo $option; ?></span>
                                                 </label>
                                             </div>
