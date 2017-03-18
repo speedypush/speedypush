@@ -156,6 +156,54 @@
     margin-left: 0;
 }
 
+.speedy-registration-notification.topLeftScroll {
+    top: 5px;
+    right: auto;
+    bottom: auto;
+    left: -500px;
+    margin-left: 0;
+}
+
+.speedy-registration-notification.topCenterScroll {
+    top: -200px;
+    right: auto;
+    bottom: auto;
+    left: 50%;
+    margin-left: -185px;
+}
+
+.speedy-registration-notification.topRightScroll {
+    top: 5px;
+    right: -500px;
+    bottom: auto;
+    left: auto;
+    margin-left: 0;
+}
+
+.speedy-registration-notification.bottomRightScroll {
+    top: auto;
+    right: -500px;
+    bottom: 10px;
+    left: auto;
+    margin-left: 0;
+}
+
+.speedy-registration-notification.bottomCenterScroll {
+    top: auto;
+    right: auto;
+    bottom: -200px;
+    left: 50%;
+    margin-left: -185px;
+}
+
+.speedy-registration-notification.bottomLeftScroll {
+    top: auto;
+    right: auto;
+    bottom: 10px;
+    left: -500px;
+    margin-left: 0;
+}
+
 #speedy-overlay {
     position: fixed;
     width: 100%;

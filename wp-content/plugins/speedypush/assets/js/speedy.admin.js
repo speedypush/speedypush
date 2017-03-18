@@ -480,7 +480,7 @@ var speedyAdmin = {
                     speedyAdmin.setRegistrationPreview();
                 });
 
-                jQuery('#advance-settings').click(function () {
+                jQuery('#window-settings').click(function () {
                     jQuery(".custom-registration-settings").toggle();
                 });
 
@@ -511,7 +511,15 @@ var speedyAdmin = {
                 jQuery(document).on('click', '.speedy-post-types', function () {
                     jQuery('.post-types').slideToggle();
                 });
-                
+
+                jQuery("input[name=sp_isScroll]").click(function () {
+                    if (jQuery(this).attr('checked')) {
+                        jQuery(".input-scroll").slideDown();
+                    } else {
+                        jQuery(".input-scroll").slideUp();
+                    }
+                });
+
                 speedyAdmin.setEmoji();
 
             });

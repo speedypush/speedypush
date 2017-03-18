@@ -467,6 +467,8 @@ if (!class_exists('Speedy')) {
                 'isPanel' => $isPanel,
                 'type' => $type,
                 'isLoad' => SpeedyHelpers::getOption('sp_isLoad', $spGeneral),
+                'isScroll' => SpeedyHelpers::getOption('sp_isScroll', $spGeneral),
+                'scroll' => SpeedyHelpers::getOption('sp_scroll', $spGeneral),
                 'debug' => SpeedyHelpers::getOption('sp_debugMode', $spGeneral),
                 'overlay' => SpeedyHelpers::getOption('sp_overlay', $spGeneral),
                 'overlayTime' => SpeedyHelpers::getOption('sp_overlayTime', $spGeneral),

@@ -11,9 +11,11 @@ if ($_POST) {
         SpeedyHelpers::addSetting('sp_customPostTypes', json_encode($posTypes));
     }
 
-    if ($type == 'sp_registration' && isset($_POST['sp_template'])) {
+    if ($type == 'sp_registration') {
         $setting = SpeedyHelpers::getSettingOptions();
-        $setting['sp_template'] = $_POST['sp_template'];
+        $setting['sp_template'] = isset($_POST['sp_template']) ? $_POST['sp_template'] : 1;
+        $setting['sp_isScroll'] = isset($_POST['sp_isScroll']) ? $_POST['sp_isScroll'] : 0;
+        $setting['sp_scroll'] = isset($_POST['sp_scroll']) ? $_POST['sp_scroll'] : 75;
         SpeedyHelpers::addSetting('sp_general', json_encode($setting));
     }
 }
