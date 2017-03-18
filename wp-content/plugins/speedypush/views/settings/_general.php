@@ -224,8 +224,9 @@ $defaultPostTypes = SpeedyPages::getDefaultPostTypes();
             </tr>
         </tbody>
     </table>
-
     <input type="hidden" name="sp_template" value="<?php echo $template; ?>" />
+    <input type="hidden" name="sp_isScroll" value="<?php echo SpeedyHelpers::getOption('sp_isScroll', $setting); ?>" />
+    <input type="hidden" name="sp_scroll" value="<?php echo SpeedyHelpers::getOption('sp_scroll', $setting); ?>" />
     <input type="hidden" name="type" value="sp_general" />
     <?php echo submit_button(); ?>
 </form>

@@ -6,11 +6,13 @@ $registration = SpeedyHelpers::getSettingOptions('sp_registration');
 ?>
 
 <?php if (SpeedyHelpers::getOption('sp_registrationType', $spGeneral) == '2') { ?>
-    
+
+    <?php $position = SpeedyHelpers::getOption('sp_registration_position', $registration); ?>
+    <?php if (SpeedyHelpers::getOption('sp_isScroll', $spGeneral) == '1') { $position .= 'Scroll'; } ?>
     <?php if (SpeedyHelpers::getOption('sp_template', $spGeneral) == '2') { ?>
     
         <div id="speedy-registration-notification"
-             class="speedy-registration-notification <?php echo SpeedyHelpers::getOption('sp_registration_position', $registration); ?>">
+             class="speedy-registration-notification <?php echo $position; ?>">
             <div class="speedy-registration-notification-inner-container">
                 <div class="speedy-registration-notification-image-container">
                     <img src="<?php echo SpeedyHelpers::getOption('sp_registration_image_url', $registration); ?>"
@@ -41,7 +43,7 @@ $registration = SpeedyHelpers::getSettingOptions('sp_registration');
     <?php } else { ?>
         
         <div id="speedy-registration-notification"
-             class="speedy-registration-notification <?php echo SpeedyHelpers::getOption('sp_registration_position', $registration); ?>">
+             class="speedy-registration-notification <?php echo $position; ?>">
             <div class="speedy-registration-notification-inner-container">
                 <div class="speedy-registration-notification-image-container">
                     <img src="<?php echo SpeedyHelpers::getOption('sp_registration_image_url', $registration); ?>"

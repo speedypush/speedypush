@@ -58,6 +58,13 @@ $positionArray = array(
                     <button type="button" id="speedy-media-button" class="button add_media" data-editor="content">
                         <span class="wp-media-buttons-icon"></span> <?php _e('Add Logo'); ?>
                     </button>
+                    <div class="custom-registration-scroll">
+                        <label title="active" class="label registration-scroll-label">
+                            <input type="checkbox" name="sp_isScroll" value="1" class="registration-scroll-checkbox"
+                                <?php echo SpeedyHelpers::getOption('sp_isScroll', $setting) == '1' ? 'checked' : ''; ?> />
+                            <span><?php _e('Page Scroll'); ?></span>
+                        </label>
+                    </div>
                 </div>
                 
                 <div class="rightSide">
@@ -85,10 +92,14 @@ $positionArray = array(
                                value="<?php echo SpeedyHelpers::getOption('sp_registration_disallow', $registration, $type); ?>" required/>
                         <span id="sp_registration_disallow_limit" class="limit"></span>
                     </div>
+                    <div class="input-box input-scroll <?php echo SpeedyHelpers::getOption('sp_isScroll', $setting) != '1' ? 'noShow' : ''; ?>">
+                        <div class="label"><?php _e('Page Scroll Rate'); ?></div>
+                        <input id="sp_scroll" type="number" name="sp_scroll" placeholder="75" min="25" max="99" class="large title"
+                               value="<?php echo SpeedyHelpers::getOption('sp_scroll', $setting); ?>" required/>
+                    </div>
                     <div class="input-box">
                         <fieldset>
                             <div class="label"><?php _e('Window Position'); ?></div>
-                            <legend class="screen-reader-text"><span><?php _e('Default'); ?></span></legend>
                             <select id="sp_registration_position" name="sp_registration_position">
                                 <?php
                                 foreach ($positionArray as $position => $text) {
@@ -104,8 +115,8 @@ $positionArray = array(
                                 <i class="fa fa-eye" aria-hidden="true"></i>
                                 <?php _e('Show Preview'); ?>
                             </a>
-                            <a id="advance-settings" class="button">
-                                <?php _e('Advance Settings'); ?>
+                            <a id="window-settings" class="button">
+                                <?php _e('Window Settings'); ?>
                                 <i class="fa fa-angle-double-down" aria-hidden="true"></i>
                             </a>
                         </fieldset>
