@@ -4,6 +4,11 @@ if ($_POST) {
     SpeedyPages::createCustomRegistrationCss();
 }
 
+SpeedyAdmin::addMessage(__("Are you sure?"), 'noShow notice-title');
+SpeedyAdmin::addMessage(__("You will not be able to recover!"), 'noShow notice-text');
+SpeedyAdmin::addMessage(__("Yes, clear cookies!"), 'noShow notice-confirm');
+SpeedyAdmin::addMessage(__("No, do nothing."), 'noShow notice-cancel');
+
 $type = 'sp_registration';
 $registration = SpeedyHelpers::getSettingOptions($type, true);
 $customCss = SpeedyPages::getCustomRegistrationCss();
@@ -59,7 +64,7 @@ $positionArray = array(
                         <span class="wp-media-buttons-icon"></span> <?php _e('Add Logo'); ?>
                     </button>
                     <div class="custom-registration-scroll">
-                        <label title="active" class="label registration-scroll-label">
+                        <label title="<?php _e('Page scrolling feature can be tested on site (not control panel).'); ?>" class="label registration-scroll-label">
                             <input type="checkbox" name="sp_isScroll" value="1" class="registration-scroll-checkbox"
                                 <?php echo SpeedyHelpers::getOption('sp_isScroll', $setting) == '1' ? 'checked' : ''; ?> />
                             <span><?php _e('Page Scroll'); ?></span>
@@ -169,6 +174,10 @@ $positionArray = array(
     <input type="hidden" name="sp_template" value="<?php echo $template; ?>" />
     <input type="hidden" name="type" value="sp_registration" />
     <?php echo submit_button(); ?>
+    <?php if (isset($_COOKIE['speedy_subsId'])) { ?>
+        <input type="button" id="clearCookies" class="button button-warning" value="Clear Cookies"
+            title="<?php _e('Custom Registration window shown again for testing on site.'); ?>" />
+    <?php } ?>
 </form>
 
 <?php if ($template == 2) { ?>

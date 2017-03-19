@@ -27,7 +27,7 @@ if (!class_exists("SpeedyAdmin")) {
             
             if (SpeedyHelpers::isPluginPage()) {
                 add_action('admin_head', array('SpeedyAdmin', 'addHeader'));
-                add_action('wp_print_scripts', array('SpeedyAdmin', 'getScriptsAndStyles'));
+                add_action('admin_init', array('SpeedyAdmin', 'getScriptsAndStyles'));
             }
 
             if (!SpeedyHelpers::checkManifestJsonFile()) {
@@ -360,7 +360,7 @@ if (!class_exists("SpeedyAdmin")) {
                         'title' => SpeedyPages::stringLimiter($post->post_title, $speedy['limit']['title'], '...'),
                         'description' => SpeedyPages::stringLimiter($post->post_content, $speedy['limit']['content'], '...'),
                         'url' => get_permalink($post),
-                        'date' => date('d M <br> H:i', strtotime($post->post_date)),
+                        'date' => date('d M H:i', strtotime($post->post_date)),
                         'action' => '<button class="button create-push page-title-action">' . __('Create Push') . '</button>'
                     );
                 }
@@ -413,7 +413,7 @@ if (!class_exists("SpeedyAdmin")) {
                         'title' => stripslashes($push->title),
                         'description' => stripslashes($push->description),
                         'url' => $push->url,
-                        'date' => date('d M <br> H:i', strtotime($push->scheduled_at)),
+                        'date' => date('d M H:i', strtotime($push->scheduled_at)),
                         'action' => ''
                     );
 
@@ -476,7 +476,7 @@ if (!class_exists("SpeedyAdmin")) {
                         'subscription_id' => SpeedyPages::stringLimiter($subscription->subscription_id, $speedy['limit']['subscription'], '...'),
                         'auth_id' => $subscription->auth_id,
                         'p256dh' => SpeedyPages::stringLimiter($subscription->p256dh, $speedy['limit']['p256dh'], '...'),
-                        'date' => date('d M <br> H:i', strtotime($subscription->created_at)),
+                        'date' => date('d M H:i', strtotime($subscription->created_at)),
                         'action' => '<a href="' . $url . $subscription->id . '" class="button">' . $btn . '</a>'
                     );
                 }
@@ -508,7 +508,7 @@ if (!class_exists("SpeedyAdmin")) {
             $result['recordsTotal'] = (!$search) ? $result['recordsFiltered'] :
                 $wpdb->get_var("SELECT COUNT(id) FROM $tablePushes");
 
-            $query = "SELECT id, title FROM $tablePushes" .
+            $query = "SELECT id, title, scheduled_at FROM $tablePushes" .
                 ($search ? " WHERE (title LIKE '%$search%')" : '') .
                 " ORDER BY id $order LIMIT $start, $limit";
             $pushes = $wpdb->get_results($query);
@@ -547,7 +547,7 @@ if (!class_exists("SpeedyAdmin")) {
                     $stats = self::setStatisticData($data);
                     $data = '';
 
-                    foreach ($stats['statTypes'] as $statType => $vals) {
+                    foreach ($stats['statTypes'] as $statType => $value) {
                         $opt = $stats['chartOptions'][$statType];
                         $opt['data'] = $stats['logs'][$statType];
                         $data .= json_encode($opt) . ',';
@@ -555,7 +555,8 @@ if (!class_exists("SpeedyAdmin")) {
 
                     $result['data'][] = array(
                         'id' => $push->id,
-                        'title' => $push->title,
+                        'title' => stripslashes($push->title) .
+                            sprintf('<div><span class="stat-time">(%s)</span></div>', date('d M H:i', strtotime($push->scheduled_at))),
                         'Impression' => ($stats['dates']) ? $stats['total']['Impression'] : 0,
                         'Click' => ($stats['dates']) ? $stats['total']['Click'] : 0,
                         'Engage' => ($stats['dates']) ? $stats['total']['Engage'] : 0,
