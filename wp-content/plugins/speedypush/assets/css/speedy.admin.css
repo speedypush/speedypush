@@ -559,6 +559,21 @@
     min-height: 360px;
 }
 
+#customRegistrationForm p.submit {
+    display: inline-block;
+}
+
+#customRegistrationForm input#clearCookies {
+    margin: 15px 0 0 5px;
+    color: #fff;
+    background-color: #ef9b25;
+    border-color: #d4b567;
+}
+
+#customRegistrationForm input#clearCookies:hover {
+    background-color: #f0ad4e;
+}
+
 .form-table #sp_registration_position {
     margin-right: 5px;
 }
@@ -610,6 +625,11 @@
 
 #window-settings {
     margin-left: 10px;
+}
+
+.stat-time {
+    float: right;
+    font-size: 10px;
 }
 
 #stats .closeChart {

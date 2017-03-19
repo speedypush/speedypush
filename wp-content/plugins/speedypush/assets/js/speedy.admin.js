@@ -4,11 +4,13 @@ var speedyAdmin = {
     tab: null,
     date: null,
     resetChart: function () {
+
         jQuery('.speedy-graph').remove();
         jQuery('button.closeChart').hide();
         jQuery('button.showChart').show();
     },
     setCampaignChart: function (labels, datasets) {
+
         var ctx = document.getElementById('campaignChart');
         var campaignChart = new Chart(ctx, {
             type: 'line',
@@ -24,6 +26,7 @@ var speedyAdmin = {
         });
     },
     setFormat: function (time) {
+
         return time.toLocaleString('en-US',
             {
                 year: 'numeric', month: 'short', hour12: false,
@@ -33,9 +36,42 @@ var speedyAdmin = {
         );
     },
     addMinutes: function (date, minutes) {
+
         return new Date(date.getTime() + (minutes * 60000));
     },
+    clearCookies: function () {
+
+        var cookies = document.cookie.split(';');
+        jQuery.each(cookies, function(i, obj) {
+            var pairs = obj.split('=');
+            if (pairs.length == 2) {
+                var key = pairs[0].trim();
+                if (key.indexOf('speedy_') === 0) {
+                    speedy.setCookie(key, 0, -1);
+                }
+            }
+        });
+    },
+    setClearCookies: function () {
+
+        swal({
+            title: jQuery('#swal.notice-title').html(),
+            text: jQuery('#swal.notice-text').html(),
+            type: 'warning',
+            showCancelButton: true,
+            confirmButtonColor: '#EF9B25',
+            confirmButtonText: jQuery('#swal.notice-confirm').html(),
+            cancelButtonText: jQuery('#swal.notice-cancel').html(),
+            closeOnConfirm: true
+        },
+        function(isConfirm){
+            if (isConfirm) {
+                speedyAdmin.clearCookies();
+            }
+        });
+    },
     setCustomRegistration: function () {
+
         var inputs = jQuery('.custom-registration-settings input');
         jQuery.each(inputs, function (i, elem) {
             var el = jQuery(elem);
@@ -61,7 +97,8 @@ var speedyAdmin = {
         });
     },
     setDefaultPreviewPosition: function () {
-        var templateId = jQuery("input[name=sp_template]").val();
+
+        var templateId = jQuery('input[name=sp_template]').val();
         var tempClass = 'registration-default-template-' + templateId;
         jQuery('#speedy-registration-notification').removeAttr('class')
             .addClass('speedy-registration-notification')
@@ -69,6 +106,7 @@ var speedyAdmin = {
             .show();
     },
     setRegistrationPreview: function () {
+
         var title = jQuery('.registration-screen #sp_registration_title').val();
         var description = jQuery('.registration-screen #sp_registration_description').val();
         var allow = jQuery('.registration-screen #sp_registration_allow').val();
@@ -82,6 +120,7 @@ var speedyAdmin = {
         jQuery('.speedy-registration-notification .speedy-registration-notification-image-container img').attr('src', image);
     },
     setEmoji: function () {
+
         speedyAdmin.pushElement = (jQuery('#bulkTitle').length > 0) ? jQuery('#bulkTitle') : jQuery('#sp_registration_title');
         speedyAdmin.pushLength = (typeof speedyAdmin.pushElement.val() != 'undefined') ? speedyAdmin.pushElement.val().length : 0;
         
@@ -481,7 +520,7 @@ var speedyAdmin = {
                 });
 
                 jQuery('#window-settings').click(function () {
-                    jQuery(".custom-registration-settings").toggle();
+                    jQuery('.custom-registration-settings').toggle();
                 });
 
                 jQuery('.custom-color').ColorPicker({
@@ -512,12 +551,16 @@ var speedyAdmin = {
                     jQuery('.post-types').slideToggle();
                 });
 
-                jQuery("input[name=sp_isScroll]").click(function () {
+                jQuery('input[name=sp_isScroll]').click(function () {
                     if (jQuery(this).attr('checked')) {
-                        jQuery(".input-scroll").slideDown();
+                        jQuery('.input-scroll').slideDown();
                     } else {
-                        jQuery(".input-scroll").slideUp();
+                        jQuery('.input-scroll').slideUp();
                     }
+                });
+
+                jQuery('#clearCookies').click(function () {
+                    speedyAdmin.setClearCookies();
                 });
 
                 speedyAdmin.setEmoji();
@@ -527,6 +570,7 @@ var speedyAdmin = {
         }
     },
     redirect: function (location) {
+
         swal({
             title: jQuery('#swal.notice-title').html(),
             text: jQuery('#swal.notice-text').html(),
@@ -544,6 +588,7 @@ var speedyAdmin = {
         });
     },
     sendTestPush: function (subsId) {
+
         var data = {action: 'sendTestPush', subsId: subsId};
         data.title = jQuery('#bulkTitle').val();
         data.description = jQuery('#bulkDescription').val();

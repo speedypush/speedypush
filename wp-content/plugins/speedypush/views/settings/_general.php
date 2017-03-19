@@ -16,7 +16,7 @@ $defaultPostTypes = SpeedyPages::getDefaultPostTypes();
                 </th>
                 <td>
                     <fieldset>
-                        <label title="active">
+                        <label title="passive">
                             <input type="radio" name="sp_registrationType"
                                    value="0" <?php echo SpeedyHelpers::getOption('sp_registrationType', $setting) == 0 ? 'checked' : ''; ?> />
                             <?php _e('Disabled (Off)'); ?>
