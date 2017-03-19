@@ -1,9 +1,9 @@
 <?php
 
 if ($_POST) {
-    SpeedyAdmin::updateStaticFiles();
     $type = (isset($_POST['type'])) ? $_POST['type'] : null;
     SpeedyAdmin::updateSettings($type);
+    SpeedyAdmin::updateStaticFiles();
     SpeedyAdmin::updateLoadStatus();
 
     if ($type == 'sp_general') {

@@ -67,6 +67,7 @@ var speedyAdmin = {
         function(isConfirm){
             if (isConfirm) {
                 speedyAdmin.clearCookies();
+                jQuery('#clearCookies').hide();
             }
         });
     },
