@@ -90,7 +90,7 @@ if (!class_exists("SpeedyHelpers")) {
         {
             $gcm = SpeedyHelpers::getSettingOptions('sp_gcm');
 
-            if ($gcm && SpeedyHelpers::getOption('sp_gcm_sender_id', $gcm)) {
+            if ($gcm && SpeedyHelpers::getOption('sp_gcm_sender_id', $gcm, 'sp_gcm')) {
                 $path = SPEEDY_PLUGIN_URL . 'assets/js/';
                 echo '<link rel="manifest" href="' . $path . 'manifest.json">';
             }

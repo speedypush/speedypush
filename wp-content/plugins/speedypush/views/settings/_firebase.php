@@ -1,4 +1,9 @@
-<?php $gcm = SpeedyHelpers::getSettingOptions('sp_gcm', true); ?>
+<?php
+
+SpeedyAdmin::updateVersion();
+$gcm = SpeedyHelpers::getSettingOptions('sp_gcm', true);
+
+?>
 <?php if (SpeedyHelpers::checkManifestJsonFile()) { ?>
 
     <style>

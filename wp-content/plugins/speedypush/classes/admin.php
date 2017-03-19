@@ -27,7 +27,7 @@ if (!class_exists("SpeedyAdmin")) {
             
             if (SpeedyHelpers::isPluginPage()) {
                 add_action('admin_head', array('SpeedyAdmin', 'addHeader'));
-                add_action('admin_init', array('SpeedyAdmin', 'getScriptsAndStyles'));
+                add_action('admin_enqueue_scripts', array('SpeedyAdmin', 'getScriptsAndStyles'));
             }
 
             if (!SpeedyHelpers::checkManifestJsonFile()) {
@@ -848,11 +848,10 @@ if (!class_exists("SpeedyAdmin")) {
                 echo $message;
                 wp_die();
             } else {
-                self::updateVersion();
-                self::createCustomCssFile();
+                self::createTables();
                 self::createSwFile();
                 self::createManifestJsonFile();
-                self::createTables();
+                self::createCustomCssFile();
             }
         }
 
@@ -946,10 +945,10 @@ if (!class_exists("SpeedyAdmin")) {
          */
         public static function createManifestJsonFile()
         {
-            $gcm = SpeedyHelpers::getSettingOptions('sp_gcm');
+            $gcm = SpeedyHelpers::getSettingOptions('sp_gcm', true);
             $content = file_get_contents(SPEEDY_PLUGIN_DIR . 'assets/js/source/manifest.json');
-            $content = str_replace('{GCM_PROJECT_NAME}', SpeedyHelpers::getOption('sp_gcm_project_name', $gcm), $content);
-            $content = str_replace('{GCM_SENDER_ID}', SpeedyHelpers::getOption('sp_gcm_sender_id', $gcm), $content);
+            $content = str_replace('{GCM_PROJECT_NAME}', SpeedyHelpers::getOption('sp_gcm_project_name', $gcm, 'sp_gcm'), $content);
+            $content = str_replace('{GCM_SENDER_ID}', SpeedyHelpers::getOption('sp_gcm_sender_id', $gcm, 'sp_gcm'), $content);
             self::copyFile($content, SPEEDY_PLUGIN_DIR . 'assets/js/', 'manifest.json');
         }
 
@@ -1166,8 +1165,8 @@ if (!class_exists("SpeedyAdmin")) {
                 $options = array('sp_general', 'sp_registration', 'sp_gcm');
 
                 foreach ($options as $option) {
-                    foreach ($speedy[$option] as $key => $name) {
-                        $settings[$option][$key] = get_option($key, $name);
+                    foreach ($speedy[$option] as $key => $value) {
+                        $settings[$option][$key] = get_option($key, $value);
                     }
                 }
 
