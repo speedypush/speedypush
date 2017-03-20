@@ -80,6 +80,7 @@ if (!class_exists('Speedy')) {
                 $subsId = $subs->subscriptionId;
                 $authId = $subs->authId;
                 $p256dh = $subs->p256dh;
+                $browser = ($subs->browser == 'Firefox') ? 'fi' : 'ch';
                 $ip = SpeedyHelpers::getIp();
                 $createdAt = SpeedyHelpers::getDateNow();
                 $table = $wpdb->prefix . 'speedy_subscribers';
@@ -98,10 +99,10 @@ if (!class_exists('Speedy')) {
 
                 if (!$token) {
 
-                    $query = "INSERT INTO $table (subscription_id, auth_id, p256dh, updated_at, created_at, ip)
+                    $query = "INSERT INTO $table (subscription_id, auth_id, p256dh, browser, updated_at, created_at, ip)
                                 VALUES
-                              (%s, %s, %s, %s, %s, %s)";
-                    $result = $wpdb->query($wpdb->prepare($query, $subsId, $authId, $p256dh, $createdAt, $createdAt, $ip));
+                              (%s, %s, %s, %s, %s, %s, %s)";
+                    $result = $wpdb->query($wpdb->prepare($query, $subsId, $authId, $p256dh, $browser, $createdAt, $createdAt, $ip));
 
                     $subscriptionId = $wpdb->insert_id;
 
@@ -122,10 +123,11 @@ if (!class_exists('Speedy')) {
                                   auth_id = %s,
                                   p256dh = %s,
                                   token_status = %s,
+                                  browser = %s,
                                   ip = %s,
                                   updated_at = %s
                                 WHERE id = %d LIMIT 1";
-                    $result = $wpdb->query($wpdb->prepare($query, $subsId, $authId, $p256dh, '1', $ip, $createdAt, $token->id));
+                    $result = $wpdb->query($wpdb->prepare($query, $subsId, $authId, $p256dh, '1', $browser, $ip, $createdAt, $token->id));
 
                     if ($result) {
                         $response['status'] = 1;

@@ -242,7 +242,8 @@ var speedy = {
             subscriptionId: subscriptionId,
             authId: authId,
             p256dh: p256dh,
-            subsId: this.stats.subsId
+            subsId: this.stats.subsId,
+            browser: this.getBrowser()
         });
 
         this.sender({

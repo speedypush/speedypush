@@ -111,17 +111,21 @@ if (!class_exists("SpeedyAdmin")) {
     
                 if (SpeedyHelpers::getOption('sp_pushSendingType', $spGeneral) == '1') { // Payload
                     
-                	require_once(SPEEDY_PLUGIN_DIR . 'vendor/autoload.php');
-                	$auth = array('GCM' => $apiKey);
-                	$webPush = new Minishlink\WebPush\WebPush($auth, array('TTL' => 1000));
-                    
                     $subsIds = self::getSubscribers('payload', 1, 0, $subsId);
                 	
                 	if ($subsIds) {
+
+                        require_once(SPEEDY_PLUGIN_DIR . 'vendor/autoload.php');
+                        $auth = array('GCM' => $apiKey);
+                        $webPush = new Minishlink\WebPush\WebPush($auth, array('TTL' => 1000));
                 	    
                         foreach ($subsIds as $subscriber) {
-                        	$url = GCM_URL . '/' . $subscriber['subscriptionId'];
-                        	$result = $webPush->sendNotification($url, $pushData, $subscriber['p256dh'], $subscriber['authId'], true);
+                        	if ($subscriber['browser'] == 'fi') {
+                                $result = self::sendFirefoxPush($subscriber['subscriptionId']);
+                            } else {
+                                $url = GCM_URL . '/' . $subscriber['subscriptionId'];
+                                $result = $webPush->sendNotification($url, $pushData, $subscriber['p256dh'], $subscriber['authId'], true);
+                            }
                         }
                         
                         $response['status'] = 1;
@@ -135,41 +139,37 @@ if (!class_exists("SpeedyAdmin")) {
                         $subsIds = self::getSubscribers(null, 1, 0, $subsId);
                     
                         if ($subsIds) {
-                            
-                            foreach ($subsIds['subsIds'] as $subsId) {
-                                
-                                $endPoint = FIREFOX_URL . '/' . $subsId;
-                                
-                                $result = wp_remote_post($endPoint,
+
+                            $subsCh = isset($subsIds['ch']) ? $subsIds['ch'] : null;
+                            $subsFi = isset($subsIds['fi']) ? $subsIds['fi'] : null;
+
+                            if ($subsCh) {
+                                $fields = array('registration_ids' => $subsCh['subsIds']);
+                                $headers = array(
+                                    'Authorization' => ' key=' . $apiKey, // Settings GCM api key
+                                    'Content-Type' => 'application/json'
+                                );
+
+                                $result = wp_remote_post(GCM_URL,
                                     array(
                                         'method' => 'POST',
+                                        'headers' => $headers,
                                         'httpversion' => '1.0',
                                         'sslverify' => false,
+                                        'body' => json_encode($fields)
                                     )
                                 );
+                            }
+
+                            if ($subsFi) {
+                                foreach ($subsFi['subsIds'] as $subsId) {
+                                    $result = self::sendFirefoxPush($subsId);
+                                }
                             }
                         
                             $response['status'] = 1;
                             $response['message'] = 'successful';
                             $response['subsIds'] = $subsIds['subsIds'];
-                            
-                            /*
-                            $fields = array('registration_ids' => $subsIds['subsIds']);
-                            $headers = array(
-                                'Authorization' => ' key=' . $apiKey, // Settings GCM api key
-                                'Content-Type' => 'application/json'
-                            );
-
-                            $result = wp_remote_post(GCM_URL,
-                                array(
-                                    'method' => 'POST',
-                                    'headers' => $headers,
-                                    'httpversion' => '1.0',
-                                    'sslverify' => false,
-                                    'body' => json_encode($fields)
-                                )
-                            );
-                            */
                         }
                     }
                 }
@@ -589,6 +589,19 @@ if (!class_exists("SpeedyAdmin")) {
             return $result;
         }
 
+        public static function sendFirefoxPush($subsId)
+        {
+            $endPoint = FIREFOX_URL . '/' . $subsId;
+
+            $result = wp_remote_post($endPoint,
+                array(
+                    'method' => 'POST',
+                    'httpversion' => '1.0',
+                    'sslverify' => false,
+                )
+            );
+        }
+
         /**
          * Send payload push to subscribers
          * @param null $pushId
@@ -788,6 +801,7 @@ if (!class_exists("SpeedyAdmin")) {
          * @param null $type
          * @param int $limit
          * @param int $from
+         * @param int $id
          * @return array
          */
         private static function getSubscribers($type = null, $limit = 100, $from = 0, $id = 0)
@@ -798,13 +812,13 @@ if (!class_exists("SpeedyAdmin")) {
 
             if (!$id) {
                 
-                $query = "SELECT * FROM $table 
+                $query = "SELECT id, subscription_id, auth_id, p256dh, browser FROM $table 
                           WHERE id > $from AND token_status = 1 AND status = 1
                           ORDER BY id ASC LIMIT $limit";
                 $subscribers = $wpdb->get_results($query);
             } else {
                 
-                $query = "SELECT * FROM $table WHERE id = $id LIMIT 1";
+                $query = "SELECT id, subscription_id, auth_id, p256dh, browser FROM $table WHERE id = $id LIMIT 1";
                 $subscribers = $wpdb->get_results($query);
             }
 
@@ -816,12 +830,13 @@ if (!class_exists("SpeedyAdmin")) {
                             'id' => $subscriber->id,
                             'subscriptionId' => $subscriber->subscription_id,
                             'authId' => $subscriber->auth_id,
-                            'p256dh' => $subscriber->p256dh
+                            'p256dh' => $subscriber->p256dh,
+                            'browser' => $subscriber->browser
                         );
                     } else {
                         $subsIds['lastId'] = $subscriber->id;
-                        $subsIds['ids'][] = $subscriber->id;
-                        $subsIds['subsIds'][] = $subscriber->subscription_id;
+                        $subsIds[$subscriber->browser]['ids'][] = $subscriber->id;
+                        $subsIds[$subscriber->browser]['subsIds'][] = $subscriber->subscription_id;
                     }
                 }
             }
