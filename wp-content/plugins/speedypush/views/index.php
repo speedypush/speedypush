@@ -35,6 +35,7 @@
                 <li>Send real time or scheduled push notification.</li>
                 <li>Choose different type registration screens.</li>
                 <li>Create push notification so speedy about your old posts & products.</li>
+                <li>Resend push notification from notification history.</li>
                 <li>Preview push notification before you send notification to all your subscribers.</li>
                 <li>Analyze your success of push notifications on statistics screen with clear graphics.</li>
                 <li>Speedy Push fully integrated with Woocommerce.</li>
@@ -49,6 +50,7 @@
                 <li>Slim registration template.</li>
                 <li>Registration template shown after page scroll.</li>
                 <li>Registration template customizations (color, border, size etc.)</li>
+                <li>Cookie cleaner for testing registration template on site.</li>
                 <li>Firefox browser push notification support.</li>
             </ul>
 
@@ -83,6 +85,7 @@
                     <div>+ Slim registration template</div>
                     <div>+ Registration template shown after page scroll</div>
                     <div>+ Registration template customizations (color, border, size etc.)</div>
+                    <div>+ Cookie cleaner for testing registration template on site.</div>
                     <div>+ Firefox browser push notification support</div>
                 </li>
                 
