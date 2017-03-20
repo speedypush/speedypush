@@ -136,6 +136,24 @@ if (!class_exists("SpeedyAdmin")) {
                     
                         if ($subsIds) {
                             
+                            foreach ($subsIds['subsIds'] as $subsId) {
+                                
+                                $endPoint = FIREFOX_URL . '/' . $subsId;
+                                
+                                $result = wp_remote_post($endPoint,
+                                    array(
+                                        'method' => 'POST',
+                                        'httpversion' => '1.0',
+                                        'sslverify' => false,
+                                    )
+                                );
+                            }
+                        
+                            $response['status'] = 1;
+                            $response['message'] = 'successful';
+                            $response['subsIds'] = $subsIds['subsIds'];
+                            
+                            /*
                             $fields = array('registration_ids' => $subsIds['subsIds']);
                             $headers = array(
                                 'Authorization' => ' key=' . $apiKey, // Settings GCM api key
@@ -151,10 +169,7 @@ if (!class_exists("SpeedyAdmin")) {
                                     'body' => json_encode($fields)
                                 )
                             );
-                        
-                            $response['status'] = 1;
-                            $response['message'] = 'successful';
-                            $response['subsIds'] = $subsIds['subsIds'];
+                            */
                         }
                     }
                 }

@@ -431,7 +431,7 @@ var speedy = {
             var opt = this.options = speedy_options;
             this.debugger('Speedy Version: ' + opt.version);
         
-            if ((opt.isPanel != '1' || opt.isTest == '1') && opt.isLoad == '1' && this.checkBrowser('Chrome')) {
+            if ((opt.isPanel != '1' || opt.isTest == '1') && opt.isLoad == '1' && (this.checkBrowser('Chrome') || this.checkBrowser('Firefox'))) {
     
                 // TODO: load jQuery if not exists
                 if (typeof jQuery == 'undefined') {
