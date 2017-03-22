@@ -175,7 +175,7 @@ $positionArray = array(
     <input type="hidden" name="type" value="sp_registration" />
     <?php echo submit_button(); ?>
     <?php if (isset($_COOKIE['speedy_subsId'])) { ?>
-        <input type="button" id="clearCookies" class="button button-warning" value="Clear Cookies"
+        <input type="button" id="clearCookies" class="button button-warning" value="<?php _e('Clear Cookies'); ?>"
             title="<?php _e('Custom Registration window shown again for testing on site.'); ?>" />
     <?php } ?>
 </form>
