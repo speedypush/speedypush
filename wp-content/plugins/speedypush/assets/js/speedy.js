@@ -242,7 +242,8 @@ var speedy = {
             subscriptionId: subscriptionId,
             authId: authId,
             p256dh: p256dh,
-            subsId: this.stats.subsId
+            subsId: this.stats.subsId,
+            browser: this.getBrowser()
         });
 
         this.sender({
@@ -431,7 +432,7 @@ var speedy = {
             var opt = this.options = speedy_options;
             this.debugger('Speedy Version: ' + opt.version);
         
-            if ((opt.isPanel != '1' || opt.isTest == '1') && opt.isLoad == '1' && this.checkBrowser('Chrome')) {
+            if ((opt.isPanel != '1' || opt.isTest == '1') && opt.isLoad == '1' && (this.checkBrowser('Chrome') || this.checkBrowser('Firefox'))) {
     
                 // TODO: load jQuery if not exists
                 if (typeof jQuery == 'undefined') {

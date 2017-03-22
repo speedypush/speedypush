@@ -76,95 +76,6 @@ if (!class_exists("SpeedyAdmin")) {
         }
 
         /**
-         * Send test push from admin panel
-         */
-        public static function sendTestPush()
-        {
-            $response['status'] = 0;
-            $response['message'] = 'unsuccessful';
-    
-            $subsId = isset($_POST['subsId']) ? $_POST['subsId'] : null;
-            $gcm = SpeedyHelpers::getSettingOptions('sp_gcm');
-            $apiKey = SpeedyHelpers::getOption('sp_gcm_api_key', $gcm);
-    
-            if ($subsId && $subsId > 0 && $apiKey != null) {
-
-                global $speedy;
-                $spGeneral = SpeedyHelpers::getSettingOptions();
-                $notification = $speedy['notification'];
-                $pushId = rand(9999, 99999);
-                $url = isset($_POST['url']) ? $_POST['url'] : $notification['sp_notification_url'];
-                $urlValidate = parse_url($url, PHP_URL_QUERY);
-                $url = ($urlValidate) ? ($url . '&testPushId=' . $pushId) : ($url . '?testPushId=' . $pushId);
-    
-                $data['notification'] = array(
-                    'title' => isset($_POST['title']) ? $_POST['title'] : $notification['sp_notification_title'],
-                    'description' => isset($_POST['description']) ? $_POST['description'] : $notification['sp_notification_description'],
-                    'icon' => isset($_POST['image']) ? $_POST['image'] : $notification['sp_notification_icon_url'],
-                    'tag' => 'tag_test_' . $pushId,
-                    'url' => $url,
-                    'status' => 1,
-                    'date' => SpeedyHelpers::getDateNow()
-                );
-    
-                $pushData = json_encode($data['notification']);
-    
-                if (SpeedyHelpers::getOption('sp_pushSendingType', $spGeneral) == '1') { // Payload
-                    
-                	require_once(SPEEDY_PLUGIN_DIR . 'vendor/autoload.php');
-                	$auth = array('GCM' => $apiKey);
-                	$webPush = new Minishlink\WebPush\WebPush($auth, array('TTL' => 1000));
-                    
-                    $subsIds = self::getSubscribers('payload', 1, 0, $subsId);
-                	
-                	if ($subsIds) {
-                	    
-                        foreach ($subsIds as $subscriber) {
-                        	$url = GCM_URL . '/' . $subscriber['subscriptionId'];
-                        	$result = $webPush->sendNotification($url, $pushData, $subscriber['p256dh'], $subscriber['authId'], true);
-                        }
-                        
-                        $response['status'] = 1;
-                        $response['message'] = 'successful';
-                	}
-                } else { // Simple
-                
-                    $result = SpeedyHelpers::addSetting('sp_testPush', $pushData);
-                    if ($result) {
-                
-                        $subsIds = self::getSubscribers(null, 1, 0, $subsId);
-                    
-                        if ($subsIds) {
-                            
-                            $fields = array('registration_ids' => $subsIds['subsIds']);
-                            $headers = array(
-                                'Authorization' => ' key=' . $apiKey, // Settings GCM api key
-                                'Content-Type' => 'application/json'
-                            );
-
-                            $result = wp_remote_post(GCM_URL,
-                                array(
-                                    'method' => 'POST',
-                                    'headers' => $headers,
-                                    'httpversion' => '1.0',
-                                    'sslverify' => false,
-                                    'body' => json_encode($fields)
-                                )
-                            );
-                        
-                            $response['status'] = 1;
-                            $response['message'] = 'successful';
-                            $response['subsIds'] = $subsIds['subsIds'];
-                        }
-                    }
-                }
-            }
-    
-            echo json_encode($response);
-            wp_die();
-        }
-
-        /**
          * Add manifest.json file to header
          */
         public static function addHeader()
@@ -575,6 +486,180 @@ if (!class_exists("SpeedyAdmin")) {
         }
 
         /**
+         * Send push notification by chrome
+         * @param $subsId
+         * @return array|bool|WP_Error
+         */
+        public static function sendChromePush($subsId)
+        {
+            $result = false;
+            $gcm = SpeedyHelpers::getSettingOptions('sp_gcm');
+            $apiKey = SpeedyHelpers::getOption('sp_gcm_api_key', $gcm);
+            
+            if ($apiKey != null) {
+                
+                $fields = array('registration_ids' => $subsId);
+                $headers = array(
+                    'Authorization' => ' key=' . $apiKey, // Settings GCM api key
+                    'Content-Type' => 'application/json'
+                );
+    
+                $result = wp_remote_post(GCM_URL,
+                    array(
+                        'method' => 'POST',
+                        'headers' => $headers,
+                        'httpversion' => '1.0',
+                        'sslverify' => false,
+                        'body' => json_encode($fields)
+                    )
+                );
+            }
+            
+            return $result;
+        }
+
+        /**
+         * Send push notification by firefox
+         * @param $subsId
+         * @return array|WP_Error
+         */
+        public static function sendFirefoxPush($subsId)
+        {
+            $endPoint = FIREFOX_URL . '/' . $subsId;
+
+            $result = wp_remote_post($endPoint,
+                array(
+                    'method' => 'POST',
+                    'httpversion' => '1.0',
+                    'sslverify' => false,
+                )
+            );
+
+            return $result;
+        }
+
+        /**
+         * Send payload push by chrome or firefox
+         * @param $subsIds
+         * @param $pushData
+         * @param int $ttl
+         * @return array|bool|WP_Error
+         */
+        public static function setPayloadPush($subsIds, $pushData, $ttl = 1000)
+        {
+            $result = false;
+            $gcm = SpeedyHelpers::getSettingOptions('sp_gcm');
+            $apiKey = SpeedyHelpers::getOption('sp_gcm_api_key', $gcm);
+            
+            require_once(SPEEDY_PLUGIN_DIR . 'vendor/autoload.php');
+            $auth = array('GCM' => $apiKey);
+            $webPush = new Minishlink\WebPush\WebPush($auth, array('TTL' => $ttl));
+    	    
+            foreach ($subsIds as $subscriber) {
+            	if ($subscriber['browser'] == 'fi') {
+                    $result = self::sendFirefoxPush($subscriber['subscriptionId']);
+                } else {
+                    $url = GCM_URL . '/' . $subscriber['subscriptionId'];
+                    $result = $webPush->sendNotification($url, $pushData, $subscriber['p256dh'], $subscriber['authId'], true);
+                }
+            }
+            
+            return $result;
+        }
+
+        /**
+         * Send default push to subscribers
+         * @param null $pushId
+         * @param bool $isSchedule
+         * @return array|mixed
+         */
+        public static function sendPush($pushId = null, $isSchedule = false)
+        {
+            $results = array();
+            $isFinish = false;
+            $lastId = 0;
+
+            if ($pushId) {
+
+                if ($isSchedule) {
+                    self::updatePushStatus($pushId, 1);
+                }
+
+                while (!$isFinish) {
+
+                    $subsIds = self::getSubscribers(null, 100, $lastId); // 100 tokens at once
+
+                    if ($subsIds) {
+
+                        $lastId = $subsIds['lastId'];
+
+                        $chrome = isset($subsIds['ch']) ? $subsIds['ch'] : null;
+                        $firefox = isset($subsIds['fi']) ? $subsIds['fi'] : null;
+
+                        if ($chrome) {
+
+                            $results = self::sendChromePush($chrome['subsIds']);
+
+                            if ($results && isset($results['body'])) {
+
+                                $result = json_decode($results['body']);
+                                if ($result->success) {
+                                    self::setImpressionLog($pushId, $result->success);
+                                }
+
+                                if (isset($result->results)) {
+                                    foreach ($result->results as $key => $value) {
+                                        $status = (isset($value->message_id)) ? 0 : 1;
+                                        $count = (isset($value->message_id)) ? 1 : 0;
+                                        $stat = array(
+                                            'log' => 'impression',
+                                            'subsId' => $chrome['ids'][$key],
+                                            'count' => $count,
+                                            'status' => $status,
+                                            'date' => SpeedyHelpers::getDateNow()
+                                        );
+                                        Speedy::increaseSubscription($stat);
+                                    }
+                                }
+                            }
+                        }
+
+                        if ($firefox) {
+
+                            $total = 0;
+                            foreach ($firefox['subsIds'] as $key => $subsId) {
+                                $count = 0;
+                                $status = 1;
+                                $results = self::sendFirefoxPush($subsId);
+                                $code = (isset($results['response']['code'])) ? $results['response']['code'] : 1;
+                                if ($code == 201) {
+                                    $count = 1;
+                                    $status = 0;
+                                    $total++;
+                                }
+                                $stat = array(
+                                    'log' => 'impression',
+                                    'subsId' => $firefox['ids'][$key],
+                                    'count' => $count,
+                                    'status' => $status,
+                                    'date' => SpeedyHelpers::getDateNow()
+                                );
+                                Speedy::increaseSubscription($stat);
+                            }
+                            self::setImpressionLog($pushId, $total);
+                        }
+                    } else {
+                        $isFinish = true;
+                    }
+
+                    self::updatePushStatus($pushId, 0);
+                }
+            }
+
+            return $results;
+        }
+
+        /**
          * Send payload push to subscribers
          * @param null $pushId
          * @param int $ttl
@@ -589,8 +674,9 @@ if (!class_exists("SpeedyAdmin")) {
             $apiKey = SpeedyHelpers::getOption('sp_gcm_api_key', $gcm);
             $lastId = 0;
             $ttl = ($ttl <= 360) ? ($ttl * 3600) : $ttl; // seconds
+            $total = 0;
 
-            if ($pushId && $apiKey != null) {
+            if ($pushId) {
 
                 $data = Speedy::getPushData($pushId);
                 $pushData = json_encode($data['notification']);
@@ -609,117 +695,130 @@ if (!class_exists("SpeedyAdmin")) {
 
                     if ($subsIds) {
 
-                        $count = 0;
-
                         foreach ($subsIds as $subscriber) {
 
                             $lastId = $subscriber['id'];
-                            $status = 0;
-                            $url = GCM_URL . '/' . $subscriber['subscriptionId'];
+                            $status = 1;
+                            $count = 0;
 
-                            $results[] = $result = $webPush->sendNotification($url, $pushData, $subscriber['p256dh'], $subscriber['authId'], true);
+                            if ($subscriber['browser'] == 'fi') {
 
-                            if (is_bool($result) && $result == 1) {
-                                $status = 1;
-                                $count++;
+                                $result = self::sendFirefoxPush($subscriber['subscriptionId']);
+                                $code = (isset($result['response']['code'])) ? $result['response']['code'] : 1;
+                                if ($code == 201) {
+                                    $count = 1;
+                                    $status = 0;
+                                    $total++;
+                                }
+                            } else {
+
+                                $url = GCM_URL . '/' . $subscriber['subscriptionId'];
+                                $result = $webPush->sendNotification($url, $pushData, $subscriber['p256dh'], $subscriber['authId'], true);
+
+                                if (is_bool($result) && $result == 1) {
+                                    $count = 1;
+                                    $status = 0;
+                                    $total++;
+                                }
                             }
 
                             $stat = array(
                                 'log' => 'impression',
                                 'subsId' => $subscriber['id'],
-                                'count' => $status,
+                                'count' => $count,
                                 'status' => $status,
                                 'date' => SpeedyHelpers::getDateNow()
                             );
                             Speedy::increaseSubscription($stat);
                         }
 
-                        self::setImpressionLog($pushId, $count);
+                        self::setImpressionLog($pushId, $total);
                     } else {
                         $isFinish = true;
                     }
                 }
 
-                self::updatePushStatus($pushId, 0);
+                $results = self::updatePushStatus($pushId, 0);
             }
 
             return $results;
         }
 
         /**
-         * Send default push to subscribers
-         * @param null $pushId
-         * @param bool $isSchedule
-         * @return array|mixed
+         * Send test push from admin panel
          */
-        public static function sendPush($pushId = null, $isSchedule = false)
+        public static function sendTestPush()
         {
-            $results = array();
-            $isFinish = false;
-            $gcm = SpeedyHelpers::getSettingOptions('sp_gcm');
-            $apiKey = SpeedyHelpers::getOption('sp_gcm_api_key', $gcm);
-            $lastId = 0;
+            $response['status'] = 0;
+            $response['message'] = 'unsuccessful';
+    
+            $subsId = isset($_POST['subsId']) ? $_POST['subsId'] : null;
+    
+            if ($subsId && $subsId > 0) {
 
-            if ($pushId && $apiKey != null) {
+                global $speedy;
+                $spGeneral = SpeedyHelpers::getSettingOptions();
+                $notification = $speedy['notification'];
+                $pushId = rand(9999, 99999);
+                $url = isset($_POST['url']) ? $_POST['url'] : $notification['sp_notification_url'];
+                $urlValidate = parse_url($url, PHP_URL_QUERY);
+                $url = ($urlValidate) ? ($url . '&testPushId=' . $pushId) : ($url . '?testPushId=' . $pushId);
+    
+                $data['notification'] = array(
+                    'title' => isset($_POST['title']) ? $_POST['title'] : $notification['sp_notification_title'],
+                    'description' => isset($_POST['description']) ? $_POST['description'] : $notification['sp_notification_description'],
+                    'icon' => isset($_POST['image']) ? $_POST['image'] : $notification['sp_notification_icon_url'],
+                    'tag' => 'tag_test_' . $pushId,
+                    'url' => $url,
+                    'status' => 1,
+                    'date' => SpeedyHelpers::getDateNow()
+                );
+    
+                $pushData = json_encode($data['notification']);
+    
+                if (SpeedyHelpers::getOption('sp_pushSendingType', $spGeneral) == '1') { // Payload
+                    
+                    $subsIds = self::getSubscribers('payload', 1, 0, $subsId);
+                	
+                	if ($subsIds) {
 
-                if ($isSchedule) {
-                    self::updatePushStatus($pushId, 1);
-                }
+                        $result = self::setPayloadPush($subsIds, $pushData);
+                        
+                        $response['status'] = 1;
+                        $response['message'] = 'successful';
+                	}
+                } else { // Simple
+                
+                    $result = SpeedyHelpers::addSetting('sp_testPush', $pushData);
+                    if ($result) {
+                
+                        $subsIds = self::getSubscribers(null, 1, 0, $subsId);
+                    
+                        if ($subsIds) {
 
-                while (!$isFinish) {
+                            $chrome = isset($subsIds['ch']) ? $subsIds['ch'] : null;
+                            $firefox = isset($subsIds['fi']) ? $subsIds['fi'] : null;
 
-                    $subsIds = self::getSubscribers(null, 100, $lastId); // 100 tokens at once
-
-                    if ($subsIds) {
-
-                        $lastId = $subsIds['lastId'];
-
-                        $fields = array('registration_ids' => $subsIds['subsIds']);
-                        $headers = array(
-                            'Authorization' => ' key=' . $apiKey, // Settings GCM api key
-                            'Content-Type' => 'application/json'
-                        );
-
-                        $results = wp_remote_post(GCM_URL,
-                            array(
-                                'method' => 'POST',
-                                'headers' => $headers,
-                                'httpversion' => '1.0',
-                                'sslverify' => false,
-                                'body' => json_encode($fields)
-                            )
-                        );
-
-                        if ($results) {
-
-                            $result = json_decode($results['body']);
-                            if ($result->success) {
-                                self::setImpressionLog($pushId, $result->success);
+                            if ($chrome) {
+                                $result = self::sendChromePush($chrome['subsIds']);
                             }
 
-                            if (isset($result->results)) {
-                                foreach ($result->results as $key => $value) {
-                                    $status = (isset($value->message_id)) ? 1 : 0;
-                                    $stat = array(
-                                        'log' => 'impression',
-                                        'subsId' => $subsIds['ids'][$key],
-                                        'count' => $status,
-                                        'status' => $status,
-                                        'date' => SpeedyHelpers::getDateNow()
-                                    );
-                                    Speedy::increaseSubscription($stat);
+                            if ($firefox) {
+                                foreach ($firefox['subsIds'] as $subsId) {
+                                    $result = self::sendFirefoxPush($subsId);
                                 }
                             }
+                        
+                            $response['status'] = 1;
+                            $response['message'] = 'successful';
+                            $response['subsIds'] = $subsIds['subsIds'];
                         }
-                    } else {
-                        $isFinish = true;
                     }
-
-                    self::updatePushStatus($pushId, 0);
                 }
             }
-
-            return $results;
+    
+            echo json_encode($response);
+            wp_die();
         }
 
         /**
@@ -773,6 +872,7 @@ if (!class_exists("SpeedyAdmin")) {
          * @param null $type
          * @param int $limit
          * @param int $from
+         * @param int $id
          * @return array
          */
         private static function getSubscribers($type = null, $limit = 100, $from = 0, $id = 0)
@@ -783,13 +883,13 @@ if (!class_exists("SpeedyAdmin")) {
 
             if (!$id) {
                 
-                $query = "SELECT * FROM $table 
-                          WHERE id > $from AND token_status = 1 AND status = 1
+                $query = "SELECT id, subscription_id, auth_id, p256dh, browser FROM $table 
+                          WHERE id > $from AND token_status > 0 AND status = 1
                           ORDER BY id ASC LIMIT $limit";
                 $subscribers = $wpdb->get_results($query);
             } else {
                 
-                $query = "SELECT * FROM $table WHERE id = $id LIMIT 1";
+                $query = "SELECT id, subscription_id, auth_id, p256dh, browser FROM $table WHERE id = $id LIMIT 1";
                 $subscribers = $wpdb->get_results($query);
             }
 
@@ -801,12 +901,13 @@ if (!class_exists("SpeedyAdmin")) {
                             'id' => $subscriber->id,
                             'subscriptionId' => $subscriber->subscription_id,
                             'authId' => $subscriber->auth_id,
-                            'p256dh' => $subscriber->p256dh
+                            'p256dh' => $subscriber->p256dh,
+                            'browser' => $subscriber->browser
                         );
                     } else {
                         $subsIds['lastId'] = $subscriber->id;
-                        $subsIds['ids'][] = $subscriber->id;
-                        $subsIds['subsIds'][] = $subscriber->subscription_id;
+                        $subsIds[$subscriber->browser]['ids'][] = $subscriber->id;
+                        $subsIds[$subscriber->browser]['subsIds'][] = $subscriber->subscription_id;
                     }
                 }
             }
@@ -817,10 +918,10 @@ if (!class_exists("SpeedyAdmin")) {
         /**
          * Save impression logs
          * @param $pushId
-         * @param $count
+         * @param $total
          * @return false|int
          */
-        public static function setImpressionLog($pushId, $count)
+        public static function setImpressionLog($pushId, $total)
         {
             global $statTypes;
             $log = 'impression';
@@ -830,7 +931,7 @@ if (!class_exists("SpeedyAdmin")) {
                 'subsId' => 0,
                 'logType' => $logType,
                 'log' => $log,
-                'count' => $count,
+                'count' => $total,
                 'date' => SpeedyHelpers::getDateNow(),
                 'ip' => SpeedyHelpers::getIp()
             );

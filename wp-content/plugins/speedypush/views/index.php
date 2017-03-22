@@ -35,6 +35,7 @@
                 <li>Send real time or scheduled push notification.</li>
                 <li>Choose different type registration screens.</li>
                 <li>Create push notification so speedy about your old posts & products.</li>
+                <li>Resend push notification from notification history.</li>
                 <li>Preview push notification before you send notification to all your subscribers.</li>
                 <li>Analyze your success of push notifications on statistics screen with clear graphics.</li>
                 <li>Speedy Push fully integrated with Woocommerce.</li>
@@ -48,7 +49,10 @@
                 <li>Send notification with lovely emojies.</li>
                 <li>Slim registration template.</li>
                 <li>Registration template shown after page scroll.</li>
-                <li>Registration template customizations (color, border, size etc.)</li>
+                <li>Registration template customizations (color, border, size, etc).</li>
+                <li>Cookie cleaner for testing registration template on site.</li>
+                <li>Emoji list for registration templates.</li>
+                <li>Welcome notification for new subscribers.</li>
                 <li>Firefox browser push notification support.</li>
             </ul>
 
@@ -76,13 +80,16 @@
             <h4>Changelog</h4>
             <ul>
                 <li>
-                    <div>21/03/2017 - v1.6.0</div>
+                    <div>30/03/2017 - v2.0.0</div>
                     <div>+ Custom post types support</div>
                     <div>+ Control panel access level (administrator, editor or author)</div>
                     <div>+ Send notification with lovely emojies</div>
                     <div>+ Slim registration template</div>
                     <div>+ Registration template shown after page scroll</div>
                     <div>+ Registration template customizations (color, border, size etc.)</div>
+                    <div>+ Cookie cleaner for testing registration template on site.</div>
+                    <div>+ Emoji list for registration templates</div>
+                    <div>+ Welcome notification for new subscribers</div>
                     <div>+ Firefox browser push notification support</div>
                 </li>
                 
