@@ -576,10 +576,10 @@ if (!class_exists('Speedy')) {
                     $pushData = self::getPushTestData();
                 }
                 
-                // Test push time limit (60 seconds)
+                // Test push time limit (10 seconds)
                 if ($pushData) {
                     $createAt = $pushData['notification']->date;
-                    $limit = date('Y-m-d H:i:s', (strtotime($createAt) + 60));
+                    $limit = date('Y-m-d H:i:s', (strtotime($createAt) + 10));
                     if ($limit < SpeedyHelpers::getDateNow()) {
                         $pushData = false;
                     }
