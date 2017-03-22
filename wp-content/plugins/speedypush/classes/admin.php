@@ -577,11 +577,9 @@ if (!class_exists("SpeedyAdmin")) {
         {
             $results = array();
             $isFinish = false;
-            $gcm = SpeedyHelpers::getSettingOptions('sp_gcm');
-            $apiKey = SpeedyHelpers::getOption('sp_gcm_api_key', $gcm);
             $lastId = 0;
 
-            if ($pushId && $apiKey != null) {
+            if ($pushId) {
 
                 if ($isSchedule) {
                     self::updatePushStatus($pushId, 1);
@@ -612,10 +610,11 @@ if (!class_exists("SpeedyAdmin")) {
                                 if (isset($result->results)) {
                                     foreach ($result->results as $key => $value) {
                                         $status = (isset($value->message_id)) ? 0 : 1;
+                                        $count = (isset($value->message_id)) ? 1 : 0;
                                         $stat = array(
                                             'log' => 'impression',
                                             'subsId' => $chrome['ids'][$key],
-                                            'count' => $status,
+                                            'count' => $count,
                                             'status' => $status,
                                             'date' => SpeedyHelpers::getDateNow()
                                         );
@@ -630,9 +629,10 @@ if (!class_exists("SpeedyAdmin")) {
                             $total = 0;
                             foreach ($firefox['subsIds'] as $key => $subsId) {
                                 $count = 0;
+                                $status = 1;
                                 $results = self::sendFirefoxPush($subsId);
-                                $status = (isset($results['response']['code'])) ? $results['response']['code'] : 1;
-                                if ($status == 201) {
+                                $code = (isset($results['response']['code'])) ? $results['response']['code'] : 1;
+                                if ($code == 201) {
                                     $count = 1;
                                     $status = 0;
                                     $total++;
@@ -695,18 +695,17 @@ if (!class_exists("SpeedyAdmin")) {
 
                     if ($subsIds) {
 
-                        $count = 0;
-
                         foreach ($subsIds as $subscriber) {
 
                             $lastId = $subscriber['id'];
                             $status = 1;
+                            $count = 0;
 
                             if ($subscriber['browser'] == 'fi') {
 
                                 $result = self::sendFirefoxPush($subscriber['subscriptionId']);
-                                $status = (isset($result['response']['code'])) ? $result['response']['code'] : 1;
-                                if ($status == 201) {
+                                $code = (isset($result['response']['code'])) ? $result['response']['code'] : 1;
+                                if ($code == 201) {
                                     $count = 1;
                                     $status = 0;
                                     $total++;
