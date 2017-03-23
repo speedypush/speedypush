@@ -584,12 +584,10 @@ if (!class_exists('Speedy')) {
             $data = $wpdb->get_row($wpdb->prepare($query, '1', $ttl));
             
             if ($data && $data->value != null) {
-                
-                if ($data->name == 'sp_welcome') {
-                    $query = "UPDATE $table SET status = %s WHERE id = %s LIMIT 1";
-                    $result = $wpdb->query($wpdb->prepare($query, '0', $data->id));
-                }
-                
+
+                $query = "UPDATE $table SET status = %s WHERE id = %s LIMIT 1";
+                $result = $wpdb->query($wpdb->prepare($query, '0', $data->id));
+
                 $notification = json_decode($data->value);
                 $notification->title = stripslashes($notification->title);
                 $notification->description = stripslashes($notification->description);
