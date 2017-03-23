@@ -550,27 +550,27 @@
     width: 100px;
 }
 
-.registration-screen .submit {
+.registration-screen .submit, .welcome-screen .submit {
     margin: 0;
     padding: 15px 0 0 0;
 }
 
-.registration-form {
-    min-height: 360px;
+.welcome-form {
+    min-height: 330px;
 }
 
-#customRegistrationForm p.submit {
+#customRegistrationForm p.submit, #customWelcomeForm p.submit {
     display: inline-block;
 }
 
-#customRegistrationForm input#clearCookies {
+#customRegistrationForm input#clearCookies, #customWelcomeForm input#welcomePush {
     margin: 15px 0 0 5px;
     color: #fff;
     background-color: #ef9b25;
     border-color: #d4b567;
 }
 
-#customRegistrationForm input#clearCookies:hover {
+#customRegistrationForm input#clearCookies:hover, #customWelcomeForm input#welcomePush:hover {
     background-color: #f0ad4e;
 }
 

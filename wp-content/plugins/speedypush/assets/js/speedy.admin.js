@@ -123,9 +123,10 @@ var speedyAdmin = {
     setEmoji: function () {
 
         speedyAdmin.pushElement = (jQuery('#bulkTitle').length > 0) ? jQuery('#bulkTitle') : jQuery('#sp_registration_title');
+        speedyAdmin.pushElement = (speedyAdmin.pushElement.length > 0) ? speedyAdmin.pushElement : jQuery('#sp_welcome_title');
         speedyAdmin.pushLength = (typeof speedyAdmin.pushElement.val() != 'undefined') ? speedyAdmin.pushElement.val().length : 0;
         
-        jQuery('#bulkTitle, #bulkDescription, #sp_registration_title, #sp_registration_description, #sp_registration_disallow, #sp_registration_allow').click(function() {
+        jQuery('#bulkTitle, #bulkDescription, #sp_registration_title, #sp_registration_description, #sp_registration_disallow, #sp_registration_allow, #sp_welcome_title, #sp_welcome_description').click(function() {
             speedyAdmin.pushElement = jQuery(this);
             speedyAdmin.pushLength = speedyAdmin.pushElement.caret().start;
         }).keyup(function() {
@@ -470,11 +471,24 @@ var speedyAdmin = {
         } else if (pg == 'speedy-settings') { /* page: speedy-settings */
 
             jQuery('#customRegistrationForm').validate();
+            jQuery('#customWelcomeForm').validate();
 
             jQuery('#sp_registration_title').limit({limit: 60, result: jQuery('#sp_registration_title_limit')});
             jQuery('#sp_registration_description').limit({limit: 80, result: jQuery('#sp_registration_description_limit')});
             jQuery('#sp_registration_allow').limit({limit: 20, result: jQuery('#sp_registration_allow_limit')});
             jQuery('#sp_registration_disallow').limit({limit: 20, result: jQuery('#sp_registration_disallow_limit')});
+
+            jQuery('#sp_welcome_title').limit({limit: 50, result: jQuery('#sp_welcome_title_limit')}).keyup(function () {
+                jQuery('.pp .title').html(jQuery(this).val());
+            });
+
+            jQuery('#sp_welcome_description').limit({limit: 100, result: jQuery('#sp_welcome_description_limit')}).keyup(function () {
+                jQuery('.pp .desc').html(jQuery(this).val());
+            });
+
+            jQuery('#sp_welcome_url').limit({limit: 120, result: jQuery('#sp_welcome_url_limit')}).keyup(function () {
+                jQuery('.pp .url').html(jQuery(this).val());
+            });
 
             jQuery(document).ready(function () {
 
@@ -483,6 +497,12 @@ var speedyAdmin = {
                     jQuery('#sp_registration_disallow').trigger('keyup');
                     jQuery('#sp_registration_description').trigger('keyup');
                     jQuery('#sp_registration_title').trigger('keyup');
+                }
+
+                if (jQuery('#sp_welcome_title').length > 0 && jQuery('#sp_welcome_title').val().length > 1) {
+                    jQuery('#sp_welcome_url').trigger('keyup');
+                    jQuery('#sp_welcome_description').trigger('keyup');
+                    jQuery('#sp_welcome_title').trigger('keyup');
                 }
 
                 jQuery('#speedy-media-button').click(function (e) {
@@ -496,6 +516,8 @@ var speedyAdmin = {
                             var image_url = uploaded_image.toJSON().url;
                             jQuery('#image_preview').attr('src', image_url);
                             jQuery('#image').val(image_url);
+                            jQuery('#icon').val(image_url);
+                            jQuery('.bulk-push-wr .right .pp img').attr('src', image_url);
                             speedyAdmin.setRegistrationPreview();
                         });
                 });
@@ -564,6 +586,22 @@ var speedyAdmin = {
                     speedyAdmin.setClearCookies();
                 });
 
+                jQuery('#welcomePush').click(function () {
+                    var validator = jQuery('#customWelcomeForm').validate();
+                    var isValid = validator.form();
+                    if (isValid) {
+                        speedy.options.isTest = '1';
+                        speedy.options.type = '1';
+                        speedy.initialize();
+                        setTimeout(function () {
+                            jQuery('#welcomePush').attr('disabled', true);
+                            setTimeout(function () {
+                                jQuery('#welcomePush').attr('disabled', false);
+                            }, 3000);
+                        }, 200);
+                    }
+                });
+
                 speedyAdmin.setEmoji();
 
             });
@@ -591,10 +629,20 @@ var speedyAdmin = {
     sendTestPush: function (subsId) {
 
         var data = {action: 'sendTestPush', subsId: subsId};
-        data.title = jQuery('#bulkTitle').val();
-        data.description = jQuery('#bulkDescription').val();
-        data.url = jQuery('#bulkUrl').val();
-        data.image = jQuery('#image').val();
+
+        if (jQuery('#bulkTitle').length > 0) {
+            data.title = jQuery('#bulkTitle').val();
+            data.description = jQuery('#bulkDescription').val();
+            data.url = jQuery('#bulkUrl').val();
+            data.image = jQuery('#image').val();
+        }
+
+        if (jQuery('#sp_welcome_title').length > 0) {
+            data.title = jQuery('#sp_welcome_title').val();
+            data.description = jQuery('#sp_welcome_description').val();
+            data.url = jQuery('#sp_welcome_url').val();
+            data.image = jQuery('#image').val();
+        }
 
         jQuery.post(ajaxurl, data, function (result) {
             console.log(result);

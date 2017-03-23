@@ -22,16 +22,22 @@ if ($_POST) {
 
 $setting = SpeedyHelpers::getSettingOptions('sp_general', true);
 $registrationType = SpeedyHelpers::getOption('sp_registrationType', $setting);
+$welcomeNotification = SpeedyHelpers::getOption('sp_welcomePush', $setting);
 $template = SpeedyHelpers::getOption('sp_template', $setting);
 $template = (isset($_GET['template'])) ? $_GET['template'] : $template;
 
-if ($setting && $registrationType == 2) {
-    $arrayPages = ['general' => 'General', 'registration' => 'Custom Registration', 'firebase' => 'Firebase'];
-    $arrayIcons = ['general' => 'fa fa-cog', 'registration' => 'fa fa-magic', 'firebase' => 'fa-cloud'];
-} else {
-    $arrayPages = ['general' => 'General', 'firebase' => 'Firebase'];
-    $arrayIcons = ['general' => 'fa fa-cog', 'firebase' => 'fa-cloud'];
+$arrayPages = array('general' => 'General');
+$arrayIcons = array('general' => 'fa fa-cog');
+if ($registrationType == 2) {
+    $arrayPages['registration'] = 'Custom Registration';
+    $arrayIcons['registration'] = 'fa fa-magic';
 }
+if ($welcomeNotification == 1) {
+    $arrayPages['welcome'] = 'Welcome Message';
+    $arrayIcons['welcome'] = 'fa fa-paper-plane';
+}
+$arrayPages['firebase'] = 'Firebase';
+$arrayIcons['firebase'] = 'fa fa-cloud';
 
 $colorScheme = 'danger';
 $activeTab = (isset($_GET['tab']) && isset($arrayPages[$_GET['tab']]) ? $_GET['tab'] : "general");

@@ -229,9 +229,10 @@ if (!class_exists("SpeedyHelpers")) {
                     $query = "UPDATE $table SET
                                 value = %s,
                                 updated_at = %s,
+                                status = %s,
                                 ip = %s
                               WHERE name = %s LIMIT 1";
-                    $result = $wpdb->query($wpdb->prepare($query, $value, $createdAt, $ip, $name));
+                    $result = $wpdb->query($wpdb->prepare($query, $value, $createdAt, '1', $ip, $name));
                 }
             }
 

@@ -28,6 +28,7 @@ $speedy['limit'] = array(
 // notification settings
 $speedy['notification'] = array(
     'sp_notification_icon_url' => SPEEDY_PLUGIN_URL . 'assets/images/empty-80.png',
+    'sp_notification_src_url' => SPEEDY_PLUGIN_URL . 'assets/images/default-80-white.png',
     'sp_notification_title' => __('Default notification title'),
     'sp_notification_description' => __('Default notification message'),
     'sp_notification_url' => site_url()
@@ -36,6 +37,7 @@ $speedy['notification'] = array(
 // general settings
 $speedy['sp_general'] = array(
     'sp_registrationType' => 0,
+    'sp_welcomePush' => 0,
     'sp_template' => 1,
     'sp_overlay' => 1,
     'sp_overlayTime' => 5000,
@@ -59,6 +61,16 @@ $speedy['sp_registration'] = array(
     'sp_registration_disallow' => __('Later'),
     'sp_registration_allow' => __('Allow'),
     'sp_registration_position' => 'topCenter'
+);
+
+// welcome notification settings
+$speedy['sp_welcome'] = array(
+    'icon' => SPEEDY_PLUGIN_URL . 'assets/images/empty-80.png',
+    'src' => SPEEDY_PLUGIN_URL . 'assets/images/default-80-white.png',
+    'title' => __('Welcome notification title'),
+    'description' => __('Welcome notification message'),
+    'tag' => '',
+    'url' => site_url()
 );
 
 // gcm settings

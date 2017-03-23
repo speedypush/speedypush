@@ -34,6 +34,25 @@ $defaultPostTypes = SpeedyPages::getDefaultPostTypes();
                     </fieldset>
                 </td>
             </tr>
+                <th scope="row">
+                    <?php SpeedyPages::showInfo(__('You can send welcome push notification for new subscribers.'), $setting); ?>
+                    <?php _e('Welcome Notification'); ?>
+                </th>
+                <td>
+                    <fieldset>
+                        <label title="passive">
+                            <input type="radio" name="sp_welcomePush"
+                                   value="0" <?php echo SpeedyHelpers::getOption('sp_welcomePush', $setting) == 0 ? 'checked' : ''; ?> />
+                            <?php _e('Disabled (Off)'); ?>
+                        </label><br>
+                        <label title="active">
+                            <input type="radio" name="sp_welcomePush"
+                                   value="1" <?php echo SpeedyHelpers::getOption('sp_welcomePush', $setting) == 1 ? 'checked' : ''; ?> />
+                            <?php _e('Send Welcome Message'); ?>
+                        </label><br>
+                    </fieldset>
+                </td>
+            </tr>
             <tr>
                 <th scope="row">
                     <?php SpeedyPages::showInfo(__('You can add overlay behind the Google native registration screen.'), $setting); ?>
@@ -49,7 +68,7 @@ $defaultPostTypes = SpeedyPages::getDefaultPostTypes();
                         <label title="active">
                             <input type="radio" name="sp_overlay"
                                    value="1" <?php echo SpeedyHelpers::getOption('sp_overlay', $setting) == 1 ? 'checked' : ''; ?> />
-                            <?php _e('Show'); ?>
+                            <?php _e('Show Overlay'); ?>
                         </label><br>
                     </fieldset>
                 </td>
@@ -69,7 +88,7 @@ $defaultPostTypes = SpeedyPages::getDefaultPostTypes();
                         <label title="active">
                             <input type="radio" name="sp_helpMessages"
                                    value="1" <?php echo SpeedyHelpers::getOption('sp_helpMessages', $setting) == 1 ? 'checked' : ''; ?> />
-                            <?php _e('Show'); ?>
+                            <?php _e('Show Messages'); ?>
                         </label><br>
                     </fieldset>
                 </td>
@@ -89,7 +108,7 @@ $defaultPostTypes = SpeedyPages::getDefaultPostTypes();
                         <label title="active">
                             <input type="radio" name="sp_gaEvent"
                                    value="1" <?php echo SpeedyHelpers::getOption('sp_gaEvent', $setting) == 1 ? 'checked' : ''; ?> />
-                            <?php _e('Send'); ?>
+                            <?php _e('Send Event'); ?>
                         </label><br>
                     </fieldset>
                 </td>
