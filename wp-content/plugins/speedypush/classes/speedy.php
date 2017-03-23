@@ -551,11 +551,11 @@ if (!class_exists('Speedy')) {
         {
             global $wpdb;
             $json = false;
-            $ttl = date('Y-m-d H:i:s', strtotime('+10 seconds')); // Test push time limit (10 seconds)
+            $ttl = date('Y-m-d H:i:s', strtotime('-10 seconds')); // Test push time limit (10 seconds)
             $table = $wpdb->prefix . 'speedy_settings';
             
             $query = "SELECT id, name, value FROM $table 
-                    WHERE status = %s AND updated_at < %s AND name IN ('sp_welcome', 'sp_testPush') 
+                    WHERE status = %s AND updated_at > %s AND name IN ('sp_welcome', 'sp_testPush') 
                     ORDER BY name ASC LIMIT 1";
             $data = $wpdb->get_row($wpdb->prepare($query, '1', $ttl));
             
