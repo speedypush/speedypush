@@ -1,6 +1,6 @@
 <?php
 
-SpeedyAdmin::updateVersion();
+SpeedyPages::updateVersion();
 $gcm = SpeedyHelpers::getSettingOptions('sp_gcm', true);
 
 ?>

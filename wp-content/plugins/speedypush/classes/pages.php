@@ -233,5 +233,218 @@ if (!class_exists("SpeedyPages")) {
             return $postTypes;
         }
 
+        /**
+         * Update setting for settings pages
+         * @param $type
+         * @return array|bool
+         */
+        public static function updateSettings($type)
+        {
+            global $speedy;
+            $data = array();
+
+            foreach ($speedy[$type] as $key => $value) {
+                $data[$key] = isset($_POST[$key]) ? $_POST[$key] : $value;
+            }
+
+            $result = SpeedyHelpers::addSetting($type, json_encode($data));
+
+            return ($result) ? $data : false;
+        }
+
+        /**
+         * Update faulty pushes
+         * @return mixed
+         */
+        public static function updateFaultyPushes()
+        {
+            global $wpdb;
+            $updatedAt = date('Y-m-d H:i:s', strtotime('-15 minutes'));
+            $table = $wpdb->prefix . 'speedy_pushes';
+
+            $query = "UPDATE $table SET status = %d WHERE scheduled_at < %s AND status != %d";
+            $result = $wpdb->query($wpdb->prepare($query, '0', $updatedAt, '0'));
+
+            return $result;
+        }
+
+        /**
+         * Calculate total statistic data
+         * @param array $stats
+         * @return array
+         */
+        public static function setStatisticData($stats)
+        {
+            global $chartOptions;
+            $dataHelper = [];
+            $datas = [
+                'chartOptions' => $chartOptions,
+                'dates' => [],
+                'statTypes' => [],
+                'logs' => [],
+            ];
+
+            if ($stats) {
+
+                // log types arrays
+                foreach ($chartOptions as $logType => $opt) {
+                    $datas['statTypes'][$logType] = 0;
+                }
+
+                // dates array
+                foreach ($stats as $log) {
+                    $date = date('d M', strtotime($log->log_date));
+                    if (!isset($dataHelper[$date])) {
+                        $dataHelper[$date] = [];
+                    }
+
+                    if (!in_array($date, $datas['dates'])) {
+                        array_push($datas['dates'], $date);
+                    }
+                }
+
+                // logs array
+                foreach ($stats as $log) {
+                    $date = date('d M', strtotime($log->log_date));
+                    $dataHelper[$date]['logs'] = $datas['statTypes'];
+                }
+
+                // fill log datas
+                foreach ($stats as $log) {
+                    $date = date('d M', strtotime($log->log_date));
+                    $dataHelper[$date]['logs'][$log->log_type] = $log->total_count;
+                }
+
+                unset($stats);
+
+                // parse log datas
+                foreach ($dataHelper as $date => $logs) {
+                    foreach ($logs as $log) {
+                        foreach ($log as $logType => $totalCount) {
+                            $datas['logs'][$logType][] = $totalCount;
+                        }
+                    }
+                }
+
+                foreach ($chartOptions as $logId => $log) {
+                    $datas['total'][$log['label']] = (isset($datas['logs'][$logId])) ? array_sum($datas['logs'][$logId]) : 0;
+                }
+
+                $datas['total']['CTR'] = self::getConversionRate($datas['total']['Click'], $datas['total']['Impression']);
+                $datas['total']['SCR'] = self::getConversionRate($datas['total']['Sales'], $datas['total']['Impression']);
+            }
+
+            return $datas;
+        }
+
+        /**
+         * Get total statistic data
+         * @param bool $startDate
+         * @param bool $endDate
+         * @return array
+         */
+        public static function getTotalStatistics($startDate = false, $endDate = false)
+        {
+            global $wpdb;
+            global $speedy;
+            $startDate = ($startDate) ? $startDate : date('Y-m-d', $speedy['limit']['startDate']);
+            $endDate = ($endDate) ? $endDate : date('Y-m-d');
+            $table = $wpdb->prefix . 'speedy_total_logs';
+
+            $query = "SELECT SUM(total_count) as total_count, log_type, log_date FROM $table 
+                WHERE (log_date BETWEEN %s AND %s) AND (log_type BETWEEN 1 AND 5)
+                GROUP BY log_date, log_type ORDER BY log_date";
+            $logs = $wpdb->get_results($wpdb->prepare($query, $startDate, $endDate));
+
+            $total = self::setStatisticData($logs);
+
+            return $total;
+        }
+
+        /**
+         * Get registration screen statistic data
+         * @param bool $startDate
+         * @param bool $endDate
+         * @return array
+         */
+        public static function getRegistrationStatistics($startDate = false, $endDate = false)
+        {
+            global $wpdb;
+            global $statTypes;
+            $stats = array();
+            $table = $wpdb->prefix . 'speedy_total_logs';
+            $logs = array('registration', 'native', 'custom');
+
+            if ($logs) {
+
+                foreach ($logs as $log) {
+                    $logType = $statTypes[$log];
+                    $query = "SELECT SUM(total_count) as total FROM $table WHERE log_type = $logType" .
+                        (($startDate && $endDate) ? " AND (log_date BETWEEN '$startDate' AND '$endDate')" : '');
+                    $stats[$log] = $wpdb->get_var($query);
+                    $stats['totals'][] = "'" . $stats[$log] . "'";
+                    $stats['labels'][] = "'" . ucfirst($log) . "'";
+                }
+
+                $stats['labels'] = implode(',', $stats['labels']);
+                $stats['totals'] = implode(',', $stats['totals']);
+
+                $stats['DCR'] = self::getConversionRate($stats['registration'], $stats['native']);
+                $stats['CCR'] = self::getConversionRate($stats['registration'], $stats['custom']);
+            }
+
+            return $stats;
+        }
+
+        /**
+         * Update speedy version
+         */
+        public static function updateVersion()
+        {
+            global $wpdb;
+            global $speedy;
+
+            // Firstly create tables
+            SpeedyAdmin::createTables();
+
+            $settingsTable = $wpdb->prefix . 'speedy_settings';
+            $optionsTable = $wpdb->prefix . 'options';
+
+            $query = "SELECT * FROM $settingsTable WHERE name = %s LIMIT 1";
+            $version = $wpdb->query($wpdb->prepare($query, 'sp_version'));
+
+            if (!$version) { // Version control
+
+                // Move settings (delete old settings and move speedy_settings table)
+                $settings = array();
+                $options = array('sp_general', 'sp_registration', 'sp_gcm');
+
+                foreach ($options as $option) {
+                    foreach ($speedy[$option] as $key => $value) {
+                        $settings[$option][$key] = get_option($key, $value);
+                    }
+                }
+
+                foreach ($settings as $name => $data) {
+                    $json = json_encode($data);
+                    $result = SpeedyHelpers::addSetting($name, $json);
+
+                    if ($result) {
+
+                        foreach ($data as $key => $value) {
+                            $query = "DELETE FROM $optionsTable WHERE option_name = %s";
+                            $wpdb->query($wpdb->prepare($query, $key));
+                        }
+                    }
+                }
+            }
+
+            // Update speedy load status
+            SpeedyAdmin::updateLoadStatus();
+
+            // Add lastest version
+            SpeedyHelpers::addSetting('sp_version', SPEEDY_VERSION);
+        }
+
     }
 }

@@ -2,7 +2,7 @@
 
 if ($_POST) {
     $type = (isset($_POST['type'])) ? $_POST['type'] : null;
-    SpeedyAdmin::updateSettings($type);
+    SpeedyPages::updateSettings($type);
     SpeedyAdmin::updateStaticFiles();
     SpeedyAdmin::updateLoadStatus();
 
