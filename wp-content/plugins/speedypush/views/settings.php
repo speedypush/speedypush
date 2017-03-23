@@ -22,7 +22,7 @@ if ($_POST) {
 
 $setting = SpeedyHelpers::getSettingOptions('sp_general', true);
 $registrationType = SpeedyHelpers::getOption('sp_registrationType', $setting);
-$welcomeNotification = SpeedyHelpers::getOption('sp_welcomeNotification', $setting);
+$welcomeNotification = SpeedyHelpers::getOption('sp_welcomePush', $setting);
 $template = SpeedyHelpers::getOption('sp_template', $setting);
 $template = (isset($_GET['template'])) ? $_GET['template'] : $template;
 

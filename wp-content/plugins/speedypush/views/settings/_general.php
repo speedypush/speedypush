@@ -41,13 +41,13 @@ $defaultPostTypes = SpeedyPages::getDefaultPostTypes();
                 <td>
                     <fieldset>
                         <label title="passive">
-                            <input type="radio" name="sp_welcomeNotification"
-                                   value="0" <?php echo SpeedyHelpers::getOption('sp_welcomeNotification', $setting) == 0 ? 'checked' : ''; ?> />
+                            <input type="radio" name="sp_welcomePush"
+                                   value="0" <?php echo SpeedyHelpers::getOption('sp_welcomePush', $setting) == 0 ? 'checked' : ''; ?> />
                             <?php _e('Disabled (Off)'); ?>
                         </label><br>
                         <label title="active">
-                            <input type="radio" name="sp_welcomeNotification"
-                                   value="1" <?php echo SpeedyHelpers::getOption('sp_welcomeNotification', $setting) == 1 ? 'checked' : ''; ?> />
+                            <input type="radio" name="sp_welcomePush"
+                                   value="1" <?php echo SpeedyHelpers::getOption('sp_welcomePush', $setting) == 1 ? 'checked' : ''; ?> />
                             <?php _e('Send Welcome Message'); ?>
                         </label><br>
                     </fieldset>

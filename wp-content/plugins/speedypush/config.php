@@ -37,7 +37,7 @@ $speedy['notification'] = array(
 // general settings
 $speedy['sp_general'] = array(
     'sp_registrationType' => 0,
-    'sp_welcomeNotification' => 0,
+    'sp_welcomePush' => 0,
     'sp_template' => 1,
     'sp_overlay' => 1,
     'sp_overlayTime' => 5000,

@@ -62,6 +62,29 @@ if (!class_exists('Speedy')) {
                 }
             }
         }
+        
+        /**
+         * Check welcome notification for subscriber
+         * @param $subsId
+         * @return int
+         */
+        public static function checkWelcomePush($subsId)
+        {
+            $result = 0;
+            $spGeneral = SpeedyHelpers::getSettingOptions();
+            $welcome = SpeedyHelpers::getOption('sp_welcomePush', $spGeneral);
+            
+            if ($welcome == '1') {
+                
+                require_once(SPEEDY_PLUGIN_DIR . 'classes/admin.php');
+                
+                $sendingType = SpeedyHelpers::getOption('sp_pushSendingType', $spGeneral);
+                $result = SpeedyAdmin::sendWelcomePush($subsId, $sendingType);
+            }
+            
+            return $result;
+        }
+        
 
         /**
          * Ajax save registration tokens
@@ -111,7 +134,8 @@ if (!class_exists('Speedy')) {
                         if ($subscriptionStats) {
                             $response['subsStat'] = self::setSubscriptionStats($subscriptionStats, true);
                         }
-
+                        
+                        $response['welcome'] = self::checkWelcomePush($subscriptionId);
                         $response['status'] = 1;
                         $response['message'] = 'successful';
                         $response['subsId'] = $subscriptionId;
