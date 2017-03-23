@@ -766,32 +766,28 @@ if (!class_exists("SpeedyAdmin")) {
                     $response['message'] = 'successful';
             	}
             } else { // Simple
-            
-                $result = SpeedyHelpers::addSetting('sp_testPush', $pushData);
-                if ($result) {
-            
-                    $subsIds = self::getSubscribers(null, 1, 0, $subsId);
                 
-                    if ($subsIds) {
-
-                        $chrome = isset($subsIds['ch']) ? $subsIds['ch'] : null;
-                        $firefox = isset($subsIds['fi']) ? $subsIds['fi'] : null;
-
-                        if ($chrome) {
-                            $result = self::sendChromePush($chrome['subsIds']);
-                            $subsId = $chrome['subsIds'];
-                        }
-
-                        if ($firefox) {
-                            foreach ($firefox['subsIds'] as $subsId) {
-                                $result = self::sendFirefoxPush($subsId);
-                            }
-                        }
+                $subsIds = self::getSubscribers(null, 1, 0, $subsId);
+            
+                if ($subsIds) {
                     
-                        $response['status'] = 1;
-                        $response['message'] = 'successful';
-                        $response['subsIds'] = $subsId;
+                    $chrome = isset($subsIds['ch']) ? $subsIds['ch'] : null;
+                    $firefox = isset($subsIds['fi']) ? $subsIds['fi'] : null;
+                    
+                    if ($chrome) {
+                        $result = self::sendChromePush($chrome['subsIds']);
+                        $subsId = $chrome['subsIds'];
                     }
+                    
+                    if ($firefox) {
+                        foreach ($firefox['subsIds'] as $subsId) {
+                            $result = self::sendFirefoxPush($subsId);
+                        }
+                    }
+                    
+                    $response['status'] = 1;
+                    $response['message'] = 'successful';
+                    $response['subsIds'] = $subsId;
                 }
             }
             
@@ -811,24 +807,25 @@ if (!class_exists("SpeedyAdmin")) {
             if ($subsId && $subsId > 0) {
 
                 global $speedy;
-                $spGeneral = SpeedyHelpers::getSettingOptions();
                 $notification = $speedy['notification'];
+                $spGeneral = SpeedyHelpers::getSettingOptions();
+                $sendingType = SpeedyHelpers::getOption('sp_pushSendingType', $spGeneral);
                 $pushId = rand(9999, 99999);
-                
-                $url = isset($_POST['url']) ? $_POST['url'] : $notification['sp_notification_url'];
-                $urlValidate = parse_url($url, PHP_URL_QUERY);
-                $url = ($urlValidate) ? ($url . '&testPushId=' . $pushId) : ($url . '?testPushId=' . $pushId);
     
                 $data['notification'] = array(
                     'title' => isset($_POST['title']) ? $_POST['title'] : $notification['sp_notification_title'],
                     'description' => isset($_POST['description']) ? $_POST['description'] : $notification['sp_notification_description'],
                     'icon' => isset($_POST['image']) ? $_POST['image'] : $notification['sp_notification_icon_url'],
-                    'tag' => 'tag_test_' . $pushId,
-                    'url' => $url
+                    'url' => isset($_POST['url']) ? $_POST['url'] : $notification['sp_notification_url'],
+                    'tag' => 'tag_test_' . $pushId
                 );
                 
                 $pushData = json_encode($data['notification']);
-                $sendingType = SpeedyHelpers::getOption('sp_pushSendingType', $spGeneral);
+                
+                if ($sendingType != 1) {
+                    $pushData = SpeedyHelpers::addSetting('sp_testPush', $pushData);
+                }
+                
                 $response = self::sendPushBySubsId($subsId, $pushData, $sendingType, $response);
             }
     
@@ -849,25 +846,27 @@ if (!class_exists("SpeedyAdmin")) {
             $updatedAt = SpeedyHelpers::getDateNow();
             $table = $wpdb->prefix . 'speedy_settings';
             $type = 'sp_welcome';
-            $welcome = SpeedyHelpers::getSettingOptions('sp_welcome', true);
-            $pushId = rand(9999, 99999);
-        
-            $url = SpeedyHelpers::getOption('url', $welcome, $type);
-            $urlValidate = parse_url($url, PHP_URL_QUERY);
-            $url = ($urlValidate) ? ($url . '&testPushId=' . $pushId) : ($url . '?testPushId=' . $pushId);
-
-            $data['notification'] = array(
-                'title' => SpeedyHelpers::getOption('title', $welcome, $type),
-                'description' => SpeedyHelpers::getOption('description', $welcome, $type),
-                'icon' => SpeedyHelpers::getOption('icon', $welcome, $type),
-                'tag' => 'tag_welcome_' . $pushId,
-                'url' => $url
-            );
             
-            $query = "UPDATE $table SET status = %s, updated_at = %s WHERE name = %s LIMIT 1";
-            $result = $wpdb->query($wpdb->prepare($query, '1', $updatedAt, $type));
+            if ($sendingType == 1) {
+                
+                $welcome = SpeedyHelpers::getSettingOptions('sp_welcome', true);
+                $pushId = rand(9999, 99999);
+    
+                $data['notification'] = array(
+                    'title' => SpeedyHelpers::getOption('title', $welcome, $type),
+                    'description' => SpeedyHelpers::getOption('description', $welcome, $type),
+                    'icon' => SpeedyHelpers::getOption('icon', $welcome, $type),
+                    'url' => SpeedyHelpers::getOption('url', $welcome, $type),
+                    'tag' => 'tag_welcome_' . $pushId
+                );
+                
+                $pushData = json_encode($data['notification']);
+            } else {
+                
+                $query = "UPDATE $table SET status = %s, updated_at = %s WHERE name = %s LIMIT 1";
+                $pushData = $wpdb->query($wpdb->prepare($query, '1', $updatedAt, $type));
+            }
             
-            $pushData = json_encode($data['notification']);
             $response = self::sendPushBySubsId($subsId, $pushData, $sendingType, $response);
             
             return ($response) ? 1 : 0;
