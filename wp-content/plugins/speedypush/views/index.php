@@ -1,4 +1,4 @@
-<?php if (isset($_GET['update'])) { SpeedyAdmin::updateVersion(); } ?>
+<?php if (isset($_GET['update'])) { SpeedyPages::updateVersion(); } ?>
 <?php $version = SpeedyHelpers::getSetting('sp_version'); ?>
 
 <div class="speedy-container page-welcome">

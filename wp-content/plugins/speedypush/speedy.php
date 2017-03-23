@@ -35,6 +35,7 @@ if (class_exists("Speedy")) {
 
 if (is_admin()) { // If admin is loged in administration panel
 
+    require_once(SPEEDY_PLUGIN_DIR . 'config.admin.php');
     require_once(SPEEDY_PLUGIN_DIR . 'classes/pages.php');
     require_once(SPEEDY_PLUGIN_DIR . 'classes/admin.php');
     require_once(SPEEDY_PLUGIN_DIR . 'classes/widgets.php');

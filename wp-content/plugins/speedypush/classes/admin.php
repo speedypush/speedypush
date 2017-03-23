@@ -64,7 +64,7 @@ if (!class_exists("SpeedyAdmin")) {
                 'data' => []
             );
 
-            $methods = array('getPushes', 'getExistingPosts', 'getSubscriptions', 'getStats');
+            $methods = array('getExistingPosts', 'getPushes', 'getSubscriptions', 'getStats');
 
             if (in_array($params['method'], $methods)) {
                 $method = $params['method'];
@@ -115,104 +115,6 @@ if (!class_exists("SpeedyAdmin")) {
             wp_enqueue_script('sweetalert-js', SPEEDY_PLUGIN_URL . 'assets/library/sweetalert/sweetalert.min.js', array('jquery'), SPEEDY_VERSION);
             wp_enqueue_script('caret-js', SPEEDY_PLUGIN_URL . 'assets/library/caret/jquery.caret.min.js', array('jquery'), SPEEDY_VERSION);
             wp_enqueue_script('admin-js', SPEEDY_PLUGIN_URL . 'assets/js/speedy.admin.js', array('jquery'), SPEEDY_VERSION);
-        }
-
-        /**
-         * Add menu list to panel
-         */
-        public static function speedyPluginMenu()
-        {
-            global $menu;
-            $spGeneral = SpeedyHelpers::getSettingOptions();
-            $access = SpeedyHelpers::getOption('sp_accessLevel', $spGeneral);
-
-            $menu['45.1'] = array('', 'read', 'separator-speedy', '', 'wp-menu-separator');
-
-            add_menu_page('Speedy', 'Speedy', $access, 'speedy-plugin', array('SpeedyAdmin', 'pageWelcome'), 'dashicons-image-rotate', '45.2');
-            add_submenu_page('speedy-plugin', 'New Push', 'New Push', $access, 'speedy-new', array('SpeedyAdmin', 'pageNewPush'));
-            add_submenu_page('speedy-plugin', 'Pushes', 'Pushes', $access, 'speedy-pushes', array('SpeedyAdmin', 'pagePushes'));
-            add_submenu_page('speedy-plugin', 'Statistics', 'Statistics', $access, 'speedy-statistics', array('SpeedyAdmin', 'pageStatistics'));
-            add_submenu_page('speedy-plugin', 'Subscribers', 'Subscribers', $access, 'speedy-subscribers', array('SpeedyAdmin', 'pageSubscribers'));
-            add_submenu_page('speedy-plugin', 'Settings', 'Settings', $access, 'speedy-settings', array('SpeedyAdmin', 'pageSettings'));
-        }
-
-        /**
-         * Welcome page
-         */
-        public static function pageWelcome()
-        {
-            $path = SPEEDY_PLUGIN_DIR . 'views/';
-
-            require_once $path . 'index.php';
-            require_once $path . 'components/_footer.php';
-        }
-
-        /**
-         * New push page
-         */
-        public static function pageNewPush()
-        {
-            update_option('thumbnail_size_w', 160);
-            update_option('thumbnail_size_h', 160);
-            update_option('thumbnail_crop', 1);
-            wp_enqueue_media();
-
-            $path = SPEEDY_PLUGIN_DIR . 'views/';
-
-            require_once $path . 'newpush.php';
-            require_once $path . 'components/_body_tabs.php';
-            require_once $path . 'components/_footer.php';
-
-        }
-
-        /**
-         * Pushes page (Existing pushes)
-         */
-        public static function pagePushes()
-        {
-            $path = SPEEDY_PLUGIN_DIR . 'views/';
-
-            require_once $path . 'pushes.php';
-            require_once $path . 'components/_body_tabs.php';
-            require_once $path . 'components/_footer.php';
-        }
-
-        /**
-         * Statistics page
-         */
-        public static function pageStatistics()
-        {
-            $path = SPEEDY_PLUGIN_DIR . 'views/';
-
-            require_once $path . 'statistics.php';
-            require_once $path . 'components/_body_tabs.php';
-            require_once $path . 'components/_footer.php';
-        }
-
-        /**
-         * Subscribers page
-         */
-        public static function pageSubscribers()
-        {
-            $path = SPEEDY_PLUGIN_DIR . 'views/';
-
-            require_once $path . 'subscribers.php';
-            require_once $path . 'components/_body_tabs.php';
-            require_once $path . 'components/_footer.php';
-        }
-
-        /**
-         * Settings page
-         */
-        public static function pageSettings()
-        {
-            wp_enqueue_media();
-
-            $path = SPEEDY_PLUGIN_DIR . 'views/';
-
-            require_once $path . 'settings.php';
-            require_once $path . 'components/_body_tabs.php';
-            require_once $path . 'components/_footer.php';
         }
 
         /**
@@ -456,7 +358,7 @@ if (!class_exists("SpeedyAdmin")) {
                 foreach ($pushes as $push) {
 
                     $data = (isset($logData[$push->id])) ? $logData[$push->id] : array();
-                    $stats = self::setStatisticData($data);
+                    $stats = SpeedyPages::setStatisticData($data);
                     $data = '';
 
                     foreach ($stats['statTypes'] as $statType => $value) {
@@ -896,22 +798,6 @@ if (!class_exists("SpeedyAdmin")) {
         }
 
         /**
-         * Update faulty pushes
-         * @return mixed
-         */
-        public static function updateFaultyPushes()
-        {
-            global $wpdb;
-            $updatedAt = date('Y-m-d H:i:s', strtotime('-15 minutes'));
-            $table = $wpdb->prefix . 'speedy_pushes';
-
-            $query = "UPDATE $table SET status = %d WHERE scheduled_at < %s AND status != %d";
-            $result = $wpdb->query($wpdb->prepare($query, '0', $updatedAt, '0'));
-
-            return $result;
-        }
-
-        /**
          * Get subscribers for sending push
          * @param null $type
          * @param int $limit
@@ -981,6 +867,104 @@ if (!class_exists("SpeedyAdmin")) {
             );
 
             return Speedy::statActions($stat);
+        }
+
+        /**
+         * Add menu list to panel
+         */
+        public static function speedyPluginMenu()
+        {
+            global $menu;
+            $spGeneral = SpeedyHelpers::getSettingOptions();
+            $access = SpeedyHelpers::getOption('sp_accessLevel', $spGeneral);
+
+            $menu['45.1'] = array('', 'read', 'separator-speedy', '', 'wp-menu-separator');
+
+            add_menu_page('Speedy', 'Speedy', $access, 'speedy-plugin', array('SpeedyAdmin', 'pageWelcome'), 'dashicons-image-rotate', '45.2');
+            add_submenu_page('speedy-plugin', 'New Push', 'New Push', $access, 'speedy-new', array('SpeedyAdmin', 'pageNewPush'));
+            add_submenu_page('speedy-plugin', 'Pushes', 'Pushes', $access, 'speedy-pushes', array('SpeedyAdmin', 'pagePushes'));
+            add_submenu_page('speedy-plugin', 'Statistics', 'Statistics', $access, 'speedy-statistics', array('SpeedyAdmin', 'pageStatistics'));
+            add_submenu_page('speedy-plugin', 'Subscribers', 'Subscribers', $access, 'speedy-subscribers', array('SpeedyAdmin', 'pageSubscribers'));
+            add_submenu_page('speedy-plugin', 'Settings', 'Settings', $access, 'speedy-settings', array('SpeedyAdmin', 'pageSettings'));
+        }
+
+        /**
+         * Welcome page
+         */
+        public static function pageWelcome()
+        {
+            $path = SPEEDY_PLUGIN_DIR . 'views/';
+
+            require_once $path . 'index.php';
+            require_once $path . 'components/_footer.php';
+        }
+
+        /**
+         * New push page
+         */
+        public static function pageNewPush()
+        {
+            update_option('thumbnail_size_w', 160);
+            update_option('thumbnail_size_h', 160);
+            update_option('thumbnail_crop', 1);
+            wp_enqueue_media();
+
+            $path = SPEEDY_PLUGIN_DIR . 'views/';
+
+            require_once $path . 'newpush.php';
+            require_once $path . 'components/_body_tabs.php';
+            require_once $path . 'components/_footer.php';
+
+        }
+
+        /**
+         * Pushes page (Existing pushes)
+         */
+        public static function pagePushes()
+        {
+            $path = SPEEDY_PLUGIN_DIR . 'views/';
+
+            require_once $path . 'pushes.php';
+            require_once $path . 'components/_body_tabs.php';
+            require_once $path . 'components/_footer.php';
+        }
+
+        /**
+         * Statistics page
+         */
+        public static function pageStatistics()
+        {
+            $path = SPEEDY_PLUGIN_DIR . 'views/';
+
+            require_once $path . 'statistics.php';
+            require_once $path . 'components/_body_tabs.php';
+            require_once $path . 'components/_footer.php';
+        }
+
+        /**
+         * Subscribers page
+         */
+        public static function pageSubscribers()
+        {
+            $path = SPEEDY_PLUGIN_DIR . 'views/';
+
+            require_once $path . 'subscribers.php';
+            require_once $path . 'components/_body_tabs.php';
+            require_once $path . 'components/_footer.php';
+        }
+
+        /**
+         * Settings page
+         */
+        public static function pageSettings()
+        {
+            wp_enqueue_media();
+
+            $path = SPEEDY_PLUGIN_DIR . 'views/';
+
+            require_once $path . 'settings.php';
+            require_once $path . 'components/_body_tabs.php';
+            require_once $path . 'components/_footer.php';
         }
 
         /**
@@ -1098,139 +1082,16 @@ if (!class_exists("SpeedyAdmin")) {
         }
 
         /**
-         * Removes all connection options
+         * Update speedy ready to use status
+         * @return false|int
          */
-        public static function pluginDeactivation()
+        public static function updateLoadStatus()
         {
+            $general = SpeedyHelpers::getSettingOptions('sp_general', true);
+            $general['sp_isLoad'] = (SpeedyHelpers::checkManifestJsonFile()) ? 1 : 0;
+            $result = SpeedyHelpers::addSetting('sp_general', json_encode($general));
 
-        }
-
-        /**
-         * Calculate total statistic data
-         * @param array $stats
-         * @return array
-         */
-        private static function setStatisticData($stats)
-        {
-            global $chartOptions;
-            $dataHelper = [];
-            $datas = [
-                'chartOptions' => $chartOptions,
-                'dates' => [],
-                'statTypes' => [],
-                'logs' => [],
-            ];
-
-            if ($stats) {
-
-                // log types arrays
-                foreach ($chartOptions as $logType => $opt) {
-                    $datas['statTypes'][$logType] = 0;
-                }
-
-                // dates array
-                foreach ($stats as $log) {
-                    $date = date('d M', strtotime($log->log_date));
-                    if (!isset($dataHelper[$date])) {
-                        $dataHelper[$date] = [];
-                    }
-
-                    if (!in_array($date, $datas['dates'])) {
-                        array_push($datas['dates'], $date);
-                    }
-                }
-
-                // logs array
-                foreach ($stats as $log) {
-                    $date = date('d M', strtotime($log->log_date));
-                    $dataHelper[$date]['logs'] = $datas['statTypes'];
-                }
-
-                // fill log datas
-                foreach ($stats as $log) {
-                    $date = date('d M', strtotime($log->log_date));
-                    $dataHelper[$date]['logs'][$log->log_type] = $log->total_count;
-                }
-
-                unset($stats);
-
-                // parse log datas
-                foreach ($dataHelper as $date => $logs) {
-                    foreach ($logs as $log) {
-                        foreach ($log as $logType => $totalCount) {
-                            $datas['logs'][$logType][] = $totalCount;
-                        }
-                    }
-                }
-
-                foreach ($chartOptions as $logId => $log) {
-                    $datas['total'][$log['label']] = (isset($datas['logs'][$logId])) ? array_sum($datas['logs'][$logId]) : 0;
-                }
-
-                $datas['total']['CTR'] = SpeedyPages::getConversionRate($datas['total']['Click'], $datas['total']['Impression']);
-                $datas['total']['SCR'] = SpeedyPages::getConversionRate($datas['total']['Sales'], $datas['total']['Impression']);
-            }
-
-            return $datas;
-        }
-
-        /**
-         * Get total statistic data
-         * @param bool $startDate
-         * @param bool $endDate
-         * @return array
-         */
-        public static function getTotalStatistics($startDate = false, $endDate = false)
-        {
-            global $wpdb;
-            global $speedy;
-            $startDate = ($startDate) ? $startDate : date('Y-m-d', $speedy['limit']['startDate']);
-            $endDate = ($endDate) ? $endDate : date('Y-m-d');
-            $table = $wpdb->prefix . 'speedy_total_logs';
-
-            $query = "SELECT SUM(total_count) as total_count, log_type, log_date FROM $table 
-                WHERE (log_date BETWEEN %s AND %s) AND (log_type BETWEEN 1 AND 5)
-                GROUP BY log_date, log_type ORDER BY log_date";
-            $logs = $wpdb->get_results($wpdb->prepare($query, $startDate, $endDate));
-
-            $total = self::setStatisticData($logs);
-
-            return $total;
-        }
-
-        /**
-         * Get registration screen statistic data
-         * @param bool $startDate
-         * @param bool $endDate
-         * @return array
-         */
-        public static function getRegistrationStatistics($startDate = false, $endDate = false)
-        {
-            global $wpdb;
-            global $statTypes;
-            $stats = array();
-            $table = $wpdb->prefix . 'speedy_total_logs';
-            $logs = array('registration', 'native', 'custom');
-            
-            if ($logs) {
-                
-                foreach ($logs as $log) {
-                    $logType = $statTypes[$log];
-                    $query = "SELECT SUM(total_count) as total FROM $table WHERE log_type = $logType" .
-                        (($startDate && $endDate) ? " AND (log_date BETWEEN '$startDate' AND '$endDate')" : '');
-                    $stats[$log] = $wpdb->get_var($query);
-                    $stats['totals'][] = "'" . $stats[$log] . "'";
-                    $stats['labels'][] = "'" . ucfirst($log) . "'";
-                }
-                
-                $stats['labels'] = implode(',', $stats['labels']);
-                $stats['totals'] = implode(',', $stats['totals']);
-                
-                $stats['DCR'] = SpeedyPages::getConversionRate($stats['registration'], $stats['native']);
-                $stats['CCR'] = SpeedyPages::getConversionRate($stats['registration'], $stats['custom']);
-            }
-
-            return $stats;
+            return $result;
         }
 
         /**
@@ -1255,85 +1116,11 @@ if (!class_exists("SpeedyAdmin")) {
         }
 
         /**
-         * Update setting for settings pages
-         * @param $type
-         * @return array|bool
+         * Removes all connection options
          */
-        public static function updateSettings($type)
+        public static function pluginDeactivation()
         {
-            global $speedy;
-            $data = array();
 
-            foreach ($speedy[$type] as $key => $value) {
-                $data[$key] = isset($_POST[$key]) ? $_POST[$key] : $value;
-            }
-
-            $result = SpeedyHelpers::addSetting($type, json_encode($data));
-
-            return ($result) ? $data : false;
-        }
-
-        /**
-         * Update speedy ready to use status
-         * @return false|int
-         */
-        public static function updateLoadStatus()
-        {
-            $general = SpeedyHelpers::getSettingOptions('sp_general', true);
-            $general['sp_isLoad'] = (SpeedyHelpers::checkManifestJsonFile()) ? 1 : 0;
-            $result = SpeedyHelpers::addSetting('sp_general', json_encode($general));
-            
-            return $result;
-        }
-
-        /**
-         * Update speedy version
-         */
-        public static function updateVersion()
-        {
-            global $wpdb;
-            global $speedy;
-
-            // Firstly create tables
-            self::createTables();
-
-            $settingsTable = $wpdb->prefix . 'speedy_settings';
-            $optionsTable = $wpdb->prefix . 'options';
-
-            $query = "SELECT * FROM $settingsTable WHERE name = %s LIMIT 1";
-            $version = $wpdb->query($wpdb->prepare($query, 'sp_version'));
-
-            if (!$version) { // Version control
-
-                // Move settings (delete old settings and move speedy_settings table)
-                $settings = array();
-                $options = array('sp_general', 'sp_registration', 'sp_gcm');
-
-                foreach ($options as $option) {
-                    foreach ($speedy[$option] as $key => $value) {
-                        $settings[$option][$key] = get_option($key, $value);
-                    }
-                }
-
-                foreach ($settings as $name => $data) {
-                    $json = json_encode($data);
-                    $result = SpeedyHelpers::addSetting($name, $json);
-
-                    if ($result) {
-
-                        foreach ($data as $key => $value) {
-                            $query = "DELETE FROM $optionsTable WHERE option_name = %s";
-                            $wpdb->query($wpdb->prepare($query, $key));
-                        }
-                    }
-                }
-            }
-            
-            // Update speedy load status
-            self::updateLoadStatus();
-
-            // Add lastest version
-            SpeedyHelpers::addSetting('sp_version', SPEEDY_VERSION);
         }
 
     }
