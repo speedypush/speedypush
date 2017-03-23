@@ -62,7 +62,7 @@ if (!class_exists('Speedy')) {
                 }
             }
         }
-        
+
         /**
          * Check welcome notification for subscriber
          * @param $subsId
@@ -140,7 +140,7 @@ if (!class_exists('Speedy')) {
                         $response['message'] = 'successful';
                         $response['subsId'] = $subscriptionId;
                     }
-                } elseif ($token->subscription_id != $subsId || $token->auth_id != $authId || $token->p256dh != $p256dh || $token->token_status < 1) {
+                } elseif ($token->subscription_id != $subsId || $token->auth_id != $authId || $token->p256dh != $p256dh || $token->token_status < 2) {
 
                     $query = "UPDATE $table SET
                                   subscription_id = %s,
