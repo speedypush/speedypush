@@ -84,6 +84,7 @@ $push = array(
     </div>
     
     <input type="hidden" name="type" value="sp_welcome" />
+    <input type="hidden" name="tag" value="tag_welcome_<?php echo rand(9999, 99999); ?>" />
     <?php echo submit_button(); ?>
     <input type="button" id="welcomePush" class="button button-warning" value="<?php _e('Send as Test'); ?>"
         title="<?php _e('Custom Registration window shown again for testing on site.'); ?>" />

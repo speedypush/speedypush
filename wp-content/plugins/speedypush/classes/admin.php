@@ -769,9 +769,7 @@ if (!class_exists("SpeedyAdmin")) {
                     'description' => isset($_POST['description']) ? $_POST['description'] : $notification['sp_notification_description'],
                     'icon' => isset($_POST['image']) ? $_POST['image'] : $notification['sp_notification_icon_url'],
                     'tag' => 'tag_test_' . $pushId,
-                    'url' => $url,
-                    'status' => 1,
-                    'date' => SpeedyHelpers::getDateNow()
+                    'url' => $url
                 );
     
                 $pushData = json_encode($data['notification']);

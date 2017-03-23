@@ -549,17 +549,30 @@ if (!class_exists('Speedy')) {
          */
         public static function getPushTestData()
         {
-            $result = false;
-            $data = SpeedyHelpers::getSetting('sp_testPush');
+            global $wpdb;
+            $json = false;
+            $ttl = date('Y-m-d H:i:s', strtotime('+10 seconds')); // Test push time limit (10 seconds)
+            $table = $wpdb->prefix . 'speedy_settings';
+            
+            $query = "SELECT id, name, value FROM $table 
+                    WHERE status = %s AND updated_at < %s AND name IN ('sp_welcome', 'sp_testPush') 
+                    ORDER BY name ASC LIMIT 1";
+            $data = $wpdb->get_row($wpdb->prepare($query, '1', $ttl));
             
             if ($data && $data->value != null) {
+                
+                if ($data->name == 'sp_welcome') {
+                    $query = "UPDATE $table SET status = %s WHERE id = %s LIMIT 1";
+                    $result = $wpdb->query($wpdb->prepare($query, '0', $data->id));
+                }
+                
                 $notification = json_decode($data->value);
                 $notification->title = stripslashes($notification->title);
                 $notification->description = stripslashes($notification->description);
-                $result['notification'] = $notification;
+                $json['notification'] = $notification;
             }
             
-            return $result;
+            return $json;
         }
 
         /**
@@ -574,15 +587,6 @@ if (!class_exists('Speedy')) {
                 
                 if (!($pushId > 0)) {
                     $pushData = self::getPushTestData();
-                }
-                
-                // Test push time limit (10 seconds)
-                if ($pushData) {
-                    $createAt = $pushData['notification']->date;
-                    $limit = date('Y-m-d H:i:s', (strtotime($createAt) + 10));
-                    if ($limit < SpeedyHelpers::getDateNow()) {
-                        $pushData = false;
-                    }
                 }
                 
                 if (!$pushData) {

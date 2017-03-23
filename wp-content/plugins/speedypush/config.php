@@ -69,6 +69,7 @@ $speedy['sp_welcome'] = array(
     'src' => SPEEDY_PLUGIN_URL . 'assets/images/default-80-white.png',
     'title' => __('Welcome notification title'),
     'description' => __('Welcome notification message'),
+    'tag' => '',
     'url' => site_url()
 );
 
