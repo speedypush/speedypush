@@ -981,6 +981,7 @@ if (!class_exists("SpeedyAdmin")) {
                 self::createSwFile();
                 self::createManifestJsonFile();
                 self::createCustomCssFile();
+                self::createCustomJsFile(false);
             }
         }
 
@@ -1040,6 +1041,45 @@ if (!class_exists("SpeedyAdmin")) {
         {
             self::createSwFile();
             self::createManifestJsonFile();
+            self::createCustomJsFile();
+        }
+        
+        /**
+         * Create speedy.custom.js file
+         * @param bool $isAdd
+         */
+        public static function createCustomJsFile($isAdd = true)
+        {
+            $content = file_get_contents(SPEEDY_PLUGIN_DIR . 'assets/js/source/speedy.custom.js');
+
+            if ($isAdd) {
+                
+                $spGeneral = SpeedyHelpers::getSettingOptions();
+                
+                $options = array(
+                    'version' => SPEEDY_VERSION,
+                    'ajaxUrl' => admin_url('admin-ajax.php'),
+                    'swUrl' => site_url('/') . 'sw.js',
+                    'isTest' => 0,
+                    'isPanel' => 0,
+                    'type' => SpeedyHelpers::getOption('sp_registrationType', $spGeneral),
+                    'isLoad' => SpeedyHelpers::getOption('sp_isLoad', $spGeneral),
+                    'isScroll' => SpeedyHelpers::getOption('sp_isScroll', $spGeneral),
+                    'scroll' => SpeedyHelpers::getOption('sp_scroll', $spGeneral),
+                    'debug' => SpeedyHelpers::getOption('sp_debugMode', $spGeneral),
+                    'overlay' => SpeedyHelpers::getOption('sp_overlay', $spGeneral),
+                    'overlayTime' => SpeedyHelpers::getOption('sp_overlayTime', $spGeneral),
+                    'gaEvent' => SpeedyHelpers::getOption('sp_gaEvent', $spGeneral),
+                    'allowTime' => SpeedyHelpers::getOption('sp_registrationAllowTime', $spGeneral),
+                    'disallowTime' => SpeedyHelpers::getOption('sp_registrationDisallowTime', $spGeneral)
+                );
+                
+                $speedyOptions = 'var speedy_options = ' . json_encode($options);
+                
+                $result = str_replace('/* {{SPEEDY_CUSTOM_JS}} */', $speedyOptions, $content);
+            }
+            
+            self::copyFile($content, SPEEDY_PLUGIN_DIR . 'assets/js/', 'speedy.custom.js');
         }
 
         /**

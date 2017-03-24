@@ -9,5 +9,6 @@
 wp-content/plugins/speedypush/.idea/
 wp-content/plugins/speedypush/.idea
 wp-content/plugins/speedypush/assets/js/manifest.json
+wp-content/plugins/speedypush/assets/js/speedy.custom.js
 wp-content/plugins/speedypush/assets/css/speedy.custom.registration.css
 !README.md
