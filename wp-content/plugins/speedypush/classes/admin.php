@@ -1044,19 +1044,11 @@ if (!class_exists("SpeedyAdmin")) {
 
         /**
          * Create speedy.custom.registration.css file
-         * @param array $customCss
+         * @param string $customCss
          */
-        public static function createCustomCssFile($customCss = [])
+        public static function createCustomCssFile($customCss = '')
         {
-            $content = file_get_contents(SPEEDY_PLUGIN_DIR . 'assets/css/source/speedy.custom.registration.css');
-
-            if ($customCss) {
-                foreach ($customCss as $custom) {
-                    $content = str_replace($custom['replace'], $custom['css'], $content);
-                }
-            }
-            
-            self::copyFile($content, SPEEDY_PLUGIN_DIR . 'assets/css/', 'speedy.custom.registration.css');
+            self::copyFile($customCss, SPEEDY_PLUGIN_DIR . 'assets/css/', 'speedy.custom.registration.css');
         }
 
         /**

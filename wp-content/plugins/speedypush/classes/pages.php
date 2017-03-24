@@ -115,13 +115,7 @@ if (!class_exists("SpeedyPages")) {
             }
             
             if ($frontend) {
-                
-                $frontendCss = implode('', $frontend);
-
-                $customCss = array(
-                    array('replace' => '/* {{SPEEDY_CUSTOM_CSS}} */', 'css' => $frontendCss),
-                );
-                
+                $customCss = implode('', $frontend);
                 SpeedyAdmin::createCustomCssFile($customCss);
                 SpeedyHelpers::addSetting('sp_customRegistrationCss', json_encode($json));
             }
