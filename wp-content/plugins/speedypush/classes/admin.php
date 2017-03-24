@@ -1074,19 +1074,6 @@ if (!class_exists("SpeedyAdmin")) {
         }
 
         /**
-         * Update speedy ready to use status
-         * @return false|int
-         */
-        public static function updateLoadStatus()
-        {
-            $general = SpeedyHelpers::getSettingOptions('sp_general', true);
-            $general['sp_isLoad'] = (SpeedyHelpers::checkManifestJsonFile()) ? 1 : 0;
-            $result = SpeedyHelpers::addSetting('sp_general', json_encode($general));
-
-            return $result;
-        }
-
-        /**
          * Settings alert messages
          */
         public static function messageSettingsError()
@@ -1095,16 +1082,6 @@ if (!class_exists("SpeedyAdmin")) {
             $url = '<a href="' . admin_url() . 'admin.php?page=speedy-settings&tab=firebase">' . __('Firebase Settings!') . '</a>';
             $message = sprintf(__('Irks! An error has occurred. Please check speedy push %s'), $url);
             printf('<div id="swal" class="%1$s"><p>%2$s</p></div>', $class, $message);
-        }
-
-        /**
-         * Show messages
-         * @param $message
-         * @param $class
-         */
-        public static function addMessage($message, $class)
-        {
-            printf('<div id="swal" class="%1$s">%2$s</div>', $class, $message);
         }
 
         /**

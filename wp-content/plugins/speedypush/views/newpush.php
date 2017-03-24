@@ -15,8 +15,8 @@ if (!empty($_POST)) {
     $sendingType = SpeedyHelpers::getOption('sp_pushSendingType', $setting);
 
     if ($sendingType == '1' && !extension_loaded('gmp')) {
-        
-        SpeedyAdmin::addMessage(
+
+        SpeedyPages::addMessage(
             __('<p>Push notifications could not be sent via Payload.</p>
                 <p>Please install gmp package.</p>
                 <p><code>sudo apt-get install php5-gmp</code><p>or</p><code>apt-get install php7.0-gmp</code></p>'
@@ -63,8 +63,8 @@ if (!empty($_POST)) {
         
                 $minutes = ($hours * 60) + $minutes;
                 SpeedyAdmin::sendSchedulePush($pushId, $minutes);
-        
-                SpeedyAdmin::addMessage(__('Scheduled push campaign is successfully saved.'), 'noShow notice-success');
+
+                SpeedyPages::addMessage(__('Scheduled push campaign is successfully saved.'), 'noShow notice-success');
             } else {
         
                 if ($sendingType == '1') {
@@ -72,8 +72,8 @@ if (!empty($_POST)) {
                 } else {
                     SpeedyAdmin::sendPush($pushId);
                 }
-        
-                SpeedyAdmin::addMessage(__('All notifications sent successfully.'), 'noShow notice-success');
+
+                SpeedyPages::addMessage(__('All notifications sent successfully.'), 'noShow notice-success');
             }
         }
     }
