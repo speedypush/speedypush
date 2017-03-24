@@ -4,7 +4,7 @@ if ($_POST) {
     $type = (isset($_POST['type'])) ? $_POST['type'] : null;
     SpeedyPages::updateSettings($type);
     SpeedyAdmin::updateStaticFiles();
-    SpeedyAdmin::updateLoadStatus();
+    SpeedyPages::updateLoadStatus();
 
     if ($type == 'sp_general') {
         $posTypes = isset($_POST['sp_customPostTypes']) ? $_POST['sp_customPostTypes'] : SpeedyPages::getDefaultPostTypes(true);

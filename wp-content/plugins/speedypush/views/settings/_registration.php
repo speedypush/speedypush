@@ -4,10 +4,10 @@ if ($_POST) {
     SpeedyPages::createCustomRegistrationCss();
 }
 
-SpeedyAdmin::addMessage(__("Are you sure?"), 'noShow notice-title');
-SpeedyAdmin::addMessage(__("You will not be able to recover!"), 'noShow notice-text');
-SpeedyAdmin::addMessage(__("Yes, clear cookies!"), 'noShow notice-confirm');
-SpeedyAdmin::addMessage(__("No, do nothing."), 'noShow notice-cancel');
+SpeedyPages::addMessage(__("Are you sure?"), 'noShow notice-title');
+SpeedyPages::addMessage(__("You will not be able to recover!"), 'noShow notice-text');
+SpeedyPages::addMessage(__("Yes, clear cookies!"), 'noShow notice-confirm');
+SpeedyPages::addMessage(__("No, do nothing."), 'noShow notice-cancel');
 
 $type = 'sp_registration';
 $registration = SpeedyHelpers::getSettingOptions($type, true);

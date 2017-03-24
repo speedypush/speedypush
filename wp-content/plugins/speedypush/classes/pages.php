@@ -263,6 +263,29 @@ if (!class_exists("SpeedyPages")) {
         }
 
         /**
+         * Update speedy ready to use status
+         * @return false|int
+         */
+        public static function updateLoadStatus()
+        {
+            $general = SpeedyHelpers::getSettingOptions('sp_general', true);
+            $general['sp_isLoad'] = (SpeedyHelpers::checkManifestJsonFile()) ? 1 : 0;
+            $result = SpeedyHelpers::addSetting('sp_general', json_encode($general));
+
+            return $result;
+        }
+
+        /**
+         * Show messages
+         * @param $message
+         * @param $class
+         */
+        public static function addMessage($message, $class)
+        {
+            printf('<div id="swal" class="%1$s">%2$s</div>', $class, $message);
+        }
+
+        /**
          * Calculate total statistic data
          * @param array $stats
          * @return array
@@ -434,7 +457,7 @@ if (!class_exists("SpeedyPages")) {
             }
 
             // Update speedy load status
-            SpeedyAdmin::updateLoadStatus();
+            SpeedyPages::updateLoadStatus();
 
             // Add lastest version
             SpeedyHelpers::addSetting('sp_version', SPEEDY_VERSION);

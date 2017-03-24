@@ -4,10 +4,10 @@ if (!empty($_GET['id'])) {
     SpeedyAdmin::updatePushStatus($_GET['id'], 0);
 }
 
-SpeedyAdmin::addMessage(__("Are you sure?"), 'noShow notice-title');
-SpeedyAdmin::addMessage(__("You will not be able to recover!"), 'noShow notice-text');
-SpeedyAdmin::addMessage(__("Yes, cancel push!"), 'noShow notice-confirm');
-SpeedyAdmin::addMessage(__("No, do nothing."), 'noShow notice-cancel');
+SpeedyPages::addMessage(__("Are you sure?"), 'noShow notice-title');
+SpeedyPages::addMessage(__("You will not be able to recover!"), 'noShow notice-text');
+SpeedyPages::addMessage(__("Yes, cancel push!"), 'noShow notice-confirm');
+SpeedyPages::addMessage(__("No, do nothing."), 'noShow notice-cancel');
 
 ?>
 
