@@ -1,9 +1,5 @@
 <?php
 
-if ($_POST) {
-    SpeedyPages::createCustomRegistrationCss();
-}
-
 SpeedyPages::addMessage(__("Are you sure?"), 'noShow notice-title');
 SpeedyPages::addMessage(__("You will not be able to recover!"), 'noShow notice-text');
 SpeedyPages::addMessage(__("Yes, clear cookies!"), 'noShow notice-confirm');

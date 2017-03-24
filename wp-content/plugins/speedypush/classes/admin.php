@@ -88,6 +88,7 @@ if (!class_exists("SpeedyAdmin")) {
          */
         public static function getScriptsAndStyles()
         {
+            SpeedyPages::updateCustomRegistrationCss();
             $spGeneral = SpeedyHelpers::getSettingOptions();
             $template = SpeedyHelpers::getOption('sp_template', $spGeneral);
             $template = (isset($_GET['template'])) ? $_GET['template'] : $template;
@@ -658,16 +659,20 @@ if (!class_exists("SpeedyAdmin")) {
         public static function sendPushBySubsId($subsId, $pushData, $sendingType, $response)
         {
             if ($sendingType == '1') { // Payload
-                    
-                $subsIds = self::getSubscribers('payload', 1, 0, $subsId);
-            	
-            	if ($subsIds) {
 
-                    $result = self::setPayloadPush($subsIds, $pushData);
-                    
-                    $response['status'] = 1;
-                    $response['message'] = 'successful';
-            	}
+                $response['payload'] = 0;
+
+                if (extension_loaded('gmp')) {
+
+                    $subsIds = self::getSubscribers('payload', 1, 0, $subsId);
+
+                    if ($subsIds) {
+                        $result = self::setPayloadPush($subsIds, $pushData);
+                        $response['status'] = 1;
+                        $response['payload'] = 1;
+                        $response['message'] = 'successful';
+                    }
+                }
             } else { // Simple
                 
                 $subsIds = self::getSubscribers(null, 1, 0, $subsId);
@@ -703,6 +708,7 @@ if (!class_exists("SpeedyAdmin")) {
         public static function sendTestPush()
         {
             $response['status'] = 0;
+            $response['payload'] = 1;
             $response['message'] = 'unsuccessful';
     
             $subsId = isset($_POST['subsId']) ? $_POST['subsId'] : null;

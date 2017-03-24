@@ -22,7 +22,7 @@ if (!class_exists("SpeedyPages")) {
         }
 
         /**
-         * Custom registration screen default inputs
+         * Custom registration window default inputs
          * @return array
          */
         public static function getCustomRegistrationDefaultCss()
@@ -87,7 +87,7 @@ if (!class_exists("SpeedyPages")) {
         }
 
         /**
-         * Create custom registration screen css
+         * Create custom registration window css
          */
         public static function createCustomRegistrationCss()
         {
@@ -142,6 +142,16 @@ if (!class_exists("SpeedyPages")) {
             }
 
             return $defaultCss;
+        }
+
+        /**
+         * Update custom registration window css
+         */
+        public static function updateCustomRegistrationCss()
+        {
+            if (isset($_POST['type']) && $_POST['type'] == 'sp_registration') {
+                self::createCustomRegistrationCss();
+            }
         }
 
         /**

@@ -1,5 +1,12 @@
 <?php
 
+SpeedyPages::addMessage(
+    __('<p>Push notifications could not be sent via Payload.</p>
+                <p>Please install gmp package.</p>
+                <p><code>sudo apt-get install php5-gmp</code><p>or</p><code>apt-get install php7.0-gmp</code></p>'
+    ), 'noShow notice-payload-error'
+);
+
 $type = 'sp_welcome';
 $welcome = SpeedyHelpers::getSettingOptions($type, true);
 $push = array(

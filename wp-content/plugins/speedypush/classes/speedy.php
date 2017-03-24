@@ -518,7 +518,7 @@ if (!class_exists('Speedy')) {
         }
 
         /*
-         * Add custom registration screen
+         * Add custom registration window
          */
         public function addFooter()
         {
