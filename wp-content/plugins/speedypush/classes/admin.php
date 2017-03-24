@@ -980,8 +980,8 @@ if (!class_exists("SpeedyAdmin")) {
                 self::createTables();
                 self::createSwFile();
                 self::createManifestJsonFile();
+                self::createCustomJsFile();
                 self::createCustomCssFile();
-                self::createCustomJsFile(false);
             }
         }
 
@@ -1041,18 +1041,16 @@ if (!class_exists("SpeedyAdmin")) {
         {
             self::createSwFile();
             self::createManifestJsonFile();
-            self::createCustomJsFile();
+            self::createCustomJsFile(true);
         }
         
         /**
          * Create speedy.custom.js file
-         * @param bool $isAdd
+         * @param string $customJs
          */
-        public static function createCustomJsFile($isAdd = true)
+        public static function createCustomJsFile($customJs = '')
         {
-            $content = file_get_contents(SPEEDY_PLUGIN_DIR . 'assets/js/source/speedy.custom.js');
-
-            if ($isAdd) {
+            if ($customJs != null) {
                 
                 $spGeneral = SpeedyHelpers::getSettingOptions();
                 
@@ -1074,29 +1072,19 @@ if (!class_exists("SpeedyAdmin")) {
                     'disallowTime' => SpeedyHelpers::getOption('sp_registrationDisallowTime', $spGeneral)
                 );
                 
-                $speedyOptions = 'var speedy_options = ' . json_encode($options);
-                
-                $result = str_replace('/* {{SPEEDY_CUSTOM_JS}} */', $speedyOptions, $content);
+                $customJs = 'var speedy_options = ' . json_encode($options);
             }
             
-            self::copyFile($content, SPEEDY_PLUGIN_DIR . 'assets/js/', 'speedy.custom.js');
+            self::copyFile($customJs, SPEEDY_PLUGIN_DIR . 'assets/js/', 'speedy.custom.js');
         }
 
         /**
          * Create speedy.custom.registration.css file
-         * @param array $customCss
+         * @param string $customCss
          */
-        public static function createCustomCssFile($customCss = [])
+        public static function createCustomCssFile($customCss = '')
         {
-            $content = file_get_contents(SPEEDY_PLUGIN_DIR . 'assets/css/source/speedy.custom.registration.css');
-
-            if ($customCss) {
-                foreach ($customCss as $custom) {
-                    $content = str_replace($custom['replace'], $custom['css'], $content);
-                }
-            }
-            
-            self::copyFile($content, SPEEDY_PLUGIN_DIR . 'assets/css/', 'speedy.custom.registration.css');
+            self::copyFile($customCss, SPEEDY_PLUGIN_DIR . 'assets/css/', 'speedy.custom.registration.css');
         }
 
         /**
