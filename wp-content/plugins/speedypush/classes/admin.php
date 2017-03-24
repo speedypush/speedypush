@@ -1041,7 +1041,6 @@ if (!class_exists("SpeedyAdmin")) {
         {
             self::createSwFile();
             self::createManifestJsonFile();
-            self::createCustomJsFile(true);
         }
         
         /**
@@ -1052,7 +1051,7 @@ if (!class_exists("SpeedyAdmin")) {
         {
             if ($customJs != null) {
                 
-                $spGeneral = SpeedyHelpers::getSettingOptions();
+                $spGeneral = SpeedyHelpers::getSettingOptions('sp_general', true);
                 
                 $options = array(
                     'version' => SPEEDY_VERSION,

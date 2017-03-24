@@ -18,6 +18,8 @@ if ($_POST) {
         $setting['sp_scroll'] = isset($_POST['sp_scroll']) ? $_POST['sp_scroll'] : 75;
         SpeedyHelpers::addSetting('sp_general', json_encode($setting));
     }
+    
+    SpeedyAdmin::createCustomJsFile(true);
 }
 
 $setting = SpeedyHelpers::getSettingOptions('sp_general', true);

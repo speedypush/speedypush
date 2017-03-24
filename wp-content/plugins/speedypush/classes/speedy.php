@@ -478,13 +478,15 @@ if (!class_exists('Speedy')) {
             $template = SpeedyHelpers::getOption('sp_template', $spGeneral);
             $isPanel = (is_admin()) ? 1 : 0;
 
-            wp_register_script('speedy-js', SPEEDY_PLUGIN_URL . 'assets/js/speedy.js', array('jquery'), SPEEDY_VERSION, true);
+            wp_enqueue_script('speedy-custom-js', SPEEDY_PLUGIN_URL . 'assets/js/speedy.custom.js', array('jquery'), SPEEDY_VERSION, true);
+            wp_enqueue_script('speedy-js', SPEEDY_PLUGIN_URL . 'assets/js/speedy.js', array('jquery'), SPEEDY_VERSION, true);
             
             if ($type == 2 && !$isPanel) {
                 wp_enqueue_style('speedy-css', SPEEDY_PLUGIN_URL . 'assets/css/speedy.template-' . $template . '.css', array(), SPEEDY_VERSION);
                 wp_enqueue_style('custom-registration-css', SPEEDY_PLUGIN_URL . 'assets/css/speedy.custom.registration.css', array(), (SPEEDY_VERSION . rand(999, 9999)));
             }
 
+            /*
             $options = array(
                 'version' => SPEEDY_VERSION,
                 'ajaxUrl' => admin_url('admin-ajax.php'),
@@ -505,6 +507,7 @@ if (!class_exists('Speedy')) {
 
             wp_localize_script('speedy-js', 'speedy_options', $options);
             wp_enqueue_script('speedy-js');
+            */
 
             wp_add_inline_script('speedy-js', 'window.onload = function(){ speedy.initialize(); }');
         }
