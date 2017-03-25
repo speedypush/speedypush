@@ -153,13 +153,25 @@ var speedyAdmin = {
             jQuery('.emoji ul').slideToggle();
         });
     },
-    showPayloadError: function () {
+    showSuccessMessage: function (elem) {
 
-        if (jQuery('#swal.notice-payload-error').length) {
+        if (elem.length) {
+            swal({
+                type: 'success',
+                title: 'Success',
+                text: elem.html(),
+                html: true,
+                timer: 5000
+            });
+        }
+    },
+    showErrorMessage: function (elem) {
+
+        if (elem.length) {
             swal({
                 type: 'error',
                 title: 'Error!',
-                text: jQuery('#swal.notice-payload-error').html(),
+                text: elem.html(),
                 html: true,
                 timer: 5000
             });
@@ -172,25 +184,8 @@ var speedyAdmin = {
 
         if (pg == 'speedy-new') { /* page: speedy-new */
 
-            if (jQuery('#swal.notice-error').length) {
-                swal({
-                    type: 'error',
-                    title: 'Error!',
-                    text: jQuery('#swal.notice-error').html(),
-                    html: true,
-                    timer: 5000
-                });
-            }
-
-            if (jQuery('#swal.notice-success').length) {
-                swal({
-                    type: 'success',
-                    title: 'Success',
-                    text: jQuery('#swal.notice-success').html(),
-                    html: true,
-                    timer: 5000
-                });
-            }
+            speedyAdmin.showErrorMessage(jQuery('#swal.notice-error'));
+            speedyAdmin.showSuccessMessage(jQuery('#swal.notice-success'));
 
             jQuery('#submit').removeAttr('disabled');
 
@@ -658,7 +653,7 @@ var speedyAdmin = {
 
         jQuery.post(ajaxurl, data, function (result) {
             if (result.payload == 0) {
-                speedyAdmin.showPayloadError();
+                speedyAdmin.showErrorMessage(jQuery('#swal.notice-payload-error'));
             }
         }, 'json');
     },
