@@ -153,6 +153,18 @@ var speedyAdmin = {
             jQuery('.emoji ul').slideToggle();
         });
     },
+    showPayloadError: function () {
+
+        if (jQuery('#swal.notice-payload-error').length) {
+            swal({
+                type: 'error',
+                title: 'Error!',
+                text: jQuery('#swal.notice-payload-error').html(),
+                html: true,
+                timer: 5000
+            });
+        }
+    },
     afterLoadingPage: function () {
 
         var pg = speedyAdmin.pageName;
@@ -645,8 +657,10 @@ var speedyAdmin = {
         }
 
         jQuery.post(ajaxurl, data, function (result) {
-            console.log(result);
-        });
+            if (result.payload == 0) {
+                speedyAdmin.showPayloadError();
+            }
+        }, 'json');
     },
     init: function () {
 

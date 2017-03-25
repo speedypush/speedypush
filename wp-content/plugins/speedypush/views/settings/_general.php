@@ -156,7 +156,7 @@ $defaultPostTypes = SpeedyPages::getDefaultPostTypes();
             <?php if (SpeedyHelpers::getOption('sp_registrationType', $setting) == 2) { ?>
                 <tr>
                     <th scope="row">
-                        <?php SpeedyPages::showInfo(__('Customer can show Custom Registration screen again after click Allow button.'), $setting); ?>
+                        <?php SpeedyPages::showInfo(__('Customer can show Custom Registration window again after click Allow button.'), $setting); ?>
                         <?php _e('Allow Button'); ?>
                     </th>
                     <td>
@@ -165,14 +165,14 @@ $defaultPostTypes = SpeedyPages::getDefaultPostTypes();
                                 <input type="number" name="sp_registrationAllowTime" min="15" max="730"
                                        value="<?php echo SpeedyHelpers::getOption('sp_registrationAllowTime', $setting); ?>"
                                        class="registration-screen-number" />
-                                <span class="registration-screen-settings"><?php _e('days later show Custom Registration screen again'); ?></span>
+                                <span class="registration-screen-settings"><?php _e('days later show Custom Registration window again'); ?></span>
                             </label><br>
                         </fieldset>
                     </td>
                 </tr>
                 <tr>
                     <th scope="row">
-                        <?php SpeedyPages::showInfo(__('Customer can show Custom Registration screen again after click Disallow button.'), $setting); ?>
+                        <?php SpeedyPages::showInfo(__('Customer can show Custom Registration window again after click Disallow button.'), $setting); ?>
                         <?php _e('Disallow Button'); ?>
                     </th>
                     <td>
@@ -181,7 +181,7 @@ $defaultPostTypes = SpeedyPages::getDefaultPostTypes();
                                 <input type="number" name="sp_registrationDisallowTime" min="1" max="15"
                                        value="<?php echo SpeedyHelpers::getOption('sp_registrationDisallowTime', $setting); ?>"
                                        class="registration-screen-number" />
-                                <span class="registration-screen-settings"><?php _e('days later show Custom Registration screen again'); ?></span>
+                                <span class="registration-screen-settings"><?php _e('days later show Custom Registration window again'); ?></span>
                             </label><br>
                         </fieldset>
                     </td>

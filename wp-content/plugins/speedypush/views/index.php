@@ -33,7 +33,7 @@
                 <li>Unlimited push notifications and unlimited subscribers.</li>
                 <li>All subscriber IDs saved in your database.</li>
                 <li>Send real time or scheduled push notification.</li>
-                <li>Choose different type registration screens.</li>
+                <li>Choose different type registration windows.</li>
                 <li>Create push notification so speedy about your old posts & products.</li>
                 <li>Resend push notification from notification history.</li>
                 <li>Preview push notification before you send notification to all your subscribers.</li>
