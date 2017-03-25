@@ -23,34 +23,33 @@ var speedy = {
     },
     scroll: function () {
 
-        if (speedy.options.isScroll == '1') {
-            this.debugger('scroll');
-            var isScroll = false;
-            var elem = jQuery('#speedy-registration-notification');
-            jQuery(document).scroll(function() {
-                if (!isScroll) {
-                    if (speedy.options.scroll >= 25) {
-                        var scrollAmount = jQuery(window).height() + jQuery(window).scrollTop();
-                        var documentHeight = jQuery(document).height();
-                        var scrollPercent = (scrollAmount / documentHeight) * 100;
-                        if (scrollPercent >= speedy.options.scroll) {
-                            var properties = {'right': '5px', 'left': '5px', 'top': '0', 'bottom': '10px'};
-                            jQuery.each(properties, function (key, css) {
-                                var distance = elem.css(key);
-                                distance = parseInt(distance.replace(/[^\d-]/g, ''));
-                                if (distance < 0) {
-                                    var option = {};
-                                    option[key] = css;
-                                    elem.stop().animate(option).show();
-                                    isScroll = true;
-                                    speedy.debugger('Speedy custom registration popup show.');
-                                }
-                            });
-                        }
+        this.debugger('scroll');
+        var isScroll = false;
+        var elem = jQuery('#speedy-registration-notification');
+        jQuery(document).scroll(function() {
+            if (!isScroll) {
+                if (speedy.options.scroll >= 25) {
+                    var scrollAmount = jQuery(window).height() + jQuery(window).scrollTop();
+                    var documentHeight = jQuery(document).height();
+                    var scrollPercent = (scrollAmount / documentHeight) * 100;
+                    if (scrollPercent >= speedy.options.scroll) {
+                        var properties = {'right': '5px', 'left': '5px', 'top': '0', 'bottom': '10px'};
+                        jQuery.each(properties, function (key, css) {
+                            var distance = elem.css(key);
+                            distance = parseInt(distance.replace(/[^\d-]/g, ''));
+                            if (distance < 0) {
+                                var option = {};
+                                option[key] = css;
+                                elem.stop().animate(option).show();
+                                isScroll = true;
+                                speedy.setSubscriptionStat(['custom']);
+                                speedy.debugger('Speedy custom registration popup show.');
+                            }
+                        });
                     }
                 }
-            });
-        }
+            }
+        });
     },
     getParameter: function (url, parameter) {
 
@@ -408,10 +407,13 @@ var speedy = {
                     if (!isRegister) {
                         var opt = document.getElementById('speedy-registration-notification');
                         if (opt) {
-                            opt.classList ? opt.classList.add('speedy-opened') : opt.className += ' speedy-opened';
-                            speedy.scroll();
-                            speedy.setSubscriptionStat(['custom']);
-                            speedy.debugger('Speedy custom registration popup append to body.');
+                            if (speedy.options.isScroll == '1') {
+                                speedy.scroll();
+                            } else {
+                                opt.classList ? opt.classList.add('speedy-opened') : opt.className += ' speedy-opened';
+                                speedy.setSubscriptionStat(['custom']);
+                                speedy.debugger('Speedy custom registration popup append to body.');
+                            }
                         }
                     }
                     else if (isRegister == '1') {
