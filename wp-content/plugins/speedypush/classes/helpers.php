@@ -144,6 +144,17 @@ if (!class_exists("SpeedyHelpers")) {
         }
 
         /**
+         * Get specific datetime
+         * @param $time
+         * @param string $format
+         * @return false|string
+         */
+        public static function getDateByTime($time, $format = 'Y-m-d H:i:s')
+        {
+            return date($format, strtotime($time));
+        }
+
+        /**
          * Get user ip address
          * @return string
          */

@@ -29,7 +29,7 @@ if (!empty($_POST)) {
         $minutes = $_POST['minutes'];
         $ttl = (isset($_POST['ttl']) && $_POST['ttl'] > 0 && $_POST['ttl'] <= 360) ? $_POST['ttl'] : 360;
         $createdAt = SpeedyHelpers::getDateNow();
-        $scheduleTime = date('Y-m-d H:i:00', strtotime($createdAt . " +$hours hours +$minutes minutes"));
+        $scheduleTime = SpeedyHelpers::getDateByTime(($createdAt . " +$hours hours +$minutes minutes"), 'Y-m-d H:i:00');
         $status = ($scheduleTime > $createdAt) ? 2 : 1;
         $table = $wpdb->prefix . 'speedy_pushes';
     

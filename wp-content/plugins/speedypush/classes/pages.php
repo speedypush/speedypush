@@ -263,7 +263,7 @@ if (!class_exists("SpeedyPages")) {
         public static function updateFaultyPushes()
         {
             global $wpdb;
-            $updatedAt = date('Y-m-d H:i:s', strtotime('-15 minutes'));
+            $updatedAt = SpeedyHelpers::getDateByTime('-15 minutes');
             $table = $wpdb->prefix . 'speedy_pushes';
 
             $query = "UPDATE $table SET status = %d WHERE scheduled_at < %s AND status != %d";
@@ -320,7 +320,7 @@ if (!class_exists("SpeedyPages")) {
 
                 // dates array
                 foreach ($stats as $log) {
-                    $date = date('d M', strtotime($log->log_date));
+                    $date = SpeedyHelpers::getDateByTime($log->log_date, 'd M');
                     if (!isset($dataHelper[$date])) {
                         $dataHelper[$date] = [];
                     }
@@ -332,13 +332,13 @@ if (!class_exists("SpeedyPages")) {
 
                 // logs array
                 foreach ($stats as $log) {
-                    $date = date('d M', strtotime($log->log_date));
+                    $date = SpeedyHelpers::getDateByTime($log->log_date, 'd M');
                     $dataHelper[$date]['logs'] = $datas['statTypes'];
                 }
 
                 // fill log datas
                 foreach ($stats as $log) {
-                    $date = date('d M', strtotime($log->log_date));
+                    $date = SpeedyHelpers::getDateByTime($log->log_date, 'd M');
                     $dataHelper[$date]['logs'][$log->log_type] = $log->total_count;
                 }
 
