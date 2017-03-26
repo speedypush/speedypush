@@ -1,13 +1,13 @@
 <?php
 
-$type = 'notification';
+$type = 'sp_notification';
 $notification = SpeedyHelpers::getSettingOptions($type, true);
 $push = array(
     'title' => '',
     'description' => '',
-    'url' => SpeedyHelpers::getOption('sp_notification_url', $notification, $type),
-    'src' => SpeedyHelpers::getOption('sp_notification_src_url', $notification, $type),
-    'image' => SpeedyHelpers::getOption('sp_notification_icon_url', $notification, $type),
+    'url' => SpeedyHelpers::getOption('url', $notification, $type),
+    'src' => SpeedyHelpers::getOption('src', $notification, $type),
+    'image' => SpeedyHelpers::getOption('icon', $notification, $type),
     'previewTitle' => __('Title'),
     'previewDesc' => __('Description'),
     'previewUrl' => site_url()
