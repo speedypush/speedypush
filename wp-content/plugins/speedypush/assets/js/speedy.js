@@ -9,7 +9,7 @@ var speedy = {
         }
     },
     showOverlay: function () {
-        
+
         if (this.options.overlay == '1' && !this.getCookie('speedy_subsId') && !this.getCookie('speedy_overlay')) {
             this.debugger('showOverlay');
             jQuery('body').append('<div id="speedy-overlay"></div>');
@@ -20,6 +20,7 @@ var speedy = {
     removeOverlay: function () {
 
         jQuery('#speedy-overlay').remove();
+        this.debugger('removeOverlay');
     },
     scroll: function () {
 
@@ -143,6 +144,8 @@ var speedy = {
                 speedy.stats.logs[log] = [logType];
             }
         });
+
+        this.debugger('setSubscriptionStat', this.stats.logs);
 
         if (typeof isSend != 'undefined' && isSend && !this.stats.subsId && !this.getCookie('speedy_subsStat')) {
             this.sender({
@@ -379,10 +382,10 @@ var speedy = {
     initRegistration: function () {
 
         this.debugger('initRegistration');
-        
+
         if ('serviceWorker' in navigator) {
             navigator.serviceWorker.register(speedy.options.swUrl).then(function () {
-                
+
                 if (speedy.initializeState()) {
                     speedy.showOverlay();
                     speedy.subscribe();
@@ -400,9 +403,9 @@ var speedy = {
 
         if ('serviceWorker' in navigator) {
             navigator.serviceWorker.register(speedy.options.swUrl).then(function () {
-                
+
                 if (speedy.initializeState()) {
-                    
+
                     var isRegister = speedy.getCookie('speedy_registration');
                     if (!isRegister) {
                         var opt = document.getElementById('speedy-registration-notification');
@@ -428,22 +431,22 @@ var speedy = {
         }
     },
     initialize: function () { /* Firstly initialize */
-        
+
         if (typeof speedy_options != 'undefined') {
-            
+
             var opt = this.options = speedy_options;
             this.debugger('Speedy Version: ' + opt.version);
-        
+
             if ((opt.isPanel != '1' || opt.isTest == '1') && opt.isLoad == '1' && (this.checkBrowser('Chrome') || this.checkBrowser('Firefox'))) {
-    
+
                 // TODO: load jQuery if not exists
                 if (typeof jQuery == 'undefined') {
                     this.debugger('jQuery is undefined error.');
                     return;
                 }
-    
+
                 var isExpire = true;
-    
+
                 var subsId = this.getCookie('speedy_subsId');
                 if (subsId) {
                     subsId = subsId.split('|');
@@ -454,7 +457,7 @@ var speedy = {
                         }
                     }
                 }
-                
+
                 if (opt.isTest == '1') {
                     this.initRegistration();
                 }
@@ -466,7 +469,7 @@ var speedy = {
                         this.initRegistration();
                     }
                 }
-    
+
                 this.initStats();
             }
         } else {

@@ -300,7 +300,7 @@ if (!class_exists('Speedy')) {
                         }
                     }
                 }
-            } elseif (in_array($stat['log'], array('registration', 'default', 'default-allow', 'default-disallow', 'custom', 'custom-allow', 'custom-disallow'))) { // registration
+            } elseif (in_array($stat['log'], array('registration', 'native', 'native-allow', 'native-disallow', 'custom', 'custom-allow', 'custom-disallow'))) { // registration
 
                 $result = self::increaseDailyLogs($stat);
             }
@@ -475,38 +475,42 @@ if (!class_exists('Speedy')) {
         {
             $spGeneral = SpeedyHelpers::getSettingOptions();
             $type = SpeedyHelpers::getOption('sp_registrationType', $spGeneral);
-            $template = SpeedyHelpers::getOption('sp_template', $spGeneral);
-            $isPanel = (is_admin()) ? 1 : 0;
 
-            wp_register_script('speedy-js', SPEEDY_PLUGIN_URL . 'assets/js/speedy.js', array('jquery'), SPEEDY_VERSION, true);
-            
-            if ($type == 2 && !$isPanel) {
-                wp_enqueue_style('speedy-css', SPEEDY_PLUGIN_URL . 'assets/css/speedy.template-' . $template . '.css', array(), SPEEDY_VERSION);
-                wp_enqueue_style('custom-registration-css', SPEEDY_PLUGIN_URL . 'assets/css/speedy.custom.registration.css', array(), (SPEEDY_VERSION . rand(999, 9999)));
+            if ($type > 0) {
+
+                $template = SpeedyHelpers::getOption('sp_template', $spGeneral);
+                $isPanel = (is_admin()) ? 1 : 0;
+
+                wp_register_script('speedy-js', SPEEDY_PLUGIN_URL . 'assets/js/speedy.min.js', array('jquery'), SPEEDY_VERSION, true);
+
+                if (!$isPanel) {
+                    wp_enqueue_style('speedy-css', SPEEDY_PLUGIN_URL . 'assets/css/speedy.template-' . $template . '.min.css', array(), SPEEDY_VERSION);
+                    wp_enqueue_style('custom-registration-css', SPEEDY_PLUGIN_URL . 'assets/css/speedy.custom.registration.css', array(), (SPEEDY_VERSION . rand(999, 9999)));
+                }
+
+                $options = array(
+                    'version' => SPEEDY_VERSION,
+                    'ajaxUrl' => admin_url('admin-ajax.php'),
+                    'swUrl' => site_url('/') . 'sw.js',
+                    'isTest' => 0,
+                    'isPanel' => $isPanel,
+                    'type' => $type,
+                    'isLoad' => SpeedyHelpers::getOption('sp_isLoad', $spGeneral),
+                    'isScroll' => SpeedyHelpers::getOption('sp_isScroll', $spGeneral),
+                    'scroll' => SpeedyHelpers::getOption('sp_scroll', $spGeneral),
+                    'debug' => SpeedyHelpers::getOption('sp_debugMode', $spGeneral),
+                    'overlay' => SpeedyHelpers::getOption('sp_overlay', $spGeneral),
+                    'overlayTime' => SpeedyHelpers::getOption('sp_overlayTime', $spGeneral),
+                    'gaEvent' => SpeedyHelpers::getOption('sp_gaEvent', $spGeneral),
+                    'allowTime' => SpeedyHelpers::getOption('sp_registrationAllowTime', $spGeneral),
+                    'disallowTime' => SpeedyHelpers::getOption('sp_registrationDisallowTime', $spGeneral)
+                );
+
+                wp_localize_script('speedy-js', 'speedy_options', $options);
+                wp_enqueue_script('speedy-js');
+
+                wp_add_inline_script('speedy-js', 'window.onload = function(){ speedy.initialize(); }');
             }
-
-            $options = array(
-                'version' => SPEEDY_VERSION,
-                'ajaxUrl' => admin_url('admin-ajax.php'),
-                'swUrl' => site_url('/') . 'sw.js',
-                'isTest' => 0,
-                'isPanel' => $isPanel,
-                'type' => $type,
-                'isLoad' => SpeedyHelpers::getOption('sp_isLoad', $spGeneral),
-                'isScroll' => SpeedyHelpers::getOption('sp_isScroll', $spGeneral),
-                'scroll' => SpeedyHelpers::getOption('sp_scroll', $spGeneral),
-                'debug' => SpeedyHelpers::getOption('sp_debugMode', $spGeneral),
-                'overlay' => SpeedyHelpers::getOption('sp_overlay', $spGeneral),
-                'overlayTime' => SpeedyHelpers::getOption('sp_overlayTime', $spGeneral),
-                'gaEvent' => SpeedyHelpers::getOption('sp_gaEvent', $spGeneral),
-                'allowTime' => SpeedyHelpers::getOption('sp_registrationAllowTime', $spGeneral),
-                'disallowTime' => SpeedyHelpers::getOption('sp_registrationDisallowTime', $spGeneral)
-            );
-
-            wp_localize_script('speedy-js', 'speedy_options', $options);
-            wp_enqueue_script('speedy-js');
-
-            wp_add_inline_script('speedy-js', 'window.onload = function(){ speedy.initialize(); }');
         }
 
         /**
@@ -535,7 +539,7 @@ if (!class_exists('Speedy')) {
             global $wpdb;
             global $speedy;
             $push = false;
-            $notification = $speedy['notification'];
+            $notification = $speedy['sp_notification'];
             $table = $wpdb->prefix . 'speedy_pushes';
 
             if ($pushId > 0) {
@@ -551,14 +555,14 @@ if (!class_exists('Speedy')) {
             }
 
             $pushId = ($push) ? $push->id : $pushId;
-            $url = ($push) ? $push->url : $notification['sp_notification_url'];
+            $url = ($push) ? $push->url : $notification['url'];
             $urlValidate = parse_url($url, PHP_URL_QUERY);
             $url = ($urlValidate) ? ($url . '&speedyPushId=' . $pushId) : ($url . '?speedyPushId=' . $pushId);
 
             $data['notification'] = array(
-                'title' => ($push) ? stripslashes($push->title) : $notification['sp_notification_title'],
-                'description' => ($push) ? stripslashes($push->description) : $notification['sp_notification_description'],
-                'icon' => ($push) ? $push->image : $notification['sp_notification_icon_url'],
+                'title' => ($push) ? stripslashes($push->title) : $notification['title'],
+                'description' => ($push) ? stripslashes($push->description) : $notification['description'],
+                'icon' => ($push) ? $push->image : $notification['icon'],
                 'tag' => 'tag_' . $pushId,
                 'url' => $url,
                 'status' => ($push) ? $push->status : 0

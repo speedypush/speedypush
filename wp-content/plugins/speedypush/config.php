@@ -16,12 +16,12 @@ define('SPEEDY_PLUGIN_URL', plugin_dir_url(__FILE__));
 $speedy = array();
 
 // notification settings
-$speedy['notification'] = array(
-    'sp_notification_icon_url' => SPEEDY_PLUGIN_URL . 'assets/images/empty-80.png',
-    'sp_notification_src_url' => SPEEDY_PLUGIN_URL . 'assets/images/default-80-white.png',
-    'sp_notification_title' => __('Default notification title'),
-    'sp_notification_description' => __('Default notification message'),
-    'sp_notification_url' => site_url()
+$speedy['sp_notification'] = array(
+    'icon' => SPEEDY_PLUGIN_URL . 'assets/images/empty-80.png',
+    'src' => SPEEDY_PLUGIN_URL . 'assets/images/default-80-white.png',
+    'title' => __('Default notification title'),
+    'description' => __('Default notification message'),
+    'url' => site_url()
 );
 
 // general settings

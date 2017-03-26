@@ -716,16 +716,16 @@ if (!class_exists("SpeedyAdmin")) {
             if ($subsId && $subsId > 0) {
 
                 global $speedy;
-                $notification = $speedy['notification'];
+                $notification = $speedy['sp_notification'];
                 $spGeneral = SpeedyHelpers::getSettingOptions();
                 $sendingType = SpeedyHelpers::getOption('sp_pushSendingType', $spGeneral);
                 $pushId = rand(9999, 99999);
     
                 $data['notification'] = array(
-                    'title' => isset($_POST['title']) ? $_POST['title'] : $notification['sp_notification_title'],
-                    'description' => isset($_POST['description']) ? $_POST['description'] : $notification['sp_notification_description'],
-                    'icon' => isset($_POST['image']) ? $_POST['image'] : $notification['sp_notification_icon_url'],
-                    'url' => isset($_POST['url']) ? $_POST['url'] : $notification['sp_notification_url'],
+                    'title' => isset($_POST['title']) ? $_POST['title'] : $notification['title'],
+                    'description' => isset($_POST['description']) ? $_POST['description'] : $notification['description'],
+                    'icon' => isset($_POST['image']) ? $_POST['image'] : $notification['icon'],
+                    'url' => isset($_POST['url']) ? $_POST['url'] : $notification['url'],
                     'tag' => 'tag_test_' . $pushId
                 );
                 

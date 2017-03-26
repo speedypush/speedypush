@@ -398,6 +398,9 @@ if (!class_exists("SpeedyPages")) {
         {
             global $wpdb;
             global $statTypes;
+            global $speedy;
+            $startDate = ($startDate) ? $startDate : date('Y-m-d', $speedy['limit']['startDate']);
+            $endDate = ($endDate) ? $endDate : date('Y-m-d');
             $stats = array();
             $table = $wpdb->prefix . 'speedy_total_logs';
             $logs = array('registration', 'native', 'custom');
