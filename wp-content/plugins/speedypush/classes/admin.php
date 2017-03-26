@@ -171,11 +171,15 @@ if (!class_exists("SpeedyAdmin")) {
                     $result['data'][] = array(
                         'id' => $post->ID,
                         'image' => (has_post_thumbnail() ? get_the_post_thumbnail(null, 'thumbnail', '') : ''),
-                        'title' => SpeedyPages::stringLimiter($post->post_title, $speedy['limit']['title'], '...'),
+                        'title' => sprintf(
+                            '<div class="table-info">[%s]</div><div class="post-title">%s</div>',
+                            $post->post_type,
+                            SpeedyPages::stringLimiter($post->post_title, $speedy['limit']['title'], '...')
+                        ),
                         'description' => SpeedyPages::stringLimiter($post->post_content, $speedy['limit']['content'], '...'),
                         'url' => get_permalink($post),
                         'date' => SpeedyHelpers::getDateByTime($post->post_date, 'd M H:i'),
-                        'action' => '<button class="button create-push page-title-action">' . __('Create Push') . '</button>'
+                        'action' => sprintf('<button class="button create-push page-title-action">%s</button>', __('Create Push'))
                     );
                 }
             }
@@ -223,7 +227,7 @@ if (!class_exists("SpeedyAdmin")) {
 
                     $rawData = array(
                         'id' => $push->id,
-                        'image' => ($push->image != '' ? '<img src="' . $push->image . '" />' : ''),
+                        'image' => sprintf('<img src="%s" />', ($push->image != null ? $push->image : '')),
                         'title' => stripslashes($push->title),
                         'description' => stripslashes($push->description),
                         'url' => $push->url,
@@ -237,10 +241,13 @@ if (!class_exists("SpeedyAdmin")) {
 
                     if ($status == '0') {
                         $url = $urlNew . $push->id;
-                        $rawData['action'] = '<a href="' . $url . '" class="button">' . __('Create Push') . '</a>';
+                        $rawData['action'] = sprintf('<a href="%s" class="button">%s</a>', $url, __('Create Push'));
                     } elseif ($status == '2') {
-                        $url = "'" . $urlSchedule . $push->id . "'";
-                        $rawData['action'] = '<button onclick="return speedyAdmin.redirect(' . $url . ');" class="button">' . __('Cancel Push') . '</button>';
+                        $rawData['action'] = sprintf(
+                            '<button onclick="return speedyAdmin.redirect(%s);" class="button">%s</button>',
+                            sprintf("'%s'", ($urlSchedule . $push->id)),
+                            __('Cancel Push')
+                        );
                     }
 
                     $result['data'][] = $rawData;
@@ -282,7 +289,12 @@ if (!class_exists("SpeedyAdmin")) {
             if ($subscriptions) {
 
                 $btn = ($status) ? __('Passive') : __('Activate');
-                $url = 'admin.php?page=speedy-subscribers&tab=' . ($status ? 'active' : 'passive') . '-subscribers&id=';
+                $url = sprintf(
+                    'admin.php?page=speedy-subscribers&tab=%s-subscribers&id=',
+                    ($status ? 'active' : 'passive')
+                );
+                $google = SPEEDY_PLUGIN_URL . 'assets/images/google.png';
+                $firefox = SPEEDY_PLUGIN_URL . 'assets/images/firefox.png';
 
                 foreach ($subscriptions as $subscription) {
                     $result['data'][] = array(
@@ -290,8 +302,9 @@ if (!class_exists("SpeedyAdmin")) {
                         'subscription_id' => SpeedyPages::stringLimiter($subscription->subscription_id, $speedy['limit']['subscription'], '...'),
                         'auth_id' => $subscription->auth_id,
                         'p256dh' => SpeedyPages::stringLimiter($subscription->p256dh, $speedy['limit']['p256dh'], '...'),
+                        'browser' => sprintf('<img src="%s" />', ($subscription->browser == 'fi' ? $firefox : $google)),
                         'date' => SpeedyHelpers::getDateByTime($subscription->created_at, 'd M H:i'),
-                        'action' => '<a href="' . $url . $subscription->id . '" class="button">' . $btn . '</a>'
+                        'action' => sprintf('<a href="%s" class="button">%s</a>', ($url . $subscription->id), $btn)
                     );
                 }
             }
@@ -353,8 +366,11 @@ if (!class_exists("SpeedyAdmin")) {
 
                 unset($logs);
 
-                $button = '<button class="button showChart">' . __('Show Chart') . '</button>' .
-                        '<button class="button closeChart">' . __('Close Chart') . '</button>';
+                $button = sprintf(
+                    '<button class="button showChart">%s</button>
+                    <button class="button closeChart">%s</button>',
+                    __('Show Chart'), __('Close Chart')
+                );
 
                 foreach ($pushes as $push) {
 
@@ -370,8 +386,10 @@ if (!class_exists("SpeedyAdmin")) {
 
                     $result['data'][] = array(
                         'id' => $push->id,
-                        'title' => stripslashes($push->title) .
-                            sprintf('<div><span class="stat-time">(%s)</span></div>', SpeedyHelpers::getDateByTime($push->scheduled_at, 'd M H:i')),
+                        'title' => sprintf(
+                            '<div class="table-info">(%s)</div><div>%s</div>',
+                            SpeedyHelpers::getDateByTime($push->scheduled_at, 'd M H:i'), stripslashes($push->title)
+                        ),
                         'Impression' => ($stats['dates']) ? $stats['total']['Impression'] : 0,
                         'Click' => ($stats['dates']) ? $stats['total']['Click'] : 0,
                         'Engage' => ($stats['dates']) ? $stats['total']['Engage'] : 0,
@@ -979,9 +997,11 @@ if (!class_exists("SpeedyAdmin")) {
         public static function pluginActivation()
         {
             if (version_compare($GLOBALS['wp_version'], SPEEDY_MINIMUM_WP_VERSION, '<')) {
-                $message = '<strong>' . sprintf(__('Speedy %s requires WordPress %s or higher.'), SPEEDY_VERSION, SPEEDY_MINIMUM_WP_VERSION) . '</strong>';
-                echo $message;
-                wp_die();
+                $message = sprintf(
+                    '<strong>%s</strong>',
+                    sprintf(__('Speedy %s requires WordPress %s or higher.'), SPEEDY_VERSION, SPEEDY_MINIMUM_WP_VERSION)
+                );
+                wp_die($message);
             } else {
                 self::createTables();
                 self::createSwFile();
@@ -1085,9 +1105,14 @@ if (!class_exists("SpeedyAdmin")) {
         public static function messageSettingsError()
         {
             $class = 'notice notice-error';
-            $url = '<a href="' . admin_url() . 'admin.php?page=speedy-settings&tab=firebase">' . __('Firebase Settings!') . '</a>';
+            $url = sprintf(
+                '<a href="%s%s">%s</a>',
+                admin_url(),
+                'admin.php?page=speedy-settings&tab=firebase',
+                __('Firebase Settings!')
+            );
             $message = sprintf(__('Irks! An error has occurred. Please check speedy push %s'), $url);
-            printf('<div id="swal" class="%1$s"><p>%2$s</p></div>', $class, $message);
+            printf('<div id="swal" class="%s"><p>%s</p></div>', $class, $message);
         }
 
         /**

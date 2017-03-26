@@ -235,7 +235,7 @@ var speedyAdmin = {
             jQuery(document).on('click', 'button.create-push', function () {
                 var tr = jQuery(this).parents('tr');
                 var image = jQuery('.data-image img', tr).attr('src');
-                var title = jQuery('.data-title', tr).html();
+                var title = jQuery('.post-title', tr).html();
                 var desc = jQuery('.data-description', tr).html();
                 var url = jQuery('.data-url', tr).html();
 
@@ -386,13 +386,15 @@ var speedyAdmin = {
                     {"targets": 2, "orderable": false},
                     {"targets": 3, "orderable": false},
                     {"targets": 4, "orderable": false},
-                    {"targets": 5, "orderable": false}
+                    {"targets": 5, "orderable": false},
+                    {"targets": 6, "orderable": false}
                 ],
                 "columns": [
                     {"width": "5%", "data": "id", "className": "xs"},
-                    {"width": "35%", "data": "subscription_id"},
-                    {"width": "20%", "data": "auth_id"},
-                    {"width": "20%", "data": "p256dh"},
+                    {"width": "26%", "data": "subscription_id"},
+                    {"width": "22%", "data": "auth_id"},
+                    {"width": "22%", "data": "p256dh"},
+                    {"width": "5%", "data": "browser", "className": "align-center"},
                     {"width": "15%", "data": "date"},
                     {"width": "5%", "data": "action"}
                 ]
@@ -448,13 +450,13 @@ var speedyAdmin = {
                     "columns": [
                         {"width": "5%", "data": "id"},
                         {"width": "26%", "data": "title"},
-                        {"width": "10%", "data": "Impression"},
-                        {"width": "8%", "data": "Click"},
-                        {"width": "8%", "data": "Engage"},
-                        {"width": "8%", "data": "Sales"},
-                        {"width": "10%", "data": "Revenue"},
-                        {"width": "7%", "data": "CTR"},
-                        {"width": "7%", "data": "SCR"},
+                        {"width": "10%", "data": "Impression", "className": "align-center"},
+                        {"width": "8%", "data": "Click", "className": "align-center"},
+                        {"width": "8%", "data": "Engage", "className": "align-center"},
+                        {"width": "8%", "data": "Sales", "className": "align-center"},
+                        {"width": "10%", "data": "Revenue", "className": "align-center"},
+                        {"width": "7%", "data": "CTR", "className": "align-center"},
+                        {"width": "7%", "data": "SCR", "className": "align-center"},
                         {"width": "11%", "data": "action"},
                         {"width": "0", "data": "dates", "className": "dates noShow"},
                         {"width": "0", "data": "stats", "className": "stats noShow"}
