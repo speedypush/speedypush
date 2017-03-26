@@ -11,7 +11,7 @@ $speedy['limit'] = array(
     'pagination' => 10,
     'title' => 100,
     'content' => 300,
-    'subscription' => 35,
+    'subscription' => 30,
     'p256dh' => 25,
     'startDate' => strtotime('-3 months')
 );

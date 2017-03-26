@@ -574,6 +574,15 @@
     background-color: #f0ad4e;
 }
 
+.align-center {
+    text-align: center;
+}
+
+.table-info {
+    font-size: 10px;
+    text-align: right;
+}
+
 .form-table #sp_registration_position {
     margin-right: 5px;
 }
@@ -625,11 +634,6 @@
 
 #window-settings {
     margin-left: 10px;
-}
-
-.stat-time {
-    float: right;
-    font-size: 10px;
 }
 
 #stats .closeChart {

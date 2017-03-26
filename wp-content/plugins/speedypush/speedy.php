@@ -33,7 +33,7 @@ if (class_exists("Speedy")) {
     add_action('sendLater', array('Speedy', 'pushSchedule'));
 }
 
-if (is_admin()) { // If admin is loged in administration panel
+if (is_admin()) { // If admin is logged in administration panel
 
     require_once(SPEEDY_PLUGIN_DIR . 'config.admin.php');
     require_once(SPEEDY_PLUGIN_DIR . 'classes/pages.php');
