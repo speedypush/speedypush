@@ -5,8 +5,7 @@ SpeedyPages::addMessage(__("You will not be able to recover!"), 'noShow notice-t
 SpeedyPages::addMessage(__("Yes, clear cookies!"), 'noShow notice-confirm');
 SpeedyPages::addMessage(__("No, do nothing."), 'noShow notice-cancel');
 
-$type = 'sp_registration';
-$registration = SpeedyHelpers::getSettingOptions($type, true);
+$registration = SpeedyHelpers::getSettingOptionsWithDefault('sp_registration', true);
 $customCss = SpeedyPages::getCustomRegistrationCss();
 
 $positionArray = array(
@@ -52,9 +51,9 @@ $positionArray = array(
                 <div class="leftSide">
                     <div class="thumbnail">
                         <img id="image_preview"
-                             src="<?php echo SpeedyHelpers::getOption('sp_registration_image_url', $registration, $type); ?>">
+                             src="<?php echo $registration['sp_registration_image_url']; ?>">
                         <input type="hidden" name="sp_registration_image_url" id="image"
-                               value="<?php echo SpeedyHelpers::getOption('sp_registration_image_url', $registration, $type); ?>">
+                               value="<?php echo $registration['sp_registration_image_url']; ?>">
                     </div>
                     <button type="button" id="speedy-media-button" class="button add_media" data-editor="content">
                         <span class="wp-media-buttons-icon"></span> <?php _e('Add Logo'); ?>
@@ -62,7 +61,7 @@ $positionArray = array(
                     <div class="custom-registration-scroll">
                         <label title="<?php _e('Page scrolling feature can be tested on site (not control panel).'); ?>" class="label registration-scroll-label">
                             <input type="checkbox" name="sp_isScroll" value="1" class="registration-scroll-checkbox"
-                                <?php echo SpeedyHelpers::getOption('sp_isScroll', $setting) == '1' ? 'checked' : ''; ?> />
+                                <?php echo $setting['sp_isScroll'] == '1' ? 'checked' : ''; ?> />
                             <span><?php _e('Page Scroll'); ?></span>
                         </label>
                     </div>
@@ -72,31 +71,31 @@ $positionArray = array(
                     <div class="input-box">
                         <div class="label"><?php _e('Title'); ?></div>
                         <input id="sp_registration_title" type="text" name="sp_registration_title" placeholder="Title" minlength="5" maxlength="60" class="large title"
-                               value="<?php echo SpeedyHelpers::getOption('sp_registration_title', $registration, $type); ?>" required/>
+                               value="<?php echo $registration['sp_registration_title']; ?>" required/>
                         <span id="sp_registration_title_limit" class="limit"></span>
                     </div>
                     <div class="input-box">
                         <div class="label"><?php _e('Description'); ?></div>
                         <textarea id="sp_registration_description" type="text" name="sp_registration_description" placeholder="Description" minlength="5" maxlength="100"
-                                  class="large title" required><?php echo SpeedyHelpers::getOption('sp_registration_description', $registration, $type); ?></textarea>
+                                  class="large title" required><?php echo $registration['sp_registration_description']; ?></textarea>
                         <span id="sp_registration_description_limit" class="limit"></span>
                     </div>
                     <div class="input-box">
                         <div class="label"><?php _e('Allow'); ?></div>
                         <input id="sp_registration_allow" type="text" name="sp_registration_allow" placeholder="Allow" minlength="2" maxlength="20" class="large title"
-                               value="<?php echo SpeedyHelpers::getOption('sp_registration_allow', $registration, $type); ?>" required/>
+                               value="<?php echo $registration['sp_registration_allow']; ?>" required/>
                         <span id="sp_registration_allow_limit" class="limit"></span>
                     </div>
                     <div class="input-box">
                         <div class="label"><?php _e('Disallow'); ?></div>
                         <input id="sp_registration_disallow" type="text" name="sp_registration_disallow" placeholder="Disallow" minlength="2" maxlength="20" class="large title"
-                               value="<?php echo SpeedyHelpers::getOption('sp_registration_disallow', $registration, $type); ?>" required/>
+                               value="<?php echo $registration['sp_registration_disallow']; ?>" required/>
                         <span id="sp_registration_disallow_limit" class="limit"></span>
                     </div>
-                    <div class="input-box input-scroll <?php echo SpeedyHelpers::getOption('sp_isScroll', $setting) != '1' ? 'noShow' : ''; ?>">
+                    <div class="input-box input-scroll <?php echo $setting['sp_isScroll'] != '1' ? 'noShow' : ''; ?>">
                         <div class="label"><?php _e('Page Scroll Rate'); ?></div>
                         <input id="sp_scroll" type="number" name="sp_scroll" placeholder="75" min="25" max="99" class="large title"
-                               value="<?php echo SpeedyHelpers::getOption('sp_scroll', $setting); ?>" required/>
+                               value="<?php echo $setting['sp_scroll']; ?>" required/>
                     </div>
                     <div class="input-box">
                         <fieldset>
@@ -105,8 +104,8 @@ $positionArray = array(
                                 <?php
                                 foreach ($positionArray as $position => $text) {
                                     echo '<option value="' . $position . '" ' .
-                                        (SpeedyHelpers::getOption('sp_registration_position', $registration, $type) ?
-                                            (SpeedyHelpers::getOption('sp_registration_position', $registration, $type) == $position ? 'selected' : '') :
+                                        ($registration['sp_registration_position'] ?
+                                            ($registration['sp_registration_position'] == $position ? 'selected' : '') :
                                             ($position == 'topCenter') ? 'selected' : '') .
                                         '>' . $text . '</option>';
                                 }
@@ -182,23 +181,23 @@ $positionArray = array(
          onclick="speedyAdmin.setDefaultPreviewPosition();">
         <div class="speedy-registration-notification-inner-container">
             <div class="speedy-registration-notification-image-container">
-                <img src="<?php echo SpeedyHelpers::getOption('sp_registration_image_url', $registration, $type); ?>"
+                <img src="<?php echo $registration['sp_registration_image_url']; ?>"
                      class="speedy-registration-notification-image">
             </div>
             <div class="speedy-registration-notification-text-container">
                 <div class="speedy-registration-notification-title">
-                    <?php echo SpeedyHelpers::getOption('sp_registration_title', $registration, $type); ?>
+                    <?php echo $registration['sp_registration_title']; ?>
                 </div>
                 <div class="speedy-registration-notification-description">
-                    <?php echo SpeedyHelpers::getOption('sp_registration_description', $registration, $type); ?>
+                    <?php echo $registration['sp_registration_description']; ?>
                 </div>
             </div>
             <div class="speedy-registration-notification-button-container">
                 <div class="speedy-registration-notification-button speedy-registration-allow-button">
-                    <?php echo SpeedyHelpers::getOption('sp_registration_allow', $registration, $type); ?>
+                    <?php echo $registration['sp_registration_allow']; ?>
                 </div>
                 <div class="speedy-registration-notification-button speedy-registration-disallow-button">
-                    <?php echo SpeedyHelpers::getOption('sp_registration_disallow', $registration, $type); ?>
+                    <?php echo $registration['sp_registration_disallow']; ?>
                 </div>
             </div>
             <div style="clear:both"></div>
@@ -211,24 +210,24 @@ $positionArray = array(
          onclick="speedyAdmin.setDefaultPreviewPosition();">
         <div class="speedy-registration-notification-inner-container">
             <div class="speedy-registration-notification-image-container">
-                <img src="<?php echo SpeedyHelpers::getOption('sp_registration_image_url', $registration, $type); ?>"
+                <img src="<?php echo $registration['sp_registration_image_url']; ?>"
                      class="speedy-registration-notification-image">
             </div>
             <div class="speedy-registration-notification-text-container">
                 <div class="speedy-registration-notification-title">
-                    <?php echo SpeedyHelpers::getOption('sp_registration_title', $registration, $type); ?>
+                    <?php echo $registration['sp_registration_title']; ?>
                 </div>
                 <div class="speedy-registration-notification-description">
-                    <?php echo SpeedyHelpers::getOption('sp_registration_description', $registration, $type); ?>
+                    <?php echo $registration['sp_registration_description']; ?>
                 </div>
             </div>
             <div style="clear: both;">
                 <div class="speedy-registration-notification-button-container">
                     <button class="speedy-registration-notification-button speedy-registration-disallow-button">
-                        <?php echo SpeedyHelpers::getOption('sp_registration_disallow', $registration, $type); ?>
+                        <?php echo $registration['sp_registration_disallow']; ?>
                     </button>
                     <button class="speedy-registration-notification-button speedy-registration-allow-button">
-                        <?php echo SpeedyHelpers::getOption('sp_registration_allow', $registration, $type); ?>
+                        <?php echo $registration['sp_registration_allow']; ?>
                     </button>
                 </div>
                 <div style="clear: both;"></div>

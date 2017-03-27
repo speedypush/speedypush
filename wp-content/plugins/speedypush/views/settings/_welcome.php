@@ -7,14 +7,13 @@ SpeedyPages::addMessage(
     ), 'noShow notice-payload-error'
 );
 
-$type = 'sp_welcome';
-$welcome = SpeedyHelpers::getSettingOptions($type, true);
+$welcome = SpeedyHelpers::getSettingOptionsWithDefault('sp_welcome', true);
 $push = array(
-    'title' => SpeedyHelpers::getOption('title', $welcome, $type),
-    'description' => SpeedyHelpers::getOption('description', $welcome, $type),
-    'url' => SpeedyHelpers::getOption('url', $welcome, $type),
-    'src' => SpeedyHelpers::getOption('src', $welcome, $type),
-    'image' => SpeedyHelpers::getOption('icon', $welcome, $type),
+    'title' => $welcome['title'],
+    'description' => $welcome['description'],
+    'url' =>  $welcome['url'],
+    'src' =>  $welcome['src'],
+    'image' =>  $welcome['icon'],
     'previewTitle' => __('Title'),
     'previewDesc' => __('Description'),
     'previewUrl' => site_url()

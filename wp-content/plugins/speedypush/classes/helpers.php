@@ -88,9 +88,9 @@ if (!class_exists("SpeedyHelpers")) {
          */
         public static function setManifestJsonFile()
         {
-            $gcm = SpeedyHelpers::getSettingOptions('sp_gcm');
+            $gcm = self::getSettingOptions('sp_gcm');
 
-            if ($gcm && SpeedyHelpers::getOption('sp_gcm_sender_id', $gcm, 'sp_gcm')) {
+            if ($gcm && self::getOption('sp_gcm_sender_id', $gcm, 'sp_gcm')) {
                 $path = SPEEDY_PLUGIN_URL . 'assets/js/';
                 echo '<link rel="manifest" href="' . $path . 'manifest.json">';
             }
@@ -114,6 +114,18 @@ if (!class_exists("SpeedyHelpers")) {
 
             return $options;
         }
+
+        /**
+         * @param $name
+         * @param string $type
+         * @return mixed
+         */
+        public static function getDefaultOption($name, $type = 'sp_general')
+        {
+            global $speedy;
+
+            return isset($speedy[$type][$name]) ? $speedy[$type][$name] : null;
+        }
         
         /**
          * Get settings value (if null get default value)
@@ -126,12 +138,44 @@ if (!class_exists("SpeedyHelpers")) {
         {
             $value = ($data && isset($data[$name])) ? $data[$name] : null;
             if ($value == null || $value === false) {
-
-                global $speedy;
-                $value = $speedy[$type][$name];
+                $value = self::getDefaultOption($name, $type);
             }
 
             return $value;
+        }
+
+        /**
+         * Get setting items with default value
+         * @param string $type
+         * @param bool $refresh
+         * @return array|mixed|null|object
+         */
+        public static function getSettingOptionsWithDefault($type = 'sp_general', $refresh = false)
+        {
+            if (!$refresh && isset(self::$spSettings[$type])) {
+                
+                $options = self::$spSettings[$type];
+            } else {
+                
+                $options = self::getSetting($type);
+                
+                if ($options && $options->value != null) {
+                
+                    $options = json_decode($options->value, true);
+                    
+                    foreach ($options as $key => $option) {
+                        $options[$key] = self::getOption($key, $options, $type);
+                    }
+                } else {
+                    
+                    global $speedy;
+                    $options = $speedy[$type];
+                }
+                
+                self::$spSettings[$type] = $options;
+            }
+            
+            return $options;
         }
 
         /**

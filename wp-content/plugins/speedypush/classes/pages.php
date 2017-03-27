@@ -470,7 +470,7 @@ if (!class_exists("SpeedyPages")) {
             }
 
             // Update speedy load status
-            SpeedyPages::updateLoadStatus();
+            self::updateLoadStatus();
 
             // Add lastest version
             SpeedyHelpers::addSetting('sp_version', SPEEDY_VERSION);
