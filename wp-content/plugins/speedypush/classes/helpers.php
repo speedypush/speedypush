@@ -114,6 +114,18 @@ if (!class_exists("SpeedyHelpers")) {
 
             return $options;
         }
+
+        /**
+         * @param $name
+         * @param string $type
+         * @return mixed
+         */
+        public static function getDefaultOption($name, $type = 'sp_general')
+        {
+            global $speedy;
+
+            return isset($speedy[$type][$name]) ? $speedy[$type][$name] : null;
+        }
         
         /**
          * Get settings value (if null get default value)
@@ -126,14 +138,11 @@ if (!class_exists("SpeedyHelpers")) {
         {
             $value = ($data && isset($data[$name])) ? $data[$name] : null;
             if ($value == null || $value === false) {
-
-                global $speedy;
-                $value = isset($speedy[$type][$name]) ? $speedy[$type][$name] : null;
+                $value = self::getDefaultOption($name, $type);
             }
 
             return $value;
         }
-        
 
         /**
          * Get setting items with default value

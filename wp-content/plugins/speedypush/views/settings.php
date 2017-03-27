@@ -13,17 +13,17 @@ if ($_POST) {
 
     if ($type == 'sp_registration') {
         $setting = SpeedyHelpers::getSettingOptions();
-        $setting['sp_template'] = isset($_POST['sp_template']) ? $_POST['sp_template'] : 1;
-        $setting['sp_isScroll'] = isset($_POST['sp_isScroll']) ? $_POST['sp_isScroll'] : 0;
-        $setting['sp_scroll'] = isset($_POST['sp_scroll']) ? $_POST['sp_scroll'] : 75;
+        $setting['sp_template'] = isset($_POST['sp_template']) ? $_POST['sp_template'] : SpeedyHelpers::getDefaultOption('sp_template');
+        $setting['sp_isScroll'] = isset($_POST['sp_isScroll']) ? $_POST['sp_isScroll'] : SpeedyHelpers::getDefaultOption('sp_isScroll');
+        $setting['sp_scroll'] = isset($_POST['sp_scroll']) ? $_POST['sp_scroll'] : SpeedyHelpers::getDefaultOption('sp_scroll');
         SpeedyHelpers::addSetting('sp_general', json_encode($setting));
     }
 }
 
-$setting = SpeedyHelpers::getSettingOptions('sp_general', true);
-$registrationType = SpeedyHelpers::getOption('sp_registrationType', $setting);
-$welcomePush = SpeedyHelpers::getOption('sp_welcomePush', $setting);
-$template = SpeedyHelpers::getOption('sp_template', $setting);
+$setting = SpeedyHelpers::getSettingOptionsWithDefault('sp_general', true);
+$registrationType = $setting['sp_registrationType'];
+$welcomePush = $setting['sp_welcomePush'];
+$template = $setting['sp_template'];
 $template = (isset($_GET['template'])) ? $_GET['template'] : $template;
 
 $arrayPages = array('general' => 'General', 'registration' => 'Custom Registration', 'welcome' => 'Welcome Message', 'firebase' => 'Firebase');
