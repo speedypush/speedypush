@@ -247,13 +247,16 @@ if (!class_exists("SpeedyPages")) {
             global $speedy;
             $data = array();
 
-            foreach ($speedy[$type] as $key => $value) {
-                $data[$key] = isset($_POST[$key]) ? $_POST[$key] : $value;
+            if ($type && isset($speedy[$type])) {
+                
+                foreach ($speedy[$type] as $key => $value) {
+                    $data[$key] = isset($_POST[$key]) ? $_POST[$key] : $value;
+                }
+    
+                $result = SpeedyHelpers::addSetting($type, json_encode($data));
             }
-
-            $result = SpeedyHelpers::addSetting($type, json_encode($data));
-
-            return ($result) ? $data : false;
+            
+            return $data;
         }
 
         /**
