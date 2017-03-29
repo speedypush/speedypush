@@ -128,7 +128,7 @@
 .bulk-push-wr {
     display: table;
     width: 100%;
-    min-height: 500px;
+    min-height: 450px;
     color: #444;
     background: white;
 }
@@ -138,18 +138,60 @@
     vertical-align: top;
 }
 
-.bulk-push-wr .right {
+.bulk-push-wr .right, .registration-right {
     display: table-cell;
     vertical-align: top;
-    width: 350px;
+    width: 380px;
     padding: 20px;
     background: #F5FCFF;
+}
+
+.registration-right {
+    width: 430px;
+}
+
+.registration-default-template-1 {
+    display: block !important;
+    position: absolute;
+    right: 40px;
+    top: 300px;
+    z-index: 1;
+}
+
+.registration-default-template-2 {
+    display: block !important;
+    position: absolute;
+    right: 40px;
+    top: 300px;
+    z-index: 1;
+    max-height: 110px;
+}
+
+.registration-templates .nav-tabs li {
+    min-width: 100px;
+    text-align: center;
+}
+
+.speedy-post-types {
+    cursor: pointer;
+    padding: .2em 1.5em .3em !important;
+    margin-left: 7px;
+}
+
+.post-types {
+    display: none;
+    margin-top: 7px;
+}
+
+.expand-float-left {
+    float: left;
+    margin-right: 30px;
 }
 
 .bulk-push-wr .right .pp {
     position: relative;
     display: block;
-    max-width: 310px;
+    max-width: 340px;
     min-height: 90px;
     padding-left: 110px;
     margin: 0 auto;
@@ -182,7 +224,7 @@
 }
 
 .bulk-push-wr .right .pp .texts {
-    padding: 10px 10px 0 10px;
+    padding: 10px 10px 0 0;
     line-height: 15px;
     font-size: 11px;
 }
@@ -233,7 +275,7 @@
 .bulkPush {
     position: relative;
     width: 100%;
-    min-height: 500px;
+    min-height: 450px;
     padding: 20px 20px 20px 150px;
     border: 1px solid #efefef;
     border-radius: 5px;
@@ -260,17 +302,17 @@
 }
 
 .bulkPush .leftSide .add_media span.wp-media-buttons-icon,
-.registration-tmp .add_media span.wp-media-buttons-icon {
+.registration-template .add_media span.wp-media-buttons-icon {
     display: inline-block;
     width: 18px;
     height: 18px;
     vertical-align: text-top;
     margin: 0 2px;
-    background: 0 0
+    background: 0 0;
 }
 
 .bulkPush .leftSide .add_media span.wp-media-buttons-icon:before,
-.registration-tmp .add_media span.wp-media-buttons-icon:before {
+.registration-template .add_media span.wp-media-buttons-icon:before {
     font: 400 18px/1 dashicons;
     speak: none;
     -webkit-font-smoothing: antialiased;
@@ -374,8 +416,34 @@
     height: 110px;
 }
 
-.registration-tmp {
+.custom-edit-area {
+    min-height: 150px;
+}
+
+.custom-edit-fonts, .custom-edit-backgrounds, .custom-edit-borders {
+    float: left;
+    min-width: 200px;
+    margin-left: 25px;
+    margin-top: 5px;
+}
+
+.custom-edit-backgrounds, .custom-edit-borders {
+    margin-left: 0;
+}
+
+.custom-edit-fonts span, .custom-edit-backgrounds span, .custom-edit-borders span {
+    width: 85px;
+    display: inline-block;
+    font-weight: bold;
+}
+
+.custom-position {
+    width: 135px !important;
+}
+
+.registration-template {
     position: relative;
+    float: left;
     width: 380px;
     min-height: 150px;
     padding: 0;
@@ -386,7 +454,7 @@
     font-family: Arial, sans-serif;
 }
 
-.registration-tmp img {
+.registration-template img {
     position: absolute;
     top: 15px;
     left: 20px;
@@ -394,13 +462,13 @@
     height: 64px;
 }
 
-.registration-tmp .add_media {
+.registration-template .add_media {
     position: absolute;
     top: 85px;
     left: 6px;
 }
 
-.registration-tmp .sp_registration_title {
+.sp_registration_title {
     position: absolute;
     top: 15px;
     right: 20px;
@@ -418,7 +486,7 @@
     resize: none;
 }
 
-.registration-tmp .sp_registration_description {
+.sp_registration_description {
     position: absolute;
     top: 60px;
     right: 20px;
@@ -435,7 +503,7 @@
     resize: none;
 }
 
-.registration-tmp .sp_registration_disallow {
+.sp_registration_disallow {
     position: absolute;
     bottom: 10px;
     right: 130px;
@@ -457,7 +525,7 @@
     overflow: hidden;
 }
 
-.registration-tmp .sp_registration_allow {
+.sp_registration_allow {
     position: absolute;
     bottom: 10px;
     right: 20px;
@@ -478,12 +546,41 @@
     overflow: hidden;
 }
 
-.registration-tmp #image_preview {
-    left: 23px;
+#speedy-media-button {
+    width: 100px;
 }
 
-.registration-tmp #speedy-media-button {
-    padding: 0 4px 0 2px;
+.registration-screen .submit, .welcome-screen .submit {
+    margin: 0;
+    padding: 15px 0 0 0;
+}
+
+.welcome-form {
+    min-height: 330px;
+}
+
+#customRegistrationForm p.submit, #customWelcomeForm p.submit {
+    display: inline-block;
+}
+
+#customRegistrationForm input#clearCookies, #customWelcomeForm input#welcomePush {
+    margin: 15px 0 0 5px;
+    color: #fff;
+    background-color: #ef9b25;
+    border-color: #d4b567;
+}
+
+#customRegistrationForm input#clearCookies:hover, #customWelcomeForm input#welcomePush:hover {
+    background-color: #f0ad4e;
+}
+
+.align-center {
+    text-align: center;
+}
+
+.table-info {
+    font-size: 10px;
+    text-align: right;
 }
 
 .form-table #sp_registration_position {
@@ -496,6 +593,47 @@
 
 .form-table .registration-screen-number {
     width: 60px;
+}
+
+.custom-registration-settings {
+    display: none;
+    margin-top: 15px;
+}
+
+.custom-registration-settings-table thead tr th {
+    text-align: center;
+    padding: 2px 0;
+}
+
+.custom-registration-settings-table tbody tr td {
+    text-align: center;
+    padding: 5px;
+}
+
+.custom-registration-settings-table tbody tr td:first-child {
+    text-align: left;
+    font-weight: bold;
+}
+
+.custom-color, .custom-number {
+    width: 70px;
+}
+
+.custom-registration-scroll {
+    margin-top: 25px;
+}
+
+.custom-registration-scroll .registration-scroll-checkbox {
+    margin: -2px 0 0 0;
+}
+
+.custom-registration-scroll .registration-scroll-label {
+    color: #cccccc;
+    font-size: 12px;
+}
+
+#window-settings {
+    margin-left: 10px;
 }
 
 #stats .closeChart {
@@ -544,7 +682,7 @@
 }
 
 .tab-container #table-conversion {
-	margin-top: 30px;
+    margin-top: 30px;
 }
 
 .nav > li > a:not(.active) {
@@ -567,6 +705,28 @@
     display: block;
     max-width: 50px;
     max-height: 50px;
+}
+
+.emoji {
+    margin-bottom: 10px;
+}
+
+.emoji ul {
+    display: none;
+}
+
+.emoji ul li {
+    float: left;
+    padding: 1px;
+    margin-right: 4px;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+.emoji a#emoji-list {
+    width: 100%;
+    text-align: center;
+    margin-bottom: 5px;
 }
 
 /* docs.css */
@@ -957,7 +1117,7 @@ h4 code {
 }
 
 .carbonad #azcarbon > img {
-    display: none; /* hide what I assume are tracking images */
+    display: none; /* Hide what I assume are tracking images */
 }
 
 @media (min-width: 480px) {
@@ -1879,13 +2039,13 @@ h1[id] {
 }
 
 #table-conversion th, #table-conversion td {
-	width: 12%;
-	text-align: center;
+    width: 12%;
+    text-align: center;
 }
 
 #table-conversion th:nth-child(6), #table-conversion td:nth-child(6),
 #table-conversion th:nth-child(7), #table-conversion td:nth-child(7) {
-	width: 20%;
+    width: 20%;
 }
 
 /*

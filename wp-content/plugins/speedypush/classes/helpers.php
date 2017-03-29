@@ -4,6 +4,8 @@ if (!class_exists("SpeedyHelpers")) {
 
     class SpeedyHelpers
     {
+        public static $spSettings = array();
+        
         /**
          * Initialize language file
          */
@@ -11,17 +13,17 @@ if (!class_exists("SpeedyHelpers")) {
         {
             load_plugin_textdomain('speedypush', false, SPEEDY_PLUGIN_DIR . 'lang/');
         }
-        
+
         /**
          * Obtain the path to the admin directory.
          * @return string
          */
         public static function getAdminDir()
         {
-        	return str_replace(site_url('/'), ABSPATH, admin_url());
+            return str_replace(site_url('/'), ABSPATH, admin_url());
         }
 
-        
+
         /**
          * Check is plugin page or not
          * @return boolean
@@ -29,13 +31,20 @@ if (!class_exists("SpeedyHelpers")) {
         public static function isPluginPage()
         {
             $status = false;
-            $pages = array('speedy-plugin', 'speedy-new', 'speedy-pushes', 'speedy-statistics', 'speedy-subscribers', 'speedy-settings');
+            $pages = array(
+                'speedy-plugin',
+                'speedy-new',
+                'speedy-pushes',
+                'speedy-statistics',
+                'speedy-subscribers',
+                'speedy-settings'
+            );
             $page = (isset($_GET['page'])) ? $_GET['page'] : null;
-            
+
             if (in_array($page, $pages)) {
                 $status = true;
             }
-            
+
             return $status;
         }
 
@@ -79,10 +88,94 @@ if (!class_exists("SpeedyHelpers")) {
          */
         public static function setManifestJsonFile()
         {
-            if (get_option('sp_gcm_project_name') && get_option('sp_gcm_sender_id')) {
+            $gcm = self::getSettingOptions('sp_gcm');
+
+            if ($gcm && self::getOption('sp_gcm_sender_id', $gcm, 'sp_gcm')) {
                 $path = SPEEDY_PLUGIN_URL . 'assets/js/';
                 echo '<link rel="manifest" href="' . $path . 'manifest.json">';
             }
+        }
+
+        /**
+         * Get setting items
+         * @param string $type
+         * @param bool $refresh
+         * @return array|mixed|null|object
+         */
+        public static function getSettingOptions($type = 'sp_general', $refresh = false)
+        {
+            if (!$refresh && isset(self::$spSettings[$type])) {
+                $options = self::$spSettings[$type];
+            } else {
+                $options = self::getSetting($type);
+                $options = ($options && $options->value != null) ? json_decode($options->value, true) : null;
+                self::$spSettings[$type] = $options;
+            }
+
+            return $options;
+        }
+
+        /**
+         * @param $name
+         * @param string $type
+         * @return mixed
+         */
+        public static function getDefaultOption($name, $type = 'sp_general')
+        {
+            global $speedy;
+
+            return isset($speedy[$type][$name]) ? $speedy[$type][$name] : null;
+        }
+        
+        /**
+         * Get settings value (if null get default value)
+         * @param string $name
+         * @param $data
+         * @param string $type
+         * @return bool
+         */
+        public static function getOption($name, $data, $type = 'sp_general')
+        {
+            $value = ($data && isset($data[$name])) ? $data[$name] : null;
+            if ($value == null || $value === false) {
+                $value = self::getDefaultOption($name, $type);
+            }
+
+            return $value;
+        }
+
+        /**
+         * Get setting items with default value
+         * @param string $type
+         * @param bool $refresh
+         * @return array|mixed|null|object
+         */
+        public static function getSettingOptionsWithDefault($type = 'sp_general', $refresh = false)
+        {
+            if (!$refresh && isset(self::$spSettings[$type])) {
+                
+                $options = self::$spSettings[$type];
+            } else {
+                
+                $options = self::getSetting($type);
+                
+                if ($options && $options->value != null) {
+                
+                    $options = json_decode($options->value, true);
+                    
+                    foreach ($options as $key => $option) {
+                        $options[$key] = self::getOption($key, $options, $type);
+                    }
+                } else {
+                    
+                    global $speedy;
+                    $options = $speedy[$type];
+                }
+                
+                self::$spSettings[$type] = $options;
+            }
+            
+            return $options;
         }
 
         /**
@@ -95,33 +188,14 @@ if (!class_exists("SpeedyHelpers")) {
         }
 
         /**
-         * Get settings value (if null get default value)
-         * @param string $name
-         * @param string $type
-         * @return boolean
+         * Get specific datetime
+         * @param $time
+         * @param string $format
+         * @return false|string
          */
-        public static function getSettings($name, $type = 'general')
+        public static function getDateByTime($time, $format = 'Y-m-d H:i:s')
         {
-            global $sp;
-
-            $value = get_option($name);
-
-            if ($value != null && $value !== false) {
-                return $value;
-            } else {
-                return $sp[$type][$name];
-            }
-        }
-
-        /**
-         * Calculate conversion rate
-         * @param int $numerator
-         * @param int $denominator
-         * @return int
-         */
-        public static function getConversionRate($numerator, $denominator)
-        {
-            return ($denominator > 0) ? round((($numerator / $denominator) * 100), 2) : 0;
+            return date($format, strtotime($time));
         }
 
         /**
@@ -149,35 +223,6 @@ if (!class_exists("SpeedyHelpers")) {
         }
 
         /**
-         * Control string length
-         * @param string $string
-         * @param int $limit
-         * @param string $end
-         * @return string
-         */
-        public static function stringLimiter($string = '', $limit = 10, $end = '')
-        {
-            $string = trim(strip_tags($string));
-
-            if (mb_strlen($string) <= $limit) {
-                return stripslashes($string);
-            } else {
-                return stripslashes(mb_substr($string, 0, $limit, 'UTF-8')) . $end;
-            }
-        }
-
-        /**
-         * Show info icon and text (if info settings option active)
-         * @param $title
-         */
-        public static function showInfo($title)
-        {
-            if (get_option('sp_helpMessages') == '1') {
-                echo '<i class="fa fa-info-circle" title="' . $title . '"></i>';
-            }
-        }
-
-        /**
          * Debug pre method
          * @param string $value
          * @param bool $die
@@ -201,9 +246,11 @@ if (!class_exists("SpeedyHelpers")) {
         {
             global $wpdb;
             $table = $wpdb->prefix . 'speedy_settings';
-            
+
             $query = "SELECT id, name, value FROM $table WHERE name = %s LIMIT 1";
-            return $wpdb->get_row($wpdb->prepare($query, $name));
+            $settings = $wpdb->get_row($wpdb->prepare($query, $name));
+
+            return $settings;
         }
 
         /**
@@ -215,30 +262,35 @@ if (!class_exists("SpeedyHelpers")) {
         public static function addSetting($name, $value)
         {
             global $wpdb;
-            $table = $wpdb->prefix . 'speedy_settings';
+            $result = false;
             $createdAt = self::getDateNow();
             $ip = self::getIp();
-            
-            $setting = self::getSetting($name);
-                
-            if (!$setting) {
-                
-                $query = "INSERT INTO $table (name, value, updated_at, created_at, ip, status)
-                            VALUES
-                          (%s, %s, %s, %s, %s, %s)";
-                $result = $wpdb->query(
-                    $wpdb->prepare($query, $name, $value, $createdAt, $createdAt, $ip, '1')
-                );
-            } else {
-                
-                $query = "UPDATE $table SET
-                              value = %s,
-                              updated_at = %s,
-                              ip = %s
-                            WHERE name = %s LIMIT 1";
-                $result = $wpdb->query($wpdb->prepare($query, $value, $createdAt, $ip, $name));
+            $table = $wpdb->prefix . 'speedy_settings';
+
+            if ($name != null) {
+
+                $setting = self::getSetting($name);
+
+                if (!$setting) {
+
+                    $query = "INSERT INTO $table (name, value, updated_at, created_at, ip, status)
+                                VALUES
+                              (%s, %s, %s, %s, %s, %s)";
+                    $result = $wpdb->query(
+                        $wpdb->prepare($query, $name, $value, $createdAt, $createdAt, $ip, '1')
+                    );
+                } else {
+
+                    $query = "UPDATE $table SET
+                                value = %s,
+                                updated_at = %s,
+                                status = %s,
+                                ip = %s
+                              WHERE name = %s LIMIT 1";
+                    $result = $wpdb->query($wpdb->prepare($query, $value, $createdAt, '1', $ip, $name));
+                }
             }
-            
+
             return $result;
         }
 

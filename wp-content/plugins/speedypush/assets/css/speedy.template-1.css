@@ -14,13 +14,13 @@
     background-color: #fbfbfb;
     font-family: Arial, sans-serif;
     position: fixed;
-    top: 0;
-    left: 50%;
-    margin-left: -185px;
+    font-style: normal;
+    font-stretch: normal;
+    font-weight: normal;
     z-index: 16777269;
 }
 
-.speedy-registration-notification.opened {
+.speedy-registration-notification.speedy-opened {
     display: block;
 }
 
@@ -35,8 +35,8 @@
 }
 
 .speedy-registration-notification-image-container img {
-    width: 65px;
-    height: 65px;
+    width: 64px;
+    height: 64px;
 }
 
 .speedy-registration-notification-text-container {
@@ -52,7 +52,7 @@
     margin-bottom: 5px;
     text-align: left;
     font-size: 14px;
-    font-weight: 700;
+    font-weight: bold;
     line-height: 1.4em;
     color: #000;
     word-break: break-word;
@@ -163,6 +163,54 @@
     margin-left: 0;
 }
 
+.speedy-registration-notification.topLeftScroll {
+    top: 5px;
+    right: auto;
+    bottom: auto;
+    left: -500px;
+    margin-left: 0;
+}
+
+.speedy-registration-notification.topCenterScroll {
+    top: -200px;
+    right: auto;
+    bottom: auto;
+    left: 50%;
+    margin-left: -185px;
+}
+
+.speedy-registration-notification.topRightScroll {
+    top: 5px;
+    right: -500px;
+    bottom: auto;
+    left: auto;
+    margin-left: 0;
+}
+
+.speedy-registration-notification.bottomRightScroll {
+    top: auto;
+    right: -500px;
+    bottom: 10px;
+    left: auto;
+    margin-left: 0;
+}
+
+.speedy-registration-notification.bottomCenterScroll {
+    top: auto;
+    right: auto;
+    bottom: -200px;
+    left: 50%;
+    margin-left: -185px;
+}
+
+.speedy-registration-notification.bottomLeftScroll {
+    top: auto;
+    right: auto;
+    bottom: 10px;
+    left: -500px;
+    margin-left: 0;
+}
+
 #speedy-overlay {
     position: fixed;
     width: 100%;
@@ -187,5 +235,11 @@
         border-left: 0;
         border-right: 0;
         border-top: 0;
+    }
+    .speedy-registration-allow-button {
+        font-size: 12px !important;
+    }
+    .speedy-registration-disallow-button {
+        font-size: 12px !important;
     }
 }

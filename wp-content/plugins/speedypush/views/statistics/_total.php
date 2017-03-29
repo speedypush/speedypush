@@ -1,9 +1,9 @@
 <?php
 
-$start = (isset($_GET['start']) ? $_GET['start'] : date('Y-m-d', strtotime('-3 months')));
-$end = (isset($_GET['end']) ? $_GET['end'] : date('Y-m-d'));
+$start = isset($_GET['start']) ? $_GET['start'] : SpeedyHelpers::getDateByTime('-3 months', 'Y-m-d');
+$end = isset($_GET['end']) ? $_GET['end'] : date('Y-m-d');
 
-$stats = SpeedyAdmin::getTotalStatistics($start, $end);
+$stats = SpeedyPages::getTotalStatistics($start, $end);
 
 ?>
 
@@ -14,7 +14,7 @@ $stats = SpeedyAdmin::getTotalStatistics($start, $end);
 
 <?php
 
-if ($stats && count($stats['logs'][1]) > 0) {
+if ($stats && $stats['logs'] && count($stats['logs'][1]) > 0) {
     ?>
 
     <!-- line chart canvas element -->
@@ -49,31 +49,31 @@ if ($stats && count($stats['logs'][1]) > 0) {
     <table id="table-conversion" class="table table-striped table-bordered" cellspacing="0" width="100%">
         <thead>
             <th>
-                <?php SpeedyHelpers::showInfo(__('Total number of sent push notifications.')); ?>
+                <?php SpeedyPages::showInfo(__('Total number of sent push notifications.'), $setting); ?>
                 <?php _e('Impression'); ?>
             </th>
             <th>
-                <?php SpeedyHelpers::showInfo(__('Total number of click that push notification has.')); ?>
+                <?php SpeedyPages::showInfo(__('Total number of click that push notification has.'), $setting); ?>
                 <?php _e('Click'); ?>
             </th>
             <th>
-                <?php SpeedyHelpers::showInfo(__('Total number of page visit that push notification has.')); ?>
+                <?php SpeedyPages::showInfo(__('Total number of page visit that push notification has.'), $setting); ?>
                 <?php _e('Engage'); ?>
             </th>
             <th>
-                <?php SpeedyHelpers::showInfo(__('Total number of sales that push notification has.')); ?>
+                <?php SpeedyPages::showInfo(__('Total number of sales that push notification has.'), $setting); ?>
                 <?php _e('Sales'); ?>
             </th>
             <th>
-                <?php SpeedyHelpers::showInfo(__('Total amount of you earned by push notifications.')); ?>
+                <?php SpeedyPages::showInfo(__('Total amount of you earned by push notifications.'), $setting); ?>
                 <?php _e('Revenue'); ?>
             </th>
             <th>
-                <?php SpeedyHelpers::showInfo(__('Click through rate of push notifications.')); ?>
+                <?php SpeedyPages::showInfo(__('Click through rate of push notifications.'), $setting); ?>
                 <?php _e('Click Conversion Rate'); ?>
             </th>
             <th>
-                <?php SpeedyHelpers::showInfo(__('Sales conversion rate of push notifications.')); ?>
+                <?php SpeedyPages::showInfo(__('Sales conversion rate of push notifications.'), $setting); ?>
                 <?php _e('Sales Conversion Rate'); ?>
             </th>
         </thead>

@@ -8,15 +8,15 @@ $page_title = __('New Push');
 $page_link = 'speedy-new';
 $page_dir = 'newpush';
 $status = array_search($activeTab, array_keys($arrayPages));
-
-$url = '<a href="' . site_url() . '">' . __('registration screen') . '</a>';
-$message = sprintf(__('Firstly, you should subscribe via %s to get notifications!'), $url);
+$setting = SpeedyHelpers::getSettingOptions();
 
 if (!empty($_POST)) {
-    
-    if (get_option('sp_pushSendingType') == '1' && !extension_loaded('gmp')) {
-        
-        SpeedyAdmin::addMessage(
+
+    $sendingType = SpeedyHelpers::getOption('sp_pushSendingType', $setting);
+
+    if ($sendingType == '1' && !extension_loaded('gmp')) {
+
+        SpeedyPages::addMessage(
             __('<p>Push notifications could not be sent via Payload.</p>
                 <p>Please install gmp package.</p>
                 <p><code>sudo apt-get install php5-gmp</code><p>or</p><code>apt-get install php7.0-gmp</code></p>'
@@ -29,7 +29,7 @@ if (!empty($_POST)) {
         $minutes = $_POST['minutes'];
         $ttl = (isset($_POST['ttl']) && $_POST['ttl'] > 0 && $_POST['ttl'] <= 360) ? $_POST['ttl'] : 360;
         $createdAt = SpeedyHelpers::getDateNow();
-        $scheduleTime = date('Y-m-d H:i:00', strtotime($createdAt . " +$hours hours +$minutes minutes"));
+        $scheduleTime = SpeedyHelpers::getDateByTime(($createdAt . " +$hours hours +$minutes minutes"), 'Y-m-d H:i:00');
         $status = ($scheduleTime > $createdAt) ? 2 : 1;
         $table = $wpdb->prefix . 'speedy_pushes';
     
@@ -40,7 +40,6 @@ if (!empty($_POST)) {
             $query = "INSERT INTO $table (title, description, url, image, send_type, ttl, scheduled_at, updated_at, created_at, ip, status)
                         VALUES 
                       (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)";
-        
             $insert = $wpdb->query(
                 $wpdb->prepare(
                     $query,
@@ -48,7 +47,7 @@ if (!empty($_POST)) {
                     $_POST['description'],
                     $_POST['url'],
                     $_POST['image'],
-                    (get_option('sp_pushSendingType') == '1' ? 1 : 0), // 0- non-payload / 1- payload
+                    ($sendingType == '1' ? 1 : 0), // 0- non-payload / 1- payload
                     $ttl,
                     $scheduleTime,
                     $createdAt,
@@ -64,18 +63,25 @@ if (!empty($_POST)) {
         
                 $minutes = ($hours * 60) + $minutes;
                 SpeedyAdmin::sendSchedulePush($pushId, $minutes);
-        
-                SpeedyAdmin::addMessage(__('Scheduled push campaign is successfully saved.'), 'noShow notice-success');
+
+                SpeedyPages::addMessage(__('Scheduled push campaign is successfully saved.'), 'noShow notice-success');
             } else {
         
-                if (get_option('sp_pushSendingType') == '1') {
+                if ($sendingType == '1') {
                     SpeedyAdmin::sendPayloadPush($pushId, $ttl);
                 } else {
                     SpeedyAdmin::sendPush($pushId);
                 }
-        
-                SpeedyAdmin::addMessage(__('All notifications sent successfully.'), 'noShow notice-success');
+
+                SpeedyPages::addMessage(__('All notifications sent successfully.'), 'noShow notice-success');
             }
         }
     }
 }
+
+SpeedyPages::addMessage(
+    __('<p>Push notifications could not be sent via Payload.</p>
+                <p>Please install gmp package.</p>
+                <p><code>sudo apt-get install php5-gmp</code><p>or</p><code>apt-get install php7.0-gmp</code></p>'
+    ), 'noShow notice-payload-error'
+);

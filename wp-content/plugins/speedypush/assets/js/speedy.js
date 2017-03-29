@@ -1,6 +1,6 @@
 var speedy = {
-    options: speedy_options,
-    stats: {isSend: false, subsId: 0, orderId: null, spend: null, logs: {}},
+    options: {},
+    stats: {isSend: false, subsId: 0, spend: 0, orderId: null, logs: {}},
     debugger: function (method, data) {
 
         if (this.options.debug == '1') {
@@ -9,7 +9,7 @@ var speedy = {
         }
     },
     showOverlay: function () {
-        
+
         if (this.options.overlay == '1' && !this.getCookie('speedy_subsId') && !this.getCookie('speedy_overlay')) {
             this.debugger('showOverlay');
             jQuery('body').append('<div id="speedy-overlay"></div>');
@@ -20,6 +20,37 @@ var speedy = {
     removeOverlay: function () {
 
         jQuery('#speedy-overlay').remove();
+        this.debugger('removeOverlay');
+    },
+    scroll: function () {
+
+        this.debugger('scroll');
+        var isScroll = false;
+        var elem = jQuery('#speedy-registration-notification');
+        jQuery(document).scroll(function() {
+            if (!isScroll) {
+                if (speedy.options.scroll >= 25) {
+                    var scrollAmount = jQuery(window).height() + jQuery(window).scrollTop();
+                    var documentHeight = jQuery(document).height();
+                    var scrollPercent = (scrollAmount / documentHeight) * 100;
+                    if (scrollPercent >= speedy.options.scroll) {
+                        var properties = {'right': '5px', 'left': '5px', 'top': '0', 'bottom': '10px'};
+                        jQuery.each(properties, function (key, css) {
+                            var distance = elem.css(key);
+                            distance = parseInt(distance.replace(/[^\d-]/g, ''));
+                            if (distance < 0) {
+                                var option = {};
+                                option[key] = css;
+                                elem.stop().animate(option).show();
+                                isScroll = true;
+                                speedy.setSubscriptionStat(['custom']);
+                                speedy.debugger('Speedy custom registration popup show.');
+                            }
+                        });
+                    }
+                }
+            }
+        });
     },
     getParameter: function (url, parameter) {
 
@@ -49,27 +80,28 @@ var speedy = {
 
         if (days) {
             var date = this.setTime(days);
-            var expires = "expires=" + date.toUTCString();
-            document.cookie = name + "=" + value + "; " + expires + "; domain=" + window.location.host.replace('www.', '') + "; path=/";
+            var expires = 'expires=' + date.toUTCString();
+            document.cookie = name + '=' + value + '; ' + expires + '; domain=' + window.location.host.replace('www.', '') + '; path=/';
         }
         else if (minutes) {
             var date = this.setTimeMinute(minutes);
-            var expires = "expires=" + date.toUTCString();
-            document.cookie = name + "=" + value + "; " + expires + "; domain=" + window.location.host.replace('www.', '') + "; path=/";
+            var expires = 'expires=' + date.toUTCString();
+            document.cookie = name + '=' + value + '; ' + expires + '; domain=' + window.location.host.replace('www.', '') + '; path=/';
         }
         else {
-            document.cookie = name + "=" + value + "; domain=" + window.location.host.replace('www.', '') + "; path=/";
+            document.cookie = name + '=' + value + '; domain=' + window.location.host.replace('www.', '') + '; path=/';
         }
     },
     getCookie: function (name) {
 
-        var cName = name + "=";
+        var cName = name + '=';
         var ca = document.cookie.split(';');
         for (var i = 0; i < ca.length; i++) {
             var c = ca[i];
             while (c.charAt(0) == ' ') c = c.substring(1);
             if (c.indexOf(cName) == 0) return c.substring(cName.length, c.length);
         }
+
         return false;
     },
     sender: function (data) {
@@ -112,6 +144,8 @@ var speedy = {
                 speedy.stats.logs[log] = [logType];
             }
         });
+
+        this.debugger('setSubscriptionStat', this.stats.logs);
 
         if (typeof isSend != 'undefined' && isSend && !this.stats.subsId && !this.getCookie('speedy_subsStat')) {
             this.sender({
@@ -156,8 +190,8 @@ var speedy = {
 
             if (pushId && pushId > 0) {
 
-                this.stats.spend = this.getCookie('speedy_spend');
-                this.setCookie('speedy_spend', speedy.options.spend);
+                var spend = this.getCookie('speedy_spend');
+                this.stats.spend = (spend) ? parseInt(spend) : Math.floor(new Date().getTime() / 1000);
 
                 var log = this.getCookie('speedy_pushId_' + pushId);
 
@@ -181,6 +215,9 @@ var speedy = {
 
             if (isSend && this.stats.subsId) {
                 this.stats.isSend = true;
+                var spend = Math.floor(new Date().getTime() / 1000);
+                this.setCookie('speedy_spend', spend);
+                this.stats.spend = spend - this.stats.spend;
                 this.sender({action: 'saveStats', stats: encodeURIComponent(JSON.stringify(this.stats))});
             }
         }
@@ -191,7 +228,7 @@ var speedy = {
             var subscriptionId = subscription.subscriptionId;
         }
         else {
-            var subscriptionId = subscription.endpoint.split("/").slice(-1)[0];
+            var subscriptionId = subscription.endpoint.split('/').slice(-1)[0];
         }
 
         try {
@@ -207,7 +244,8 @@ var speedy = {
             subscriptionId: subscriptionId,
             authId: authId,
             p256dh: p256dh,
-            subsId: this.stats.subsId
+            subsId: this.stats.subsId,
+            browser: this.getBrowser()
         });
 
         this.sender({
@@ -253,7 +291,7 @@ var speedy = {
     },
     unregisterServiceWorker: function () {
 
-        this.setCookie("speedy_registration", 0, -1);
+        this.setCookie('speedy_registration', 0, -1);
 
         if ('serviceWorker' in navigator) {
 
@@ -273,16 +311,16 @@ var speedy = {
 
         this.debugger('speedy-registration-allow-button');
         this.setSubscriptionStat(['custom-allow']);
-        this.setCookie("speedy_registration", 1, this.options.allowTime);
+        this.setCookie('speedy_registration', 1, this.options.allowTime);
         this.showOverlay();
         this.subscribe();
-        document.getElementById("speedy-registration-notification").remove();
+        document.getElementById('speedy-registration-notification').remove();
     },
     disallowButton: function () {
 
         this.setSubscriptionStat(['custom-disallow'], true);
-        this.setCookie("speedy_registration", 0, this.options.disallowTime);
-        document.getElementById("speedy-registration-notification").remove();
+        this.setCookie('speedy_registration', 0, this.options.disallowTime);
+        document.getElementById('speedy-registration-notification').remove();
         this.debugger('speedy-registration-disallow-button');
     },
     getBrowser: function () {
@@ -344,10 +382,10 @@ var speedy = {
     initRegistration: function () {
 
         this.debugger('initRegistration');
-        
+
         if ('serviceWorker' in navigator) {
             navigator.serviceWorker.register(speedy.options.swUrl).then(function () {
-                
+
                 if (speedy.initializeState()) {
                     speedy.showOverlay();
                     speedy.subscribe();
@@ -356,7 +394,7 @@ var speedy = {
                 speedy.debugger('Register service worker error:', err);
             });
         } else {
-            this.debugger("Service worker not supported.");
+            this.debugger('Service worker not supported.');
         }
     },
     initCustomRegistration: function () {
@@ -365,16 +403,20 @@ var speedy = {
 
         if ('serviceWorker' in navigator) {
             navigator.serviceWorker.register(speedy.options.swUrl).then(function () {
-                
+
                 if (speedy.initializeState()) {
-                    
+
                     var isRegister = speedy.getCookie('speedy_registration');
                     if (!isRegister) {
-                        var opt = document.getElementById("speedy-registration-notification");
+                        var opt = document.getElementById('speedy-registration-notification');
                         if (opt) {
-                            opt.classList ? opt.classList.add('opened') : opt.className += ' opened';
-                            speedy.setSubscriptionStat(['custom']);
-                            speedy.debugger('Speedy custom registration popup append.');
+                            if (speedy.options.isScroll == '1') {
+                                speedy.scroll();
+                            } else {
+                                opt.classList ? opt.classList.add('speedy-opened') : opt.className += ' speedy-opened';
+                                speedy.setSubscriptionStat(['custom']);
+                                speedy.debugger('Speedy custom registration popup append to body.');
+                            }
                         }
                     }
                     else if (isRegister == '1') {
@@ -385,42 +427,54 @@ var speedy = {
                 speedy.debugger('Register service worker error:', err);
             });
         } else {
-            this.debugger("Service worker not supported.");
+            this.debugger('Service worker not supported.');
         }
     },
-    initialize: function (type) {
-        //Firstly init
-        this.debugger('Speedy Version: ' + this.options.version);
+    initialize: function () { /* Firstly initialize */
 
-        if ((this.options.isPanel != '1' || this.options.isTest == '1') &&
-            this.options.isLoad == '1' && this.checkBrowser('Chrome')) {
+        if (typeof speedy_options != 'undefined') {
 
-            var isExpire = true;
+            var opt = this.options = speedy_options;
+            this.debugger('Speedy Version: ' + opt.version);
 
-            var subsId = this.getCookie('speedy_subsId');
-            if (subsId) {
-                subsId = subsId.split('|');
-                if (subsId.length == 2) {
-                    this.stats.subsId = subsId[0];
-                    if (parseInt(this.getStringTime(this.setTime(0))) < parseInt(subsId[1])) {
-                        isExpire = false;
+            if ((opt.isPanel != '1' || opt.isTest == '1') && opt.isLoad == '1' && (this.checkBrowser('Chrome') || this.checkBrowser('Firefox'))) {
+
+                // TODO: load jQuery if not exists
+                if (typeof jQuery == 'undefined') {
+                    this.debugger('jQuery is undefined error.');
+                    return;
+                }
+
+                var isExpire = true;
+
+                var subsId = this.getCookie('speedy_subsId');
+                if (subsId) {
+                    subsId = subsId.split('|');
+                    if (subsId.length == 2) {
+                        this.stats.subsId = subsId[0];
+                        if (parseInt(this.getStringTime(this.setTime(0))) < parseInt(subsId[1])) {
+                            isExpire = false;
+                        }
                     }
                 }
-            }
-            
-            if (this.options.isTest == '1') {
-                this.initRegistration();
-            }
-            else if (isExpire) {
-                if (this.options.type == '2') {
-                    this.initCustomRegistration();
-                }
-                else if (this.options.type == '1') {
+
+                if (opt.isTest == '1') {
                     this.initRegistration();
                 }
-            }
+                else if (isExpire) {
+                    if (opt.type == '2') {
+                        this.initCustomRegistration();
+                    }
+                    else if (opt.type == '1') {
+                        this.initRegistration();
+                    }
+                }
 
-            this.initStats();
+                this.initStats();
+            }
+        } else {
+            this.debugger('Speedy Push options could not be loaded error.');
+            return;
         }
     }
 };

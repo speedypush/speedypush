@@ -10,7 +10,7 @@ CREATE TABLE IF NOT EXISTS `{wp_prefix}speedy_settings` (
   `updated_at` datetime NULL default null,
   `created_at` datetime NULL default null,
   `ip` varchar(20) NOT NULL,
-  `status` tinyint(3) UNSIGNED NOT NULL,
+  `status` tinyint(3) NOT NULL,
   PRIMARY KEY (`id`),
   UNIQUE KEY `name_2` (`name`),
   KEY `id` (`id`),

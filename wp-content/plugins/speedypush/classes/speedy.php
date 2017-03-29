@@ -64,6 +64,29 @@ if (!class_exists('Speedy')) {
         }
 
         /**
+         * Check welcome notification for subscriber
+         * @param $subsId
+         * @return int
+         */
+        public static function checkWelcomePush($subsId)
+        {
+            $result = 0;
+            $spGeneral = SpeedyHelpers::getSettingOptions();
+            $welcome = SpeedyHelpers::getOption('sp_welcomePush', $spGeneral);
+            
+            if ($welcome == '1') {
+                
+                require_once(SPEEDY_PLUGIN_DIR . 'classes/admin.php');
+                
+                $sendingType = SpeedyHelpers::getOption('sp_pushSendingType', $spGeneral);
+                $result = SpeedyAdmin::sendWelcomePush($subsId, $sendingType);
+            }
+            
+            return $result;
+        }
+        
+
+        /**
          * Ajax save registration tokens
          */
         public function saveSubscription()
@@ -80,6 +103,7 @@ if (!class_exists('Speedy')) {
                 $subsId = $subs->subscriptionId;
                 $authId = $subs->authId;
                 $p256dh = $subs->p256dh;
+                $browser = ($subs->browser == 'Firefox') ? 'fi' : 'ch';
                 $ip = SpeedyHelpers::getIp();
                 $createdAt = SpeedyHelpers::getDateNow();
                 $table = $wpdb->prefix . 'speedy_subscribers';
@@ -98,10 +122,10 @@ if (!class_exists('Speedy')) {
 
                 if (!$token) {
 
-                    $query = "INSERT INTO $table (subscription_id, auth_id, p256dh, updated_at, created_at, ip)
+                    $query = "INSERT INTO $table (subscription_id, auth_id, p256dh, browser, updated_at, created_at, ip)
                                 VALUES
-                              (%s, %s, %s, %s, %s, %s)";
-                    $result = $wpdb->query($wpdb->prepare($query, $subsId, $authId, $p256dh, $createdAt, $createdAt, $ip));
+                              (%s, %s, %s, %s, %s, %s, %s)";
+                    $result = $wpdb->query($wpdb->prepare($query, $subsId, $authId, $p256dh, $browser, $createdAt, $createdAt, $ip));
 
                     $subscriptionId = $wpdb->insert_id;
 
@@ -110,22 +134,24 @@ if (!class_exists('Speedy')) {
                         if ($subscriptionStats) {
                             $response['subsStat'] = self::setSubscriptionStats($subscriptionStats, true);
                         }
-
+                        
+                        $response['welcome'] = self::checkWelcomePush($subscriptionId);
                         $response['status'] = 1;
                         $response['message'] = 'successful';
                         $response['subsId'] = $subscriptionId;
                     }
-                } elseif ($token->subscription_id != $subsId || $token->auth_id != $authId || $token->p256dh != $p256dh || $token->token_status != 1) {
+                } elseif ($token->subscription_id != $subsId || $token->auth_id != $authId || $token->p256dh != $p256dh || $token->token_status < 2) {
 
                     $query = "UPDATE $table SET
                                   subscription_id = %s,
                                   auth_id = %s,
                                   p256dh = %s,
                                   token_status = %s,
+                                  browser = %s,
                                   ip = %s,
                                   updated_at = %s
                                 WHERE id = %d LIMIT 1";
-                    $result = $wpdb->query($wpdb->prepare($query, $subsId, $authId, $p256dh, '1', $ip, $createdAt, $token->id));
+                    $result = $wpdb->query($wpdb->prepare($query, $subsId, $authId, $p256dh, '2', $browser, $ip, $createdAt, $token->id));
 
                     if ($result) {
                         $response['status'] = 1;
@@ -195,7 +221,7 @@ if (!class_exists('Speedy')) {
             if ($stats) {
 
                 $stats = json_decode(rawurldecode($stats));
-                $spend = (isset($stats->spend) && $stats->spend > 0) ? (time() - $stats->spend) : 0;
+                $spend = (isset($stats->spend)) ? (($stats->spend > 360) ? 360 : $stats->spend) : 0;
                 $orderId = (isset($stats->orderId) && $stats->orderId > 0) ? $stats->orderId : null;
 
                 if ($stats->subsId > 0) {
@@ -274,7 +300,7 @@ if (!class_exists('Speedy')) {
                         }
                     }
                 }
-            } elseif (in_array($stat['log'], array('registration', 'default', 'default-allow', 'default-disallow', 'custom', 'custom-allow', 'custom-disallow'))) { // registration
+            } elseif (in_array($stat['log'], array('registration', 'native', 'native-allow', 'native-disallow', 'custom', 'custom-allow', 'custom-disallow'))) { // registration
 
                 $result = self::increaseDailyLogs($stat);
             }
@@ -406,7 +432,7 @@ if (!class_exists('Speedy')) {
                 case 'impression':
                     $query = "UPDATE $table SET
                           total_push = total_push + %d,
-                          token_status = %d,
+                          token_status = token_status - %d,
                           updated_at = %s
                       WHERE id = %d LIMIT 1";
                     $result = $wpdb->query($wpdb->prepare($query, $stat['count'], $stat['status'], $stat['date'], $stat['subsId']));
@@ -447,30 +473,44 @@ if (!class_exists('Speedy')) {
          */
         public function getScriptsAndStyles()
         {
-            wp_register_script('speedy-js', SPEEDY_PLUGIN_URL . 'assets/js/speedy.js', array('jquery'), SPEEDY_VERSION, true);
-            wp_enqueue_style('speedy-css', SPEEDY_PLUGIN_URL . 'assets/css/speedy.css', array(), SPEEDY_VERSION);
+            $spGeneral = SpeedyHelpers::getSettingOptions();
+            $type = SpeedyHelpers::getOption('sp_registrationType', $spGeneral);
 
-            $options = array(
-                'version' => SPEEDY_VERSION,
-                'ajaxUrl' => admin_url('admin-ajax.php'),
-                'swUrl' => site_url('/') . 'sw.js',
-                'isPanel' => (is_admin()) ? 1 : 0,
-                'isTest' => 0,
-                'isLoad' => (SpeedyHelpers::checkManifestJsonFile()) ? 1 : 0,
-                'debug' => SpeedyHelpers::getSettings('sp_debugMode'),
-                'type' => SpeedyHelpers::getSettings('sp_registrationType'),
-                'overlay' => SpeedyHelpers::getSettings('sp_overlay'),
-                'overlayTime' => SpeedyHelpers::getSettings('sp_overlayTime'),
-                'gaEvent' => SpeedyHelpers::getSettings('sp_gaEvent'),
-                'allowTime' => SpeedyHelpers::getSettings('sp_registrationAllowTime'),
-                'disallowTime' => SpeedyHelpers::getSettings('sp_registrationDisallowTime'),
-                'spend' => time()
-            );
+            if ($type > 0) {
 
-            wp_localize_script('speedy-js', 'speedy_options', $options);
-            wp_enqueue_script('speedy-js');
+                $template = SpeedyHelpers::getOption('sp_template', $spGeneral);
+                $isPanel = (is_admin()) ? 1 : 0;
 
-            wp_add_inline_script('speedy-js', 'window.onload = function(){ speedy.initialize(); }');
+                wp_register_script('speedy-js', SPEEDY_PLUGIN_URL . 'assets/js/speedy.min.js', array('jquery'), SPEEDY_VERSION, true);
+
+                if (!$isPanel) {
+                    wp_enqueue_style('speedy-css', SPEEDY_PLUGIN_URL . 'assets/css/speedy.template-' . $template . '.min.css', array(), SPEEDY_VERSION);
+                    wp_enqueue_style('custom-registration-css', SPEEDY_PLUGIN_URL . 'assets/css/speedy.custom.registration.css', array(), (SPEEDY_VERSION . rand(999, 9999)));
+                }
+
+                $options = array(
+                    'version' => SPEEDY_VERSION,
+                    'ajaxUrl' => admin_url('admin-ajax.php'),
+                    'swUrl' => site_url('/') . 'sw.js',
+                    'isTest' => 0,
+                    'isPanel' => $isPanel,
+                    'type' => $type,
+                    'isLoad' => SpeedyHelpers::getOption('sp_isLoad', $spGeneral),
+                    'isScroll' => SpeedyHelpers::getOption('sp_isScroll', $spGeneral),
+                    'scroll' => SpeedyHelpers::getOption('sp_scroll', $spGeneral),
+                    'debug' => SpeedyHelpers::getOption('sp_debugMode', $spGeneral),
+                    'overlay' => SpeedyHelpers::getOption('sp_overlay', $spGeneral),
+                    'overlayTime' => SpeedyHelpers::getOption('sp_overlayTime', $spGeneral),
+                    'gaEvent' => SpeedyHelpers::getOption('sp_gaEvent', $spGeneral),
+                    'allowTime' => SpeedyHelpers::getOption('sp_registrationAllowTime', $spGeneral),
+                    'disallowTime' => SpeedyHelpers::getOption('sp_registrationDisallowTime', $spGeneral)
+                );
+
+                wp_localize_script('speedy-js', 'speedy_options', $options);
+                wp_enqueue_script('speedy-js');
+
+                wp_add_inline_script('speedy-js', 'window.onload = function(){ speedy.initialize(); }');
+            }
         }
 
         /**
@@ -482,7 +522,7 @@ if (!class_exists('Speedy')) {
         }
 
         /*
-         * Add custom registration screen
+         * Add custom registration window
          */
         public function addFooter()
         {
@@ -497,7 +537,9 @@ if (!class_exists('Speedy')) {
         public static function getPushData($pushId)
         {
             global $wpdb;
-            global $sp;
+            global $speedy;
+            $push = false;
+            $notification = $speedy['sp_notification'];
             $table = $wpdb->prefix . 'speedy_pushes';
 
             if ($pushId > 0) {
@@ -506,21 +548,21 @@ if (!class_exists('Speedy')) {
                 $push = $wpdb->get_row($wpdb->prepare($query, $pushId));
             }
 
-            if ($pushId < 1 || !$push) {
+            if (!$push) {
 
                 $query = "SELECT * FROM $table ORDER BY id DESC LIMIT 1";
                 $push = $wpdb->get_row($query);
             }
 
             $pushId = ($push) ? $push->id : $pushId;
-            $url = ($push) ? $push->url : $sp['notification']['sp_notification_url'];
+            $url = ($push) ? $push->url : $notification['url'];
             $urlValidate = parse_url($url, PHP_URL_QUERY);
             $url = ($urlValidate) ? ($url . '&speedyPushId=' . $pushId) : ($url . '?speedyPushId=' . $pushId);
 
             $data['notification'] = array(
-                'title' => ($push) ? stripslashes($push->title) : $sp['notification']['sp_notification_title'],
-                'description' => ($push) ? stripslashes($push->description) : $sp['notification']['sp_notification_description'],
-                'icon' => ($push) ? $push->image : $sp['notification']['sp_notification_icon_url'],
+                'title' => ($push) ? stripslashes($push->title) : $notification['title'],
+                'description' => ($push) ? stripslashes($push->description) : $notification['description'],
+                'icon' => ($push) ? $push->image : $notification['icon'],
                 'tag' => 'tag_' . $pushId,
                 'url' => $url,
                 'status' => ($push) ? $push->status : 0
@@ -535,17 +577,28 @@ if (!class_exists('Speedy')) {
          */
         public static function getPushTestData()
         {
-            $result = false;
-            $data = SpeedyHelpers::getSetting('sp_testPush');
-
+            global $wpdb;
+            $json = false;
+            $ttl = date('Y-m-d H:i:s', strtotime('-10 seconds')); // Test push time limit (10 seconds)
+            $table = $wpdb->prefix . 'speedy_settings';
+            
+            $query = "SELECT id, name, value FROM $table 
+                    WHERE status = %s AND updated_at > %s AND name IN ('sp_welcome', 'sp_testPush') 
+                    ORDER BY name ASC LIMIT 1";
+            $data = $wpdb->get_row($wpdb->prepare($query, '1', $ttl));
+            
             if ($data && $data->value != null) {
+
+                $query = "UPDATE $table SET status = %s WHERE id = %s LIMIT 1";
+                $result = $wpdb->query($wpdb->prepare($query, '0', $data->id));
+
                 $notification = json_decode($data->value);
                 $notification->title = stripslashes($notification->title);
                 $notification->description = stripslashes($notification->description);
-                $result['notification'] = $notification;
+                $json['notification'] = $notification;
             }
-
-            return $result;
+            
+            return $json;
         }
 
         /**
@@ -554,16 +607,18 @@ if (!class_exists('Speedy')) {
         public function getPushContent()
         {
             if (isset($_GET['pushId']) && !empty($_GET['pushId'])) {
+
                 $pushId = $_GET['pushId'];
                 $pushData = false;
-
+                
                 if (!($pushId > 0)) {
                     $pushData = self::getPushTestData();
                 }
-
+                
                 if (!$pushData) {
                     $pushData = self::getPushData($pushId);
                 }
+
                 header('Content-Type: application/json');
                 echo json_encode($pushData);
                 exit;
@@ -633,4 +688,3 @@ if (!class_exists('Speedy')) {
     }
 
 }
-

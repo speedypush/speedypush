@@ -27,7 +27,7 @@ if (!class_exists("SpeedyAdmin")) {
             
             if (SpeedyHelpers::isPluginPage()) {
                 add_action('admin_head', array('SpeedyAdmin', 'addHeader'));
-                add_action('wp_print_scripts', array('SpeedyAdmin', 'getScriptsAndStyles'));
+                add_action('admin_enqueue_scripts', array('SpeedyAdmin', 'getScriptsAndStyles'));
             }
 
             if (!SpeedyHelpers::checkManifestJsonFile()) {
@@ -40,8 +40,8 @@ if (!class_exists("SpeedyAdmin")) {
          */
         public static function ajaxAdmin()
         {
-            global $sp;
-            $startDate = date('Y-m-d', $sp['limit']['startDate']);
+            global $speedy;
+            $startDate = date('Y-m-d', $speedy['limit']['startDate']);
             $endDate = date('Y-m-d');
 
             $params = array(
@@ -50,7 +50,7 @@ if (!class_exists("SpeedyAdmin")) {
                 'start_date' => (isset($_POST['start_date']) ? $_POST['start_date'] : $startDate),
                 'end_date' => (isset($_POST['end_date']) ? $_POST['end_date'] : $endDate),
                 'start' => (isset($_POST['start']) ? $_POST['start'] : 0),
-                'limit' => (isset($_POST['length']) ? $_POST['length'] : $sp['limit']['pagination']),
+                'limit' => (isset($_POST['length']) ? $_POST['length'] : $speedy['limit']['pagination']),
                 'draw' => (isset($_POST['draw']) ? $_POST['draw'] : 1),
                 'search' => (isset($_POST['search']['value']) ? $_POST['search']['value'] : false),
                 'order' => (isset($_POST['order'][0]['dir']) ? $_POST['order'][0]['dir'] : 'ASC'),
@@ -64,7 +64,7 @@ if (!class_exists("SpeedyAdmin")) {
                 'data' => []
             );
 
-            $methods = array('getPushes', 'getExistingPosts', 'getSubscriptions', 'getStats');
+            $methods = array('getExistingPosts', 'getPushes', 'getSubscriptions', 'getStats');
 
             if (in_array($params['method'], $methods)) {
                 $method = $params['method'];
@@ -72,91 +72,6 @@ if (!class_exists("SpeedyAdmin")) {
             }
 
             echo json_encode($result);
-            wp_die();
-        }
-
-        /**
-         * Send test push from admin panel
-         */
-        public static function sendTestPush()
-        {
-            $response['status'] = 0;
-            $response['message'] = 'unsuccessful';
-    
-            $subsId = isset($_POST['subsId']) ? $_POST['subsId'] : null;
-            $apiKey = get_option('sp_gcm_api_key');
-    
-            if ($subsId && $subsId > 0 && $apiKey) {
-    
-                $pushId = rand(10000, 100000);
-                $url = isset($_POST['url']) ? $_POST['url'] : $sp['notification']['sp_notification_url'];
-                $urlValidate = parse_url($url, PHP_URL_QUERY);
-                $url = ($urlValidate) ? ($url . '&testPushId=' . $pushId) : ($url . '?testPushId=' . $pushId);
-    
-                $data['notification'] = array(
-                    'title' => isset($_POST['title']) ? $_POST['title'] : $sp['notification']['sp_notification_title'],
-                    'description' => isset($_POST['description']) ? $_POST['description'] : $sp['notification']['sp_notification_description'],
-                    'icon' => isset($_POST['image']) ? $_POST['image'] : $sp['notification']['sp_notification_icon_url'],
-                    'tag' => 'tag_test_' . $pushId,
-                    'url' => $url,
-                    'status' => 1,
-                    'date' => SpeedyHelpers::getDateNow()
-                );
-    
-                $pushData = json_encode($data['notification']);
-    
-                if (get_option('sp_pushSendingType') == '1') { //Payload
-                    
-                	require_once(SPEEDY_PLUGIN_DIR . 'vendor/autoload.php');
-                	$auth = array('GCM' => $apiKey);
-                	$webPush = new Minishlink\WebPush\WebPush($auth, array('TTL' => 1000));
-                    
-                    $subsIds = self::getSubscribers('payload', 1, 0, $subsId);
-                	
-                	if ($subsIds) {
-                	    
-                        foreach ($subsIds as $subscriber) {
-                        	$url = GCM_URL . '/' . $subscriber['subscriptionId'];
-                        	$result = $webPush->sendNotification($url, $pushData, $subscriber['p256dh'], $subscriber['authId'], true);
-                        }
-                        
-                        $response['status'] = 1;
-                        $response['message'] = 'successful';
-                	}
-                } else { //Simple
-                
-                    $result = SpeedyHelpers::addSetting('sp_testPush', $pushData);
-                    if ($result) {
-                
-                        $subsIds = self::getSubscribers(null, 1, 0, $subsId);
-                    
-                        if ($subsIds) {
-                            
-                            $fields = array('registration_ids' => $subsIds['subsIds']);
-                            $headers = array(
-                                'Authorization' => ' key=' . $apiKey, // Settings GCM api key
-                                'Content-Type' => 'application/json'
-                            );
-
-                            $result = wp_remote_post(GCM_URL,
-                                array(
-                                    'method' => 'POST',
-                                    'headers' => $headers,
-                                    'httpversion' => '1.0',
-                                    'sslverify' => false,
-                                    'body' => json_encode($fields)
-                                )
-                            );
-                        
-                            $response['status'] = 1;
-                            $response['message'] = 'successful';
-                            $response['subsIds'] = $subsIds['subsIds'];
-                        }
-                    }
-                }
-            }
-    
-            echo json_encode($response);
             wp_die();
         }
 
@@ -173,14 +88,23 @@ if (!class_exists("SpeedyAdmin")) {
          */
         public static function getScriptsAndStyles()
         {
+            SpeedyPages::updateCustomRegistrationCss();
+            $spGeneral = SpeedyHelpers::getSettingOptions();
+            $template = SpeedyHelpers::getOption('sp_template', $spGeneral);
+            $template = (isset($_GET['template'])) ? $_GET['template'] : $template;
+            
+            wp_enqueue_style('speedy-css', SPEEDY_PLUGIN_URL . 'assets/css/speedy.template-' . $template . '.css', array(), SPEEDY_VERSION);
             wp_enqueue_style('admin-css', SPEEDY_PLUGIN_URL . 'assets/css/speedy.admin.css', array(), SPEEDY_VERSION);
+            wp_enqueue_style('colorpicker-css', SPEEDY_PLUGIN_URL . 'assets/library/colorpicker/css/colorpicker.css', array(), SPEEDY_VERSION);
             wp_enqueue_style('font-awesome-css', SPEEDY_PLUGIN_URL . 'assets/library/fontawesome/css/font-awesome.min.css', array(), SPEEDY_VERSION);
             wp_enqueue_style('bootstrap-css', SPEEDY_PLUGIN_URL . 'assets/library/bootstrap/css/bootstrap.min.css', array(), SPEEDY_VERSION);
             wp_enqueue_style('daterangepicker-css', SPEEDY_PLUGIN_URL . 'assets/library/daterangepicker/daterangepicker.css', array(), SPEEDY_VERSION);
             wp_enqueue_style('dataTables-bootstrap-css', SPEEDY_PLUGIN_URL . 'assets/library/datatables/css/dataTables.bootstrap.min.css', array(), SPEEDY_VERSION);
             wp_enqueue_style('sweetalert-css', SPEEDY_PLUGIN_URL . 'assets/library/sweetalert/sweetalert.css', array(), SPEEDY_VERSION);
+            wp_enqueue_style('custom-registration-css', SPEEDY_PLUGIN_URL . 'assets/css/speedy.custom.registration.css', array(), (SPEEDY_VERSION . rand(999, 9999)));
 
             wp_enqueue_script('bootstrap-js', SPEEDY_PLUGIN_URL . 'assets/library/bootstrap/js/bootstrap.min.js', array('jquery'), SPEEDY_VERSION);
+            wp_enqueue_script('colorpicker-js', SPEEDY_PLUGIN_URL . 'assets/library/colorpicker/js/colorpicker.js', array('jquery'), SPEEDY_VERSION);
             wp_enqueue_script('chart-js', SPEEDY_PLUGIN_URL . 'assets/library/chartjs/Chart.min.js', array('jquery'), SPEEDY_VERSION);
             wp_enqueue_script('moment-js', SPEEDY_PLUGIN_URL . 'assets/library/momentjs/moment.min.js', array('jquery'), SPEEDY_VERSION);
             wp_enqueue_script('daterangepicker-js', SPEEDY_PLUGIN_URL . 'assets/library/daterangepicker/daterangepicker.js', array('jquery'), SPEEDY_VERSION);
@@ -190,7 +114,783 @@ if (!class_exists("SpeedyAdmin")) {
             wp_enqueue_script('maskedinput-js', SPEEDY_PLUGIN_URL . 'assets/library/maskedinput/jquery.maskedinput.js', array('jquery'), SPEEDY_VERSION);
             wp_enqueue_script('limit-js', SPEEDY_PLUGIN_URL . 'assets/library/limitjs/jQuery.limit.js', array('jquery'), SPEEDY_VERSION);
             wp_enqueue_script('sweetalert-js', SPEEDY_PLUGIN_URL . 'assets/library/sweetalert/sweetalert.min.js', array('jquery'), SPEEDY_VERSION);
+            wp_enqueue_script('caret-js', SPEEDY_PLUGIN_URL . 'assets/library/caret/jquery.caret.min.js', array('jquery'), SPEEDY_VERSION);
             wp_enqueue_script('admin-js', SPEEDY_PLUGIN_URL . 'assets/js/speedy.admin.js', array('jquery'), SPEEDY_VERSION);
+        }
+
+        /**
+         * Initialize settings parameters
+         */
+        public static function registerSettings()
+        {
+            global $speedy;
+
+            foreach ($speedy as $key => $values) {
+                foreach ($values as $setting => $val) {
+                    register_setting('sp_setting_' . $key, $setting);
+                }
+            }
+        }
+
+        /**
+         * Get existing posts and woocommence products
+         * @param array $params
+         * @param array $result
+         * @return array
+         */
+        public static function getExistingPosts($params, $result)
+        {
+            global $wpdb;
+            global $speedy;
+            $postTypes = SpeedyPages::getStringPostTypes();
+            $search = $params['search'];
+            $start = $params['start'];
+            $limit = $params['limit'];
+            $order = $params['order'];
+
+            $query = "SELECT COUNT(*) FROM $wpdb->posts 
+                WHERE post_status = 'publish' AND post_type IN ($postTypes)" .
+                ($search ? " AND (post_title LIKE '%$search%' OR post_content LIKE '%$search%')" : '');
+            $result['recordsFiltered'] = $wpdb->get_var($query);
+
+            $result['recordsTotal'] = (!$search) ? $result['recordsFiltered'] :
+                $wpdb->get_var("SELECT COUNT(*) FROM $wpdb->posts 
+                WHERE post_status = 'publish' AND post_type IN ($postTypes)");
+
+            $query = "SELECT * FROM $wpdb->posts 
+                WHERE post_status = 'publish' AND post_type IN ($postTypes)" .
+                ($search ? " AND (post_title LIKE '%$search%' OR post_content LIKE '%$search%')" : '') .
+                " ORDER BY id $order LIMIT $start, $limit";
+            $posts = $wpdb->get_results($query);
+
+            if ($posts) {
+
+                global $post;
+
+                foreach ($posts as $post) {
+                    $result['data'][] = array(
+                        'id' => $post->ID,
+                        'image' => (has_post_thumbnail() ? get_the_post_thumbnail(null, 'thumbnail', '') : ''),
+                        'title' => sprintf(
+                            '<div class="table-info">[%s]</div><div class="post-title">%s</div>',
+                            $post->post_type,
+                            SpeedyPages::stringLimiter($post->post_title, $speedy['limit']['title'], '...')
+                        ),
+                        'description' => SpeedyPages::stringLimiter($post->post_content, $speedy['limit']['content'], '...'),
+                        'url' => get_permalink($post),
+                        'date' => SpeedyHelpers::getDateByTime($post->post_date, 'd M H:i'),
+                        'action' => sprintf('<button class="button create-push page-title-action">%s</button>', __('Create Push'))
+                    );
+                }
+            }
+
+            return $result;
+        }
+
+        /**
+         * Get existing pushes
+         * @param array $params
+         * @param array $result
+         * @param null $id
+         * @return array
+         */
+        public static function getPushes($params, $result, $id = null)
+        {
+            global $wpdb;
+            $status = $params['status'];
+            $search = $params['search'];
+            $start = $params['start'];
+            $limit = $params['limit'];
+            $order = $params['order'];
+            $table = $wpdb->prefix . 'speedy_pushes';
+
+            $query = "SELECT COUNT(id) FROM $table WHERE status = '$status'" .
+                ($id ? " AND id = $id" : '') .
+                ($search ? " AND (title LIKE '%$search%' OR description LIKE '%$search%' OR url LIKE '%$search%')" : '');
+            $result['recordsFiltered'] = $wpdb->get_var($query);
+
+            $result['recordsTotal'] = (!$search) ? $result['recordsFiltered'] :
+                $wpdb->get_var("SELECT COUNT(id) FROM $table WHERE status = '$status'");
+
+            $query = "SELECT * FROM $table WHERE status = '$status'" .
+                ($id ? " AND id = $id" : '') .
+                ($search ? " AND (title LIKE '%$search%' OR description LIKE '%$search%' OR url LIKE '%$search%')" : '') .
+                " ORDER BY id $order LIMIT $start, $limit";
+            $pushes = $wpdb->get_results($query);
+
+            if ($pushes) {
+
+                $urlNew = 'admin.php?page=speedy-new&id=';
+                $urlSchedule = 'admin.php?page=speedy-pushes&tab=scheduled&id=';
+
+                foreach ($pushes as $push) {
+
+                    $rawData = array(
+                        'id' => $push->id,
+                        'image' => sprintf('<img src="%s" />', ($push->image != null ? $push->image : '')),
+                        'title' => stripslashes($push->title),
+                        'description' => stripslashes($push->description),
+                        'url' => $push->url,
+                        'date' => SpeedyHelpers::getDateByTime($push->scheduled_at, 'd M H:i'),
+                        'action' => ''
+                    );
+
+                    if ($id != null) {
+                        $rawData['src'] = $push->image;
+                    }
+
+                    if ($status == '0') {
+                        $url = $urlNew . $push->id;
+                        $rawData['action'] = sprintf('<a href="%s" class="button">%s</a>', $url, __('Create Push'));
+                    } elseif ($status == '2') {
+                        $rawData['action'] = sprintf(
+                            '<button onclick="return speedyAdmin.redirect(%s);" class="button">%s</button>',
+                            sprintf("'%s'", ($urlSchedule . $push->id)),
+                            __('Cancel Push')
+                        );
+                    }
+
+                    $result['data'][] = $rawData;
+                }
+            }
+
+            return $result;
+        }
+
+        /**
+         * Get subscriptions
+         * @param array $params
+         * @param array $result
+         * @return array
+         */
+        public static function getSubscriptions($params, $result)
+        {
+            global $wpdb;
+            global $speedy;
+            $status = $params['status'];
+            $search = $params['search'];
+            $start = $params['start'];
+            $limit = $params['limit'];
+            $order = $params['order'];
+            $table = $wpdb->prefix . 'speedy_subscribers';
+
+            $query = "SELECT COUNT(id) FROM $table WHERE status = '$status'" .
+                ($search ? " AND (subscription_id LIKE '%$search%')" : '');
+            $result['recordsFiltered'] = $wpdb->get_var($query);
+
+            $result['recordsTotal'] = (!$search) ? $result['recordsFiltered'] :
+                $wpdb->get_var("SELECT COUNT(id) FROM $table WHERE status = '$status'");
+
+            $query = "SELECT * FROM $table WHERE status = '$status'" .
+                ($search ? " AND (subscription_id LIKE '%$search%')" : '') .
+                " ORDER BY id $order LIMIT $start, $limit";
+            $subscriptions = $wpdb->get_results($query);
+
+            if ($subscriptions) {
+
+                $btn = ($status) ? __('Passive') : __('Activate');
+                $url = sprintf(
+                    'admin.php?page=speedy-subscribers&tab=%s-subscribers&id=',
+                    ($status ? 'active' : 'passive')
+                );
+                $google = SPEEDY_PLUGIN_URL . 'assets/images/google.png';
+                $firefox = SPEEDY_PLUGIN_URL . 'assets/images/firefox.png';
+
+                foreach ($subscriptions as $subscription) {
+                    $result['data'][] = array(
+                        'id' => $subscription->id,
+                        'subscription_id' => SpeedyPages::stringLimiter($subscription->subscription_id, $speedy['limit']['subscription'], '...'),
+                        'auth_id' => $subscription->auth_id,
+                        'p256dh' => SpeedyPages::stringLimiter($subscription->p256dh, $speedy['limit']['p256dh'], '...'),
+                        'browser' => sprintf('<img src="%s" />', ($subscription->browser == 'fi' ? $firefox : $google)),
+                        'date' => SpeedyHelpers::getDateByTime($subscription->created_at, 'd M H:i'),
+                        'action' => sprintf('<a href="%s" class="button">%s</a>', ($url . $subscription->id), $btn)
+                    );
+                }
+            }
+
+            return $result;
+        }
+
+        /**
+         * Get total statistic logs
+         * @param array $params
+         * @param array $result
+         * @return array
+         */
+        public static function getStats($params, $result)
+        {
+            global $wpdb;
+            $search = $params['search'];
+            $start = $params['start'];
+            $limit = $params['limit'];
+            $order = $params['order'];
+            $tablePushes = $wpdb->prefix . 'speedy_pushes';
+            $tableTotal = $wpdb->prefix . 'speedy_total_logs';
+
+            $query = "SELECT COUNT(id) FROM $tablePushes" .
+                ($search ? " WHERE (title LIKE '%$search%')" : '');
+            $result['recordsFiltered'] = $wpdb->get_var($query);
+
+            $result['recordsTotal'] = (!$search) ? $result['recordsFiltered'] :
+                $wpdb->get_var("SELECT COUNT(id) FROM $tablePushes");
+
+            $query = "SELECT id, title, scheduled_at FROM $tablePushes" .
+                ($search ? " WHERE (title LIKE '%$search%')" : '') .
+                " ORDER BY id $order LIMIT $start, $limit";
+            $pushes = $wpdb->get_results($query);
+
+            if ($pushes) {
+
+                $pushIds = array();
+                $logData = array();
+                $logs = array();
+
+                foreach ($pushes as $push) {
+                    $pushIds[] = $push->id;
+                }
+
+                if ($pushIds) {
+                    $pushIds = implode(',', $pushIds);
+                    $query = "SELECT push_id, log_type, total_count, log_date FROM $tableTotal 
+                        WHERE push_id IN ($pushIds) AND (log_type BETWEEN 1 AND 5)
+                        ORDER BY push_id ASC, log_date ASC";
+                    $logs = $wpdb->get_results($query);
+                }
+
+                if ($logs) {
+                    foreach ($logs as $log) {
+                        $logData[$log->push_id][] = $log;
+                    }
+                }
+
+                unset($logs);
+
+                $button = sprintf(
+                    '<button class="button showChart">%s</button>
+                    <button class="button closeChart">%s</button>',
+                    __('Show Chart'), __('Close Chart')
+                );
+
+                foreach ($pushes as $push) {
+
+                    $data = (isset($logData[$push->id])) ? $logData[$push->id] : array();
+                    $stats = SpeedyPages::setStatisticData($data);
+                    $data = '';
+
+                    foreach ($stats['statTypes'] as $statType => $value) {
+                        $opt = $stats['chartOptions'][$statType];
+                        $opt['data'] = $stats['logs'][$statType];
+                        $data .= json_encode($opt) . ',';
+                    }
+
+                    $result['data'][] = array(
+                        'id' => $push->id,
+                        'title' => sprintf(
+                            '<div class="table-info">(%s)</div><div>%s</div>',
+                            SpeedyHelpers::getDateByTime($push->scheduled_at, 'd M H:i'), stripslashes($push->title)
+                        ),
+                        'Impression' => ($stats['dates']) ? $stats['total']['Impression'] : 0,
+                        'Click' => ($stats['dates']) ? $stats['total']['Click'] : 0,
+                        'Engage' => ($stats['dates']) ? $stats['total']['Engage'] : 0,
+                        'Sales' => ($stats['dates']) ? $stats['total']['Sales'] : 0,
+                        'Revenue' => ($stats['dates']) ? $stats['total']['Revenue'] : 0,
+                        'CTR' => (($stats['dates']) ? $stats['total']['CTR'] : 0) . '%',
+                        'SCR' => (($stats['dates']) ? $stats['total']['SCR'] : 0) . '%',
+                        'action' => ($stats['dates']) ? $button : '',
+                        'dates' => ($stats['dates']) ? rawurlencode(json_encode($stats['dates'])) : '',
+                        'stats' => ($stats['dates']) ? rawurlencode('[' . substr($data, 0, -1) . ']') : ''
+                    );
+                }
+            }
+
+            return $result;
+        }
+
+        /**
+         * Send push notification by chrome
+         * @param $subsId
+         * @return array|bool|WP_Error
+         */
+        public static function sendChromePush($subsId)
+        {
+            $result = false;
+            $gcm = SpeedyHelpers::getSettingOptions('sp_gcm');
+            $apiKey = SpeedyHelpers::getOption('sp_gcm_api_key', $gcm);
+            
+            if ($apiKey != null) {
+                
+                $fields = array('registration_ids' => $subsId);
+                $headers = array(
+                    'Authorization' => ' key=' . $apiKey, // Settings GCM api key
+                    'Content-Type' => 'application/json'
+                );
+    
+                $result = wp_remote_post(GCM_URL,
+                    array(
+                        'method' => 'POST',
+                        'headers' => $headers,
+                        'httpversion' => '1.0',
+                        'sslverify' => false,
+                        'body' => json_encode($fields)
+                    )
+                );
+            }
+            
+            return $result;
+        }
+
+        /**
+         * Send push notification by firefox
+         * @param $subsId
+         * @return array|WP_Error
+         */
+        public static function sendFirefoxPush($subsId)
+        {
+            $endPoint = FIREFOX_URL . '/' . $subsId;
+
+            $result = wp_remote_post($endPoint,
+                array(
+                    'method' => 'POST',
+                    'httpversion' => '1.0',
+                    'sslverify' => false,
+                )
+            );
+
+            return $result;
+        }
+
+        /**
+         * Send payload push by chrome or firefox
+         * @param $subsIds
+         * @param $pushData
+         * @param int $ttl
+         * @return array|bool|WP_Error
+         */
+        public static function setPayloadPush($subsIds, $pushData, $ttl = 1000)
+        {
+            $result = false;
+            $gcm = SpeedyHelpers::getSettingOptions('sp_gcm');
+            $apiKey = SpeedyHelpers::getOption('sp_gcm_api_key', $gcm);
+            
+            require_once(SPEEDY_PLUGIN_DIR . 'vendor/autoload.php');
+            $auth = array('GCM' => $apiKey);
+            $webPush = new Minishlink\WebPush\WebPush($auth, array('TTL' => $ttl));
+    	    
+            foreach ($subsIds as $subscriber) {
+            	if ($subscriber['browser'] == 'fi') {
+                    $result = self::sendFirefoxPush($subscriber['subscriptionId']);
+                } else {
+                    $url = GCM_URL . '/' . $subscriber['subscriptionId'];
+                    $result = $webPush->sendNotification($url, $pushData, $subscriber['p256dh'], $subscriber['authId'], true);
+                }
+            }
+            
+            return $result;
+        }
+
+        /**
+         * Send default push to subscribers
+         * @param null $pushId
+         * @param bool $isSchedule
+         * @return array|mixed
+         */
+        public static function sendPush($pushId = null, $isSchedule = false)
+        {
+            $results = array();
+            $isFinish = false;
+            $lastId = 0;
+
+            if ($pushId) {
+
+                if ($isSchedule) {
+                    self::updatePushStatus($pushId, 1);
+                }
+
+                while (!$isFinish) {
+
+                    $subsIds = self::getSubscribers(null, 100, $lastId); // 100 tokens at once
+
+                    if ($subsIds) {
+
+                        $lastId = $subsIds['lastId'];
+
+                        $chrome = isset($subsIds['ch']) ? $subsIds['ch'] : null;
+                        $firefox = isset($subsIds['fi']) ? $subsIds['fi'] : null;
+
+                        if ($chrome) {
+
+                            $results = self::sendChromePush($chrome['subsIds']);
+
+                            if ($results && isset($results['body'])) {
+
+                                $result = json_decode($results['body']);
+                                if ($result->success) {
+                                    self::setImpressionLog($pushId, $result->success);
+                                }
+
+                                if (isset($result->results)) {
+                                    foreach ($result->results as $key => $value) {
+                                        $status = (isset($value->message_id)) ? 0 : 1;
+                                        $count = (isset($value->message_id)) ? 1 : 0;
+                                        $stat = array(
+                                            'log' => 'impression',
+                                            'subsId' => $chrome['ids'][$key],
+                                            'count' => $count,
+                                            'status' => $status,
+                                            'date' => SpeedyHelpers::getDateNow()
+                                        );
+                                        Speedy::increaseSubscription($stat);
+                                    }
+                                }
+                            }
+                        }
+
+                        if ($firefox) {
+
+                            $total = 0;
+                            foreach ($firefox['subsIds'] as $key => $subsId) {
+                                $count = 0;
+                                $status = 1;
+                                $results = self::sendFirefoxPush($subsId);
+                                $code = (isset($results['response']['code'])) ? $results['response']['code'] : 1;
+                                if ($code == 201) {
+                                    $count = 1;
+                                    $status = 0;
+                                    $total++;
+                                }
+                                $stat = array(
+                                    'log' => 'impression',
+                                    'subsId' => $firefox['ids'][$key],
+                                    'count' => $count,
+                                    'status' => $status,
+                                    'date' => SpeedyHelpers::getDateNow()
+                                );
+                                Speedy::increaseSubscription($stat);
+                            }
+                            self::setImpressionLog($pushId, $total);
+                        }
+                    } else {
+                        $isFinish = true;
+                    }
+
+                    self::updatePushStatus($pushId, 0);
+                }
+            }
+
+            return $results;
+        }
+
+        /**
+         * Send payload push to subscribers
+         * @param null $pushId
+         * @param int $ttl
+         * @param bool $isSchedule
+         * @return array
+         */
+        public static function sendPayloadPush($pushId = null, $ttl = 1296000, $isSchedule = false)
+        {
+            $results = array();
+            $isFinish = false;
+            $gcm = SpeedyHelpers::getSettingOptions('sp_gcm');
+            $apiKey = SpeedyHelpers::getOption('sp_gcm_api_key', $gcm);
+            $lastId = 0;
+            $ttl = ($ttl <= 360) ? ($ttl * 3600) : $ttl; // seconds
+            $total = 0;
+
+            if ($pushId) {
+
+                $data = Speedy::getPushData($pushId);
+                $pushData = json_encode($data['notification']);
+
+                if ($isSchedule) {
+                    self::updatePushStatus($pushId, 1);
+                }
+
+                require_once(SPEEDY_PLUGIN_DIR . 'vendor/autoload.php');
+                $auth = array('GCM' => $apiKey);
+                $webPush = new Minishlink\WebPush\WebPush($auth, array('TTL' => $ttl));
+
+                while (!$isFinish) {
+
+                    $subsIds = self::getSubscribers('payload', 100, $lastId); // 100 tokens at once
+
+                    if ($subsIds) {
+
+                        foreach ($subsIds as $subscriber) {
+
+                            $lastId = $subscriber['id'];
+                            $status = 1;
+                            $count = 0;
+
+                            if ($subscriber['browser'] == 'fi') {
+
+                                $result = self::sendFirefoxPush($subscriber['subscriptionId']);
+                                $code = (isset($result['response']['code'])) ? $result['response']['code'] : 1;
+                                if ($code == 201) {
+                                    $count = 1;
+                                    $status = 0;
+                                    $total++;
+                                }
+                            } else {
+
+                                $url = GCM_URL . '/' . $subscriber['subscriptionId'];
+                                $result = $webPush->sendNotification($url, $pushData, $subscriber['p256dh'], $subscriber['authId'], true);
+
+                                if (is_bool($result) && $result == 1) {
+                                    $count = 1;
+                                    $status = 0;
+                                    $total++;
+                                }
+                            }
+
+                            $stat = array(
+                                'log' => 'impression',
+                                'subsId' => $subscriber['id'],
+                                'count' => $count,
+                                'status' => $status,
+                                'date' => SpeedyHelpers::getDateNow()
+                            );
+                            Speedy::increaseSubscription($stat);
+                        }
+
+                        self::setImpressionLog($pushId, $total);
+                    } else {
+                        $isFinish = true;
+                    }
+                }
+
+                $results = self::updatePushStatus($pushId, 0);
+            }
+
+            return $results;
+        }
+        
+        /**
+         * Common send push notification method for welcome & test
+         * @param $subsId
+         * @param $pushData
+         * @param $sendingType
+         * @param $response
+         * @return mixed
+         */
+        public static function sendPushBySubsId($subsId, $pushData, $sendingType, $response)
+        {
+            if ($sendingType == '1') { // Payload
+
+                $response['payload'] = 0;
+
+                if (extension_loaded('gmp')) {
+
+                    $subsIds = self::getSubscribers('payload', 1, 0, $subsId);
+
+                    if ($subsIds) {
+                        $result = self::setPayloadPush($subsIds, $pushData);
+                        $response['status'] = 1;
+                        $response['payload'] = 1;
+                        $response['message'] = 'successful';
+                    }
+                }
+            } else { // Simple
+                
+                $subsIds = self::getSubscribers(null, 1, 0, $subsId);
+            
+                if ($subsIds) {
+                    
+                    $chrome = isset($subsIds['ch']) ? $subsIds['ch'] : null;
+                    $firefox = isset($subsIds['fi']) ? $subsIds['fi'] : null;
+                    
+                    if ($chrome) {
+                        $result = self::sendChromePush($chrome['subsIds']);
+                        $subsId = $chrome['subsIds'];
+                    }
+                    
+                    if ($firefox) {
+                        foreach ($firefox['subsIds'] as $subsId) {
+                            $result = self::sendFirefoxPush($subsId);
+                        }
+                    }
+                    
+                    $response['status'] = 1;
+                    $response['message'] = 'successful';
+                    $response['subsIds'] = $subsId;
+                }
+            }
+            
+            return $response;
+        }
+
+        /**
+         * Send test push from admin panel
+         */
+        public static function sendTestPush()
+        {
+            $response['status'] = 0;
+            $response['payload'] = 1;
+            $response['message'] = 'unsuccessful';
+    
+            $subsId = isset($_POST['subsId']) ? $_POST['subsId'] : null;
+    
+            if ($subsId && $subsId > 0) {
+
+                global $speedy;
+                $notification = $speedy['sp_notification'];
+                $spGeneral = SpeedyHelpers::getSettingOptions();
+                $sendingType = SpeedyHelpers::getOption('sp_pushSendingType', $spGeneral);
+                $pushId = rand(9999, 99999);
+    
+                $data['notification'] = array(
+                    'title' => isset($_POST['title']) ? $_POST['title'] : $notification['title'],
+                    'description' => isset($_POST['description']) ? $_POST['description'] : $notification['description'],
+                    'icon' => isset($_POST['image']) ? $_POST['image'] : $notification['icon'],
+                    'url' => isset($_POST['url']) ? $_POST['url'] : $notification['url'],
+                    'tag' => 'tag_test_' . $pushId
+                );
+                
+                $pushData = json_encode($data['notification']);
+                $result = SpeedyHelpers::addSetting('sp_testPush', $pushData);
+                
+                $response = self::sendPushBySubsId($subsId, $pushData, $sendingType, $response);
+            }
+    
+            echo json_encode($response);
+            wp_die();
+        }
+
+        /**
+         * Send welcome notification to new subscribers
+         * @param $subsId
+         * @param $sendingType
+         * @return int
+         */
+        public static function sendWelcomePush($subsId, $sendingType)
+        {
+            global $wpdb;
+            $response = array();
+            $pushId = rand(9999, 99999);
+            $updatedAt = SpeedyHelpers::getDateNow();
+            $table = $wpdb->prefix . 'speedy_settings';
+            $type = 'sp_welcome';
+            $welcome = SpeedyHelpers::getSettingOptions('sp_welcome', true);
+
+            $data['notification'] = array(
+                'title' => SpeedyHelpers::getOption('title', $welcome, $type),
+                'description' => SpeedyHelpers::getOption('description', $welcome, $type),
+                'icon' => SpeedyHelpers::getOption('icon', $welcome, $type),
+                'url' => SpeedyHelpers::getOption('url', $welcome, $type),
+                'tag' => 'tag_welcome_' . $pushId
+            );
+
+            $pushData = json_encode($data['notification']);
+
+            $query = "UPDATE $table SET status = %s, updated_at = %s WHERE name = %s LIMIT 1";
+            $result = $wpdb->query($wpdb->prepare($query, '1', $updatedAt, $type));
+            
+            $response = self::sendPushBySubsId($subsId, $pushData, $sendingType, $response);
+            
+            return ($response) ? 1 : 0;
+        }
+
+        /**
+         * Send schedule push to subscribers
+         * @param null $pushId
+         * @param null $minutes
+         */
+        public static function sendSchedulePush($pushId = null, $minutes = null)
+        {
+            if ($pushId && $minutes) {
+                wp_schedule_single_event((time() + ($minutes * 60)), 'sendLater', array($pushId));
+            }
+        }
+
+        /**
+         * Update push status
+         * @param $pushId
+         * @param $status
+         * @return false|int
+         */
+        public static function updatePushStatus($pushId, $status)
+        {
+            global $wpdb;
+            $updatedAt = SpeedyHelpers::getDateNow();
+            $table = $wpdb->prefix . 'speedy_pushes';
+
+            $query = "UPDATE $table SET status = %d, updated_at = %s WHERE id = %d LIMIT 1";
+            $result = $wpdb->query($wpdb->prepare($query, $status, $updatedAt, $pushId));
+
+            return $result;
+        }
+
+        /**
+         * Get subscribers for sending push
+         * @param null $type
+         * @param int $limit
+         * @param int $from
+         * @param int $id
+         * @return array
+         */
+        private static function getSubscribers($type = null, $limit = 100, $from = 0, $id = 0)
+        {
+            global $wpdb;
+            $subsIds = array();
+            $table = $wpdb->prefix . 'speedy_subscribers';
+
+            if (!$id) {
+                
+                $query = "SELECT id, subscription_id, auth_id, p256dh, browser FROM $table 
+                          WHERE id > $from AND token_status > 0 AND status = 1
+                          ORDER BY id ASC LIMIT $limit";
+                $subscribers = $wpdb->get_results($query);
+            } else {
+                
+                $query = "SELECT id, subscription_id, auth_id, p256dh, browser FROM $table WHERE id = $id LIMIT 1";
+                $subscribers = $wpdb->get_results($query);
+            }
+
+            if ($subscribers) {
+
+                foreach ($subscribers as $subscriber) {
+                    if ($type == 'payload') {
+                        $subsIds[] = array(
+                            'id' => $subscriber->id,
+                            'subscriptionId' => $subscriber->subscription_id,
+                            'authId' => $subscriber->auth_id,
+                            'p256dh' => $subscriber->p256dh,
+                            'browser' => $subscriber->browser
+                        );
+                    } else {
+                        $subsIds['lastId'] = $subscriber->id;
+                        $subsIds[$subscriber->browser]['ids'][] = $subscriber->id;
+                        $subsIds[$subscriber->browser]['subsIds'][] = $subscriber->subscription_id;
+                    }
+                }
+            }
+
+            return $subsIds;
+        }
+
+        /**
+         * Save impression logs
+         * @param $pushId
+         * @param $total
+         * @return false|int
+         */
+        public static function setImpressionLog($pushId, $total)
+        {
+            global $statTypes;
+            $log = 'impression';
+            $logType = $statTypes[$log];
+            $stat = array(
+                'pushId' => $pushId,
+                'subsId' => 0,
+                'logType' => $logType,
+                'log' => $log,
+                'count' => $total,
+                'date' => SpeedyHelpers::getDateNow(),
+                'ip' => SpeedyHelpers::getIp()
+            );
+
+            return Speedy::statActions($stat);
         }
 
         /**
@@ -199,15 +899,17 @@ if (!class_exists("SpeedyAdmin")) {
         public static function speedyPluginMenu()
         {
             global $menu;
+            $spGeneral = SpeedyHelpers::getSettingOptions();
+            $access = SpeedyHelpers::getOption('sp_accessLevel', $spGeneral);
 
             $menu['45.1'] = array('', 'read', 'separator-speedy', '', 'wp-menu-separator');
 
-            add_menu_page('Speedy', 'Speedy', 'manage_options', 'speedy-plugin', array('SpeedyAdmin', 'pageWelcome'), 'dashicons-image-rotate', '45.2');
-            add_submenu_page('speedy-plugin', 'New Push', 'New Push', 'manage_options', 'speedy-new', array('SpeedyAdmin', 'pageNewPush'));
-            add_submenu_page('speedy-plugin', 'Pushes', 'Pushes', 'manage_options', 'speedy-pushes', array('SpeedyAdmin', 'pagePushes'));
-            add_submenu_page('speedy-plugin', 'Statistics', 'Statistics', 'manage_options', 'speedy-statistics', array('SpeedyAdmin', 'pageStatistics'));
-            add_submenu_page('speedy-plugin', 'Subscribers', 'Subscribers', 'manage_options', 'speedy-subscribers', array('SpeedyAdmin', 'pageSubscribers'));
-            add_submenu_page('speedy-plugin', 'Settings', 'Settings', 'manage_options', 'speedy-settings', array('SpeedyAdmin', 'pageSettings'));
+            add_menu_page('Speedy', 'Speedy', $access, 'speedy-plugin', array('SpeedyAdmin', 'pageWelcome'), 'dashicons-image-rotate', '45.2');
+            add_submenu_page('speedy-plugin', 'New Push', 'New Push', $access, 'speedy-new', array('SpeedyAdmin', 'pageNewPush'));
+            add_submenu_page('speedy-plugin', 'Pushes', 'Pushes', $access, 'speedy-pushes', array('SpeedyAdmin', 'pagePushes'));
+            add_submenu_page('speedy-plugin', 'Statistics', 'Statistics', $access, 'speedy-statistics', array('SpeedyAdmin', 'pageStatistics'));
+            add_submenu_page('speedy-plugin', 'Subscribers', 'Subscribers', $access, 'speedy-subscribers', array('SpeedyAdmin', 'pageSubscribers'));
+            add_submenu_page('speedy-plugin', 'Settings', 'Settings', $access, 'speedy-settings', array('SpeedyAdmin', 'pageSettings'));
         }
 
         /**
@@ -290,533 +992,21 @@ if (!class_exists("SpeedyAdmin")) {
         }
 
         /**
-         * Initialize settings parameters
-         */
-        public static function registerSettings()
-        {
-            global $sp;
-
-            foreach ($sp as $key => $values) {
-                foreach ($values as $setting => $val) {
-                    register_setting('sp_setting_' . $key, $setting);
-                }
-            }
-        }
-
-        /**
-         * Get existing posts and woocommence products
-         * @param array $params
-         * @param array $result
-         * @return array
-         */
-        public static function getExistingPosts($params, $result)
-        {
-            global $wpdb;
-            global $sp;
-            $search = $params['search'];
-            $start = $params['start'];
-            $limit = $params['limit'];
-            $order = $params['order'];
-
-            $query = "SELECT COUNT(*) FROM $wpdb->posts 
-                WHERE post_status = 'publish' AND (post_type = 'post' OR post_type = 'product')" .
-                ($search ? " AND (post_title LIKE '%$search%' OR post_content LIKE '%$search%')" : '');
-            $result['recordsFiltered'] = $wpdb->get_var($query);
-
-            $result['recordsTotal'] = (!$search) ? $result['recordsFiltered'] :
-                $wpdb->get_var("SELECT COUNT(*) FROM $wpdb->posts 
-                WHERE post_status = 'publish' AND (post_type = 'post' OR post_type = 'product')");
-
-            $query = "SELECT * FROM $wpdb->posts 
-                WHERE post_status = 'publish' AND (post_type = 'post' OR post_type = 'product')" .
-                ($search ? " AND (post_title LIKE '%$search%' OR post_content LIKE '%$search%')" : '') .
-                " ORDER BY id $order LIMIT $start, $limit";
-            $posts = $wpdb->get_results($query);
-
-            if ($posts) {
-
-                global $post;
-
-                foreach ($posts as $post) {
-                    $result['data'][] = array(
-                        'id' => $post->ID,
-                        'image' => (has_post_thumbnail() ? get_the_post_thumbnail(null, 'thumbnail', '') : ''),
-                        'title' => SpeedyHelpers::stringLimiter($post->post_title, $sp['limit']['title'], '...'),
-                        'description' => SpeedyHelpers::stringLimiter($post->post_content, $sp['limit']['content'], '...'),
-                        'url' => get_permalink($post),
-                        'date' => date('d M <br> H:i', strtotime($post->post_date)),
-                        'action' => '<button class="button create-push page-title-action">' . __('Create Push') . '</button>'
-                    );
-                }
-            }
-
-            return $result;
-        }
-
-        /**
-         * Get existing pushes
-         * @param array $params
-         * @param array $result
-         * @param null $id
-         * @return array
-         */
-        public static function getPushes($params, $result, $id = null)
-        {
-            global $wpdb;
-            $status = $params['status'];
-            $search = $params['search'];
-            $start = $params['start'];
-            $limit = $params['limit'];
-            $order = $params['order'];
-            $table = $wpdb->prefix . 'speedy_pushes';
-
-            $query = "SELECT COUNT(id) FROM $table WHERE status = '$status'" .
-                ($id ? " AND id = $id" : '') .
-                ($search ? " AND (title LIKE '%$search%' OR description LIKE '%$search%' OR url LIKE '%$search%')" : '');
-            $result['recordsFiltered'] = $wpdb->get_var($query);
-
-            $result['recordsTotal'] = (!$search) ? $result['recordsFiltered'] :
-                $wpdb->get_var("SELECT COUNT(id) FROM $table WHERE status = '$status'");
-
-            $query = "SELECT * FROM $table WHERE status = '$status'" .
-                ($id ? " AND id = $id" : '') .
-                ($search ? " AND (title LIKE '%$search%' OR description LIKE '%$search%' OR url LIKE '%$search%')" : '') .
-                " ORDER BY id $order LIMIT $start, $limit";
-            $pushes = $wpdb->get_results($query);
-
-            if ($pushes) {
-
-                $urlNew = 'admin.php?page=speedy-new&id=';
-                $urlSchedule = 'admin.php?page=speedy-pushes&tab=scheduled&id=';
-
-                foreach ($pushes as $push) {
-
-                    $rawData = array(
-                        'id' => $push->id,
-                        'image' => ($push->image != '' ? '<img src="' . $push->image . '" />' : ''),
-                        'title' => $push->title,
-                        'description' => $push->description,
-                        'url' => $push->url,
-                        'date' => date('d M <br> H:i', strtotime($push->scheduled_at)),
-                        'action' => ''
-                    );
-
-                    if ($id != null) {
-                        $rawData['src'] = $push->image;
-                    }
-
-                    if ($status == '0') {
-                        $url = $urlNew . $push->id;
-                        $rawData['action'] = '<a href="' . $url . '" class="button">' . __('Create Push') . '</a>';
-                    } elseif ($status == '2') {
-                        $url = "'" . $urlSchedule . $push->id . "'";
-                        $rawData['action'] = '<button onclick="return speedyAdmin.redirect(' . $url . ');" class="button">' . __('Cancel Push') . '</button>';
-                    }
-
-                    $result['data'][] = $rawData;
-                }
-            }
-
-            return $result;
-        }
-
-        /**
-         * Get subscriptions
-         * @param array $params
-         * @param array $result
-         * @return array
-         */
-        public static function getSubscriptions($params, $result)
-        {
-            global $wpdb;
-            global $sp;
-            $status = $params['status'];
-            $search = $params['search'];
-            $start = $params['start'];
-            $limit = $params['limit'];
-            $order = $params['order'];
-            $table = $wpdb->prefix . 'speedy_subscribers';
-
-            $query = "SELECT COUNT(id) FROM $table WHERE status = '$status'" .
-                ($search ? " AND (subscription_id LIKE '%$search%')" : '');
-            $result['recordsFiltered'] = $wpdb->get_var($query);
-
-            $result['recordsTotal'] = (!$search) ? $result['recordsFiltered'] :
-                $wpdb->get_var("SELECT COUNT(id) FROM $table WHERE status = '$status'");
-
-            $query = "SELECT * FROM $table WHERE status = '$status'" .
-                ($search ? " AND (subscription_id LIKE '%$search%')" : '') .
-                " ORDER BY id $order LIMIT $start, $limit";
-            $subscriptions = $wpdb->get_results($query);
-
-            if ($subscriptions) {
-
-                $btn = ($status) ? __('Passive') : __('Activate');
-                $url = 'admin.php?page=speedy-subscribers&tab=' . ($status ? 'active' : 'passive') . '-subscribers&id=';
-
-                foreach ($subscriptions as $subscription) {
-                    $result['data'][] = array(
-                        'id' => $subscription->id,
-                        'subscription_id' => SpeedyHelpers::stringLimiter($subscription->subscription_id, $sp['limit']['subscription'], '...'),
-                        'auth_id' => $subscription->auth_id,
-                        'p256dh' => SpeedyHelpers::stringLimiter($subscription->p256dh, $sp['limit']['p256dh'], '...'),
-                        'date' => date('d M <br> H:i', strtotime($subscription->created_at)),
-                        'action' => '<a href="' . $url . $subscription->id . '" class="button">' . $btn . '</a>'
-                    );
-                }
-            }
-
-            return $result;
-        }
-
-        /**
-         * Get total statistic logs
-         * @param array $params
-         * @param array $result
-         * @return array
-         */
-        public static function getStats($params, $result)
-        {
-            global $wpdb;
-            global $chartOptions;
-            $search = $params['search'];
-            $start = $params['start'];
-            $limit = $params['limit'];
-            $order = $params['order'];
-            $tablePushes = $wpdb->prefix . 'speedy_pushes';
-            $tableTotal = $wpdb->prefix . 'speedy_total_logs';
-
-            $query = "SELECT COUNT(id) FROM $tablePushes" .
-                ($search ? " WHERE (title LIKE '%$search%')" : '');
-            $result['recordsFiltered'] = $wpdb->get_var($query);
-
-            $result['recordsTotal'] = (!$search) ? $result['recordsFiltered'] :
-                $wpdb->get_var("SELECT COUNT(id) FROM $tablePushes");
-
-            $query = "SELECT id, title FROM $tablePushes" .
-                ($search ? " WHERE (title LIKE '%$search%')" : '') .
-                " ORDER BY id $order LIMIT $start, $limit";
-            $pushes = $wpdb->get_results($query);
-
-            if ($pushes) {
-
-                $pushIds = array();
-                $logData = array();
-
-                foreach ($pushes as $push) {
-                    $pushIds[] = $push->id;
-                }
-
-                if ($pushIds) {
-                    $pushIds = implode(',', $pushIds);
-                    $query = "SELECT push_id, log_type, total_count, log_date FROM $tableTotal 
-                        WHERE push_id IN ($pushIds) AND (log_type BETWEEN 1 AND 5)
-                        ORDER BY push_id ASC, log_date ASC";
-                    $logs = $wpdb->get_results($query);
-                }
-
-                if ($logs) {
-                    foreach ($logs as $log) {
-                        $logData[$log->push_id][] = $log;
-                    }
-                }
-
-                unset($logs);
-
-                $button = '<button class="button showChart">' . __('Show Chart') . '</button>' .
-                        '<button class="button closeChart">' . __('Close Chart') . '</button>';
-
-                foreach ($pushes as $push) {
-
-                    $data = (isset($logData[$push->id])) ? $logData[$push->id] : array();
-                    $stats = self::setStatisticData($data);
-                    $data = '';
-
-                    foreach ($stats['statTypes'] as $statType => $vals) {
-                        $opt = $stats['chartOptions'][$statType];
-                        $opt['data'] = $stats['logs'][$statType];
-                        $data .= json_encode($opt) . ',';
-                    }
-
-                    $result['data'][] = array(
-                        'id' => $push->id,
-                        'title' => $push->title,
-                        'Impression' => ($stats['dates']) ? $stats['total']['Impression'] : 0,
-                        'Click' => ($stats['dates']) ? $stats['total']['Click'] : 0,
-                        'Engage' => ($stats['dates']) ? $stats['total']['Engage'] : 0,
-                        'Sales' => ($stats['dates']) ? $stats['total']['Sales'] : 0,
-                        'Revenue' => ($stats['dates']) ? $stats['total']['Revenue'] : 0,
-                        'CTR' => (($stats['dates']) ? $stats['total']['CTR'] : 0) . '%',
-                        'SCR' => (($stats['dates']) ? $stats['total']['SCR'] : 0) . '%',
-                        'action' => ($stats['dates']) ? $button : '',
-                        'dates' => ($stats['dates']) ? rawurlencode(json_encode($stats['dates'])) : '',
-                        'stats' => ($stats['dates']) ? rawurlencode('[' . substr($data, 0, -1) . ']') : ''
-                    );
-                }
-            }
-
-            return $result;
-        }
-
-        /**
-         * Send payload push to subscribers
-         * @param null $pushId
-         * @param int $ttl
-         * @param bool $isSchedule
-         * @return array
-         */
-        public static function sendPayloadPush($pushId = null, $ttl = 1296000, $isSchedule = false)
-        {
-            $results = array();
-            $isFinish = false;
-            $apiKey = get_option('sp_gcm_api_key');
-            $lastId = 0;
-            $ttl = ($ttl <= 360) ? ($ttl * 3600) : $ttl; // seconds
-
-            if ($pushId && $apiKey) {
-
-                $data = Speedy::getPushData($pushId);
-                $pushData = json_encode($data['notification']);
-
-                if ($isSchedule) {
-                    self::updatePushStatus($pushId, 1);
-                }
-
-                require_once(SPEEDY_PLUGIN_DIR . 'vendor/autoload.php');
-                $auth = array('GCM' => $apiKey);
-                $webPush = new Minishlink\WebPush\WebPush($auth, array('TTL' => $ttl));
-
-                while (!$isFinish) {
-
-                    $subsIds = self::getSubscribers('payload', 100, $lastId); // 100 tokens at once
-
-                    if ($subsIds) {
-
-                        $count = 0;
-
-                        foreach ($subsIds as $subscriber) {
-
-                            $lastId = $subscriber['id'];
-                            $status = 0;
-                            $url = GCM_URL . '/' . $subscriber['subscriptionId'];
-
-                            $results[] = $result = $webPush->sendNotification($url, $pushData, $subscriber['p256dh'], $subscriber['authId'], true);
-
-                            if (is_bool($result) && $result == 1) {
-                                $status = 1;
-                                $count++;
-                            }
-
-                            $stat = array(
-                                'log' => 'impression',
-                                'subsId' => $subscriber['id'],
-                                'count' => $status,
-                                'status' => $status,
-                                'date' => SpeedyHelpers::getDateNow()
-                            );
-                            Speedy::increaseSubscription($stat);
-                        }
-
-                        self::setImpressionLog($pushId, $count);
-                    } else {
-                        $isFinish = true;
-                    }
-                }
-
-                self::updatePushStatus($pushId, 0);
-            }
-
-            return $results;
-        }
-
-        /**
-         * Send default push to subscribers
-         * @param null $pushId
-         * @param bool $isSchedule
-         * @return array|mixed
-         */
-        public static function sendPush($pushId = null, $isSchedule = false)
-        {
-            $results = array();
-            $isFinish = false;
-            $apiKey = get_option('sp_gcm_api_key');
-            $lastId = 0;
-
-            if ($pushId && $apiKey) {
-
-                if ($isSchedule) {
-                    self::updatePushStatus($pushId, 1);
-                }
-
-                while (!$isFinish) {
-
-                    $subsIds = self::getSubscribers(null, 100, $lastId); // 100 tokens at once
-
-                    if ($subsIds) {
-
-                        $lastId = $subsIds['lastId'];
-
-                        $fields = array('registration_ids' => $subsIds['subsIds']);
-                        $headers = array(
-                            'Authorization' => ' key=' . $apiKey, // Settings GCM api key
-                            'Content-Type' => 'application/json'
-                        );
-
-                        $results = wp_remote_post(GCM_URL,
-                            array(
-                                'method' => 'POST',
-                                'headers' => $headers,
-                                'httpversion' => '1.0',
-                                'sslverify' => false,
-                                'body' => json_encode($fields)
-                            )
-                        );
-
-                        if ($results) {
-
-                            $result = json_decode($results['body']);
-                            if ($result->success) {
-                                self::setImpressionLog($pushId, $result->success);
-                            }
-
-                            if (isset($result->results)) {
-                                foreach ($result->results as $key => $value) {
-                                    $status = (isset($value->message_id)) ? 1 : 0;
-                                    $stat = array(
-                                        'log' => 'impression',
-                                        'subsId' => $subsIds['ids'][$key],
-                                        'count' => $status,
-                                        'status' => $status,
-                                        'date' => SpeedyHelpers::getDateNow()
-                                    );
-                                    Speedy::increaseSubscription($stat);
-                                }
-                            }
-                        }
-                    } else {
-                        $isFinish = true;
-                    }
-
-                    self::updatePushStatus($pushId, 0);
-                }
-            }
-
-            return $results;
-        }
-
-        /**
-         * Send schedule push to subscribers
-         * @param null $pushId
-         * @param null $minutes
-         */
-        public static function sendSchedulePush($pushId = null, $minutes = null)
-        {
-            if ($pushId && $minutes) {
-                wp_schedule_single_event((time() + ($minutes * 60)), 'sendLater', array($pushId));
-            }
-        }
-
-        /**
-         * Update push status
-         * @param $pushId
-         * @param $status
-         * @return false|int
-         */
-        public static function updatePushStatus($pushId, $status)
-        {
-            global $wpdb;
-            $updatedAt = SpeedyHelpers::getDateNow();
-            $table = $wpdb->prefix . 'speedy_pushes';
-
-            $query = "UPDATE $table SET status = %d, updated_at = %s WHERE id = %d LIMIT 1";
-            $result = $wpdb->query($wpdb->prepare($query, $status, $updatedAt, $pushId));
-
-            return $result;
-        }
-
-        /**
-         * Get subscribers for sending push
-         * @param null $type
-         * @param int $limit
-         * @param int $from
-         * @return array
-         */
-        private static function getSubscribers($type = null, $limit = 100, $from = 0, $id = 0)
-        {
-            global $wpdb;
-            $subsIds = array();
-            $table = $wpdb->prefix . 'speedy_subscribers';
-
-            if (!$id) {
-                
-                $query = "SELECT * FROM $table 
-                          WHERE id > $from AND token_status = 1 AND status = 1
-                          ORDER BY id ASC LIMIT $limit";
-                $subscribers = $wpdb->get_results($query);
-            } else {
-                
-                $query = "SELECT * FROM $table WHERE id = $id LIMIT 1";
-                $subscribers = $wpdb->get_results($query);
-            }
-            
-            
-            if ($subscribers) {
-
-                foreach ($subscribers as $subscriber) {
-                    if ($type == 'payload') {
-                        $subsIds[] = array(
-                            'id' => $subscriber->id,
-                            'subscriptionId' => $subscriber->subscription_id,
-                            'authId' => $subscriber->auth_id,
-                            'p256dh' => $subscriber->p256dh
-                        );
-                    } else {
-                        $subsIds['lastId'] = $subscriber->id;
-                        $subsIds['ids'][] = $subscriber->id;
-                        $subsIds['subsIds'][] = $subscriber->subscription_id;
-                    }
-                }
-            }
-
-            return $subsIds;
-        }
-
-        /**
-         * Save impression logs
-         * @param $pushId
-         * @param $count
-         * @return false|int
-         */
-        public static function setImpressionLog($pushId, $count)
-        {
-            global $statTypes;
-            $log = 'impression';
-            $logType = $statTypes[$log];
-            $stat = array(
-                'pushId' => $pushId,
-                'subsId' => 0,
-                'logType' => $logType,
-                'log' => $log,
-                'count' => $count,
-                'date' => SpeedyHelpers::getDateNow(),
-                'ip' => SpeedyHelpers::getIp()
-            );
-            return Speedy::statActions($stat);
-        }
-
-        /**
          * Attached to activate_{ plugin_basename(__FILES__ ) } by register_activation_hook()
          */
         public static function pluginActivation()
         {
             if (version_compare($GLOBALS['wp_version'], SPEEDY_MINIMUM_WP_VERSION, '<')) {
-                $message = '<strong>' . sprintf(__('Speedy %s requires WordPress %s or higher.'), SPEEDY_VERSION, SPEEDY_MINIMUM_WP_VERSION) . '</strong>';
-                echo $message;
-                wp_die();
+                $message = sprintf(
+                    '<strong>%s</strong>',
+                    sprintf(__('Speedy %s requires WordPress %s or higher.'), SPEEDY_VERSION, SPEEDY_MINIMUM_WP_VERSION)
+                );
+                wp_die($message);
             } else {
+                self::createTables();
                 self::createSwFile();
                 self::createManifestJsonFile();
-                self::createTables();
+                self::createCustomCssFile();
             }
         }
 
@@ -825,6 +1015,7 @@ if (!class_exists("SpeedyAdmin")) {
          * @param $content
          * @param $fileDir
          * @param $fileName
+         * @return mixed
          */
         public static function copyFile($content, $fileDir, $fileName)
         {
@@ -837,7 +1028,9 @@ if (!class_exists("SpeedyAdmin")) {
 
             $targetDir = $wp_filesystem->find_folder($fileDir);
             $targetFile = trailingslashit($targetDir) . $fileName;
-            $wp_filesystem->put_contents($targetFile, $content, FS_CHMOD_FILE);
+            $result = $wp_filesystem->put_contents($targetFile, $content, FS_CHMOD_FILE);
+
+            return $result;
         }
 
         /**
@@ -867,12 +1060,21 @@ if (!class_exists("SpeedyAdmin")) {
         }
 
         /**
-         * Update manifest.json file
+         * Update static files
          */
-        public static function updateManifestJsonFile()
+        public static function updateStaticFiles()
         {
             self::createSwFile();
             self::createManifestJsonFile();
+        }
+
+        /**
+         * Create speedy.custom.registration.css file
+         * @param string $customCss
+         */
+        public static function createCustomCssFile($customCss = '')
+        {
+            self::copyFile($customCss, SPEEDY_PLUGIN_DIR . 'assets/css/', 'speedy.custom.registration.css');
         }
 
         /**
@@ -890,10 +1092,27 @@ if (!class_exists("SpeedyAdmin")) {
          */
         public static function createManifestJsonFile()
         {
+            $gcm = SpeedyHelpers::getSettingOptions('sp_gcm', true);
             $content = file_get_contents(SPEEDY_PLUGIN_DIR . 'assets/js/source/manifest.json');
-            $content = str_replace('{GCM_PROJECT_NAME}', get_option('sp_gcm_project_name'), $content);
-            $content = str_replace('{GCM_SENDER_ID}', get_option('sp_gcm_sender_id'), $content);
+            $content = str_replace('{GCM_PROJECT_NAME}', SpeedyHelpers::getOption('sp_gcm_project_name', $gcm, 'sp_gcm'), $content);
+            $content = str_replace('{GCM_SENDER_ID}', SpeedyHelpers::getOption('sp_gcm_sender_id', $gcm, 'sp_gcm'), $content);
             self::copyFile($content, SPEEDY_PLUGIN_DIR . 'assets/js/', 'manifest.json');
+        }
+
+        /**
+         * Settings alert messages
+         */
+        public static function messageSettingsError()
+        {
+            $class = 'notice notice-error';
+            $url = sprintf(
+                '<a href="%s%s">%s</a>',
+                admin_url(),
+                'admin.php?page=speedy-settings&tab=firebase',
+                __('Firebase Settings!')
+            );
+            $message = sprintf(__('Irks! An error has occurred. Please check speedy push %s'), $url);
+            printf('<div id="swal" class="%s"><p>%s</p></div>', $class, $message);
         }
 
         /**
@@ -904,155 +1123,5 @@ if (!class_exists("SpeedyAdmin")) {
 
         }
 
-        /**
-         * Calculate total statistic data
-         * @param array $stats
-         * @return array
-         */
-        private static function setStatisticData($stats)
-        {
-            global $chartOptions;
-            $dataHelper = [];
-            $datas = [
-                'chartOptions' => $chartOptions,
-                'dates' => [],
-                'statTypes' => [],
-                'logs' => [],
-            ];
-
-            if ($stats) {
-
-                // log types arrays
-                foreach ($chartOptions as $logType => $opt) {
-                    $datas['statTypes'][$logType] = 0;
-                }
-
-                // dates array
-                foreach ($stats as $log) {
-                    $date = date('d M', strtotime($log->log_date));
-                    if (!isset($dataHelper[$date])) {
-                        $dataHelper[$date] = [];
-                    }
-
-                    if (!in_array($date, $datas['dates'])) {
-                        array_push($datas['dates'], $date);
-                    }
-                }
-
-                // logs array
-                foreach ($stats as $log) {
-                    $date = date('d M', strtotime($log->log_date));
-                    $dataHelper[$date]['logs'] = $datas['statTypes'];
-                }
-
-                // fill log datas
-                foreach ($stats as $log) {
-                    $date = date('d M', strtotime($log->log_date));
-                    $dataHelper[$date]['logs'][$log->log_type] = $log->total_count;
-                }
-
-                unset($stats);
-
-                // parse log datas
-                foreach ($dataHelper as $date => $logs) {
-                    foreach ($logs as $log) {
-                        foreach ($log as $logType => $totalCount) {
-                            $datas['logs'][$logType][] = $totalCount;
-                        }
-                    }
-                }
-
-                foreach ($chartOptions as $logId => $log) {
-                    $datas['total'][$log['label']] = (isset($datas['logs'][$logId])) ? array_sum($datas['logs'][$logId]) : 0;
-                }
-
-                $datas['total']['CTR'] = SpeedyHelpers::getConversionRate($datas['total']['Click'], $datas['total']['Impression']);
-                $datas['total']['SCR'] = SpeedyHelpers::getConversionRate($datas['total']['Sales'], $datas['total']['Impression']);
-            }
-
-            return $datas;
-        }
-
-        /**
-         * Get total statistic data
-         * @param bool $startDate
-         * @param bool $endDate
-         * @return array
-         */
-        public static function getTotalStatistics($startDate = false, $endDate = false)
-        {
-            global $wpdb;
-            global $sp;
-            $startDate = ($startDate) ? $startDate : date('Y-m-d', $sp['limit']['startDate']);
-            $endDate = ($endDate) ? $endDate : date('Y-m-d');
-            $table = $wpdb->prefix . 'speedy_total_logs';
-
-            $query = "SELECT SUM(total_count) as total_count, log_type, log_date FROM $table 
-                WHERE (log_date BETWEEN %s AND %s) AND (log_type BETWEEN 1 AND 5)
-                GROUP BY log_date, log_type ORDER BY log_date";
-            $logs = $wpdb->get_results($wpdb->prepare($query, $startDate, $endDate));
-
-            $total = self::setStatisticData($logs);
-
-            return $total;
-        }
-
-        /**
-         * Get registration screen statistic data
-         * @param bool $startDate
-         * @param bool $endDate
-         * @return array
-         */
-        public static function getRegistrationStatistics($startDate = false, $endDate = false)
-        {
-            global $wpdb;
-            global $statTypes;
-            $stats = array();
-            $table = $wpdb->prefix . 'speedy_total_logs';
-            $logs = array('registration', 'native', 'custom');
-            
-            if ($logs) {
-                
-                foreach ($logs as $log) {
-                    $logType = $statTypes[$log];
-                    $query = "SELECT SUM(total_count) as total FROM $table WHERE log_type = $logType" .
-                        (($startDate && $endDate) ? " AND (log_date BETWEEN '$startDate' AND '$endDate')" : '');
-                    $stats[$log] = $wpdb->get_var($query);
-                    $stats['totals'][] = "'" . $stats[$log] . "'";
-                    $stats['labels'][] = "'" . ucfirst($log) . "'";
-                }
-                
-                $stats['labels'] = implode(',', $stats['labels']);
-                $stats['totals'] = implode(',', $stats['totals']);
-                
-                $stats['DCR'] = SpeedyHelpers::getConversionRate($stats['registration'], $stats['native']);
-                $stats['CCR'] = SpeedyHelpers::getConversionRate($stats['registration'], $stats['custom']);
-            }
-
-            return $stats;
-        }
-
-        /**
-         * Settings alert messages
-         */
-        public static function messageSettingsError()
-        {
-            $class = 'notice notice-error';
-            $url = '<a href="' . admin_url() . 'admin.php?page=speedy-settings&tab=firebase">' . __('Firebase Settings!') . '</a>';
-            $message = sprintf(__('Irks! An error has occurred. Please check speedy push %s'), $url);
-            printf('<div id="swal" class="%1$s"><p>%2$s</p></div>', $class, $message);
-        }
-
-        /**
-         * Show messages
-         * @param $message
-         * @param $class
-         */
-        public static function addMessage($message, $class)
-        {
-            printf('<div id="swal" class="%1$s">%2$s</div>', $class, $message);
-        }
-
     }
-
 }
