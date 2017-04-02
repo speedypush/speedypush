@@ -7,12 +7,17 @@ if ($stats && $stats['dates']) {
     ?>
 
     <!-- includes jQuery v2.2.4 & Chart.js v2.2.2 & nouislider v8.5.1 -->
-    <link href="<?php echo SPEEDY_PLUGIN_URL; ?>assets/library/rangeslider/RangeSlider-all.min.css"
-          rel="stylesheet">
+    <link href="<?php echo SPEEDY_PLUGIN_URL; ?>assets/library/rangeslider/RangeSlider-all.min.css" rel="stylesheet">
     <script src="<?php echo SPEEDY_PLUGIN_URL; ?>assets/library/rangeslider/RangeSlider-all.min.js"></script>
 
     <!-- line chart canvas element -->
     <canvas id="ini" width="400" height="250"></canvas>
+
+    <style>
+        div.range-slider{
+            width: 100% !important;
+        }
+    </style>
 
     <script>
         // this is just for debug
@@ -22,8 +27,8 @@ if ($stats && $stats['dates']) {
 
         // line chart data
         var iniData = {
-                labels: <?php echo json_encode($stats['dates']); ?>,
-                datasets: [
+            labels: <?php echo json_encode($stats['dates']); ?>,
+            datasets: [
                     <?php
                     foreach ($stats['statTypes'] as $statType => $vals) {
                         $opt = $stats['chartOptions'][$statType];
