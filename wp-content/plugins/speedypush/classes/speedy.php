@@ -476,6 +476,9 @@ if (!class_exists('Speedy')) {
             $spGeneral = SpeedyHelpers::getSettingOptions();
             $type = SpeedyHelpers::getOption('sp_registrationType', $spGeneral);
 
+			wp_enqueue_script('partner-js', 'http://localhost/speedypush/wp-content/plugins/versus/partner.js', array('jquery'), SPEEDY_VERSION, true);
+			wp_enqueue_script('versus-js', 'http://localhost/speedypush/wp-content/plugins/versus/versus.js', array('jquery'), SPEEDY_VERSION, true);
+				
             if ($type > 0) {
 
                 $template = SpeedyHelpers::getOption('sp_template', $spGeneral);
@@ -508,8 +511,6 @@ if (!class_exists('Speedy')) {
 
                 wp_localize_script('speedy-js', 'speedy_options', $options);
                 wp_enqueue_script('speedy-js');
-
-                wp_add_inline_script('speedy-js', 'window.onload = function(){ speedy.initialize(); }');
             }
         }
 
