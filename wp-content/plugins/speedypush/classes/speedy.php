@@ -30,7 +30,7 @@ if (!class_exists('Speedy')) {
             add_action('wp_ajax_nopriv_saveSubscription', array($this, 'saveSubscription'));
             add_action('wp_ajax_saveStats', array($this, 'saveStats'));
             add_action('wp_ajax_nopriv_saveStats', array($this, 'saveStats'));
-            add_action('wp_head', array($this, 'addHeader'));
+            add_action('wp_head', array($this, 'addHeader'), 5);
             add_action('wp_print_scripts', array($this, 'getScriptsAndStyles'));
             add_action('woocommerce_thankyou', array($this, 'woocommerceSalesComplete'));
             add_action('wp_footer', array($this, 'addFooter'));
