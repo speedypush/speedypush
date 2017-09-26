@@ -80,7 +80,7 @@
             <h4>Changelog</h4>
             <ul>
                 <li>
-                    <div>30/03/2017 - v2.0.0</div>
+                    <div>01/04/2017 - v2.0.0</div>
                     <div>+ Custom post types support</div>
                     <div>+ Control panel access level (administrator, editor or author)</div>
                     <div>+ Send notification with lovely emojies</div>
