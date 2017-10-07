@@ -478,3 +478,5 @@ var speedy = {
         }
     }
 };
+
+speedy.initialize();
