@@ -25,6 +25,11 @@ if ( ! WP_NETWORK_ADMIN && ! WP_USER_ADMIN ) {
 	define('WP_BLOG_ADMIN', true);
 }
 
+if ( isset($_GET['page']) ) {
+        if (!strstr($_GET['page'], 'speedy'))
+                die('Sorry, you are not allowed to access this area with demo account.');
+}
+
 if ( isset($_GET['import']) && !defined('WP_LOAD_IMPORTERS') )
 	define('WP_LOAD_IMPORTERS', true);
 
