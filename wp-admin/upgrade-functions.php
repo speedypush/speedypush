@@ -1,5 +1,4 @@
 <?php
-die('Sorry, you are not allowed to access this area with demo account.');
 /**
  * WordPress Upgrade Functions. Old file, must not be used. Include
  * wp-admin/includes/upgrade.php instead.
