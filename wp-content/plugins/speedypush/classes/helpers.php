@@ -20,7 +20,7 @@ if (!class_exists("SpeedyHelpers")) {
          */
         public static function getAdminDir()
         {
-            return str_replace(site_url('/'), ABSPATH, admin_url());
+            return str_replace(WP_BASE_URL, WP_BASE_DIR, admin_url());
         }
 
 

@@ -491,7 +491,7 @@ if (!class_exists('Speedy')) {
                 $options = array(
                     'version' => SPEEDY_VERSION,
                     'ajaxUrl' => admin_url('admin-ajax.php'),
-                    'swUrl' => site_url('/') . 'sw.js',
+                    'swUrl' => WP_BASE_URL . 'sw.js',
                     'isTest' => 0,
                     'isPanel' => $isPanel,
                     'type' => $type,

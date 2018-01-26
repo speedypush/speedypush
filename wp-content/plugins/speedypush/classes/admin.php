@@ -1083,7 +1083,7 @@ if (!class_exists("SpeedyAdmin")) {
         private static function createSwFile()
         {
             $content = file_get_contents(SPEEDY_PLUGIN_DIR . 'assets/js/source/sw.js');
-            $content = str_replace('{WP_BASE_URL}', site_url('/'), $content);
+            $content = str_replace('{WP_BASE_URL}', WP_BASE_URL, $content);
             self::copyFile($content, WP_BASE_DIR, 'sw.js');
         }
 

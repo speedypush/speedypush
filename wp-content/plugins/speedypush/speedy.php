@@ -20,6 +20,7 @@ if (!function_exists('add_action')) {
 
 define('SPEEDY_VERSION', '2.0.0');
 define('WP_BASE_DIR', ABSPATH); // If you changed base path, you should change ABSPATH to your own!
+define('WP_BASE_URL', site_url('/'));
 define('SPEEDY_PLUGIN_DIR', plugin_dir_path(__FILE__));
 
 require_once(SPEEDY_PLUGIN_DIR . 'classes/helpers.php');  // Firstly initialize
