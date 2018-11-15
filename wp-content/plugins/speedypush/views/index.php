@@ -80,6 +80,16 @@
             <h4>Changelog</h4>
             <ul>
                 <li>
+                    <div>16/11/2018 - v2.0.2</div>
+                    <div>- Firefox browser push notification api changes (payload required)</div>
+                </li>
+                
+                <li>
+                    <div>29/09/2017 - v2.0.1</div>
+                    <div>- Style file name conflict fix for some themes</div>
+                </li>
+                
+                <li>
                     <div>01/04/2017 - v2.0.0</div>
                     <div>+ Custom post types support</div>
                     <div>+ Control panel access level (administrator, editor or author)</div>
