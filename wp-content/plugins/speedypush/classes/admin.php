@@ -441,26 +441,6 @@ if (!class_exists("SpeedyAdmin")) {
         }
 
         /**
-         * Send push notification by firefox
-         * @param $subsId
-         * @return array|WP_Error
-         */
-        public static function sendFirefoxPush($subsId)
-        {
-            $endPoint = FIREFOX_URL . '/' . $subsId;
-
-            $result = wp_remote_post($endPoint,
-                array(
-                    'method' => 'POST',
-                    'httpversion' => '1.0',
-                    'sslverify' => false,
-                )
-            );
-
-            return $result;
-        }
-
-        /**
          * Send payload push by chrome or firefox
          * @param $subsIds
          * @param $pushData
@@ -478,12 +458,9 @@ if (!class_exists("SpeedyAdmin")) {
             $webPush = new Minishlink\WebPush\WebPush($auth, array('TTL' => $ttl));
     	    
             foreach ($subsIds as $subscriber) {
-            	if ($subscriber['browser'] == 'fi') {
-                    $result = self::sendFirefoxPush($subscriber['subscriptionId']);
-                } else {
-                    $url = GCM_URL . '/' . $subscriber['subscriptionId'];
-                    $result = $webPush->sendNotification($url, $pushData, $subscriber['p256dh'], $subscriber['authId'], true);
-                }
+                $provider = ($subscriber['browser'] == 'fi') ? FIREFOX_URL : GCM_URL;
+                $url = $provider . '/' . $subscriber['subscriptionId'];
+                $result = $webPush->sendNotification($url, $pushData, $subscriber['p256dh'], $subscriber['authId'], true);
             }
             
             return $result;
@@ -516,7 +493,6 @@ if (!class_exists("SpeedyAdmin")) {
                         $lastId = $subsIds['lastId'];
 
                         $chrome = isset($subsIds['ch']) ? $subsIds['ch'] : null;
-                        $firefox = isset($subsIds['fi']) ? $subsIds['fi'] : null;
 
                         if ($chrome) {
 
@@ -544,31 +520,6 @@ if (!class_exists("SpeedyAdmin")) {
                                     }
                                 }
                             }
-                        }
-
-                        if ($firefox) {
-
-                            $total = 0;
-                            foreach ($firefox['subsIds'] as $key => $subsId) {
-                                $count = 0;
-                                $status = 1;
-                                $results = self::sendFirefoxPush($subsId);
-                                $code = (isset($results['response']['code'])) ? $results['response']['code'] : 1;
-                                if ($code == 201) {
-                                    $count = 1;
-                                    $status = 0;
-                                    $total++;
-                                }
-                                $stat = array(
-                                    'log' => 'impression',
-                                    'subsId' => $firefox['ids'][$key],
-                                    'count' => $count,
-                                    'status' => $status,
-                                    'date' => SpeedyHelpers::getDateNow()
-                                );
-                                Speedy::increaseSubscription($stat);
-                            }
-                            self::setImpressionLog($pushId, $total);
                         }
                     } else {
                         $isFinish = true;
@@ -623,25 +574,15 @@ if (!class_exists("SpeedyAdmin")) {
                             $status = 1;
                             $count = 0;
 
-                            if ($subscriber['browser'] == 'fi') {
+                            $provider = ($subscriber['browser'] == 'fi') ? FIREFOX_URL : GCM_URL;
+                            $url = $provider . '/' . $subscriber['subscriptionId'];
 
-                                $result = self::sendFirefoxPush($subscriber['subscriptionId']);
-                                $code = (isset($result['response']['code'])) ? $result['response']['code'] : 1;
-                                if ($code == 201) {
-                                    $count = 1;
-                                    $status = 0;
-                                    $total++;
-                                }
-                            } else {
+                            $result = $webPush->sendNotification($url, $pushData, $subscriber['p256dh'], $subscriber['authId'], true);
 
-                                $url = GCM_URL . '/' . $subscriber['subscriptionId'];
-                                $result = $webPush->sendNotification($url, $pushData, $subscriber['p256dh'], $subscriber['authId'], true);
-
-                                if (is_bool($result) && $result == 1) {
-                                    $count = 1;
-                                    $status = 0;
-                                    $total++;
-                                }
+                            if (is_bool($result) && $result == 1) {
+                                $count = 1;
+                                $status = 0;
+                                $total++;
                             }
 
                             $stat = array(
@@ -686,9 +627,12 @@ if (!class_exists("SpeedyAdmin")) {
 
                     if ($subsIds) {
                         $result = self::setPayloadPush($subsIds, $pushData);
-                        $response['status'] = 1;
-                        $response['payload'] = 1;
-                        $response['message'] = 'successful';
+
+                        if (is_bool($result) && $result == 1) {
+                            $response['status'] = 1;
+                            $response['payload'] = 1;
+                            $response['message'] = 'successful';
+                        }
                     }
                 }
             } else { // Simple
@@ -698,22 +642,21 @@ if (!class_exists("SpeedyAdmin")) {
                 if ($subsIds) {
                     
                     $chrome = isset($subsIds['ch']) ? $subsIds['ch'] : null;
-                    $firefox = isset($subsIds['fi']) ? $subsIds['fi'] : null;
                     
                     if ($chrome) {
-                        $result = self::sendChromePush($chrome['subsIds']);
+                        $results = self::sendChromePush($chrome['subsIds']);
                         $subsId = $chrome['subsIds'];
-                    }
-                    
-                    if ($firefox) {
-                        foreach ($firefox['subsIds'] as $subsId) {
-                            $result = self::sendFirefoxPush($subsId);
+
+                        if ($results && isset($results['body'])) {
+
+                            $result = json_decode($results['body']);
+                            if ($result->success) {
+                                $response['status'] = 1;
+                                $response['message'] = 'successful';
+                                $response['subsIds'] = $subsId;
+                            }
                         }
                     }
-                    
-                    $response['status'] = 1;
-                    $response['message'] = 'successful';
-                    $response['subsIds'] = $subsId;
                 }
             }
             
