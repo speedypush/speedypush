@@ -681,6 +681,10 @@
     height: 115px;
 }
 
+.tab-container #sp_gcm_certificate_key {
+    height: 85px;
+}
+
 .tab-container #table-conversion {
     margin-top: 30px;
 }

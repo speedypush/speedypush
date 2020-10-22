@@ -479,6 +479,8 @@ if (!class_exists('Speedy')) {
             if ($type > 0) {
 
                 $template = SpeedyHelpers::getOption('sp_template', $spGeneral);
+                $gcm = SpeedyHelpers::getSettingOptions('sp_gcm');
+                $certificateKey = SpeedyHelpers::getOption('sp_gcm_certificate_key', $gcm);
                 $isPanel = (is_admin()) ? 1 : 0;
 
                 wp_register_script('speedy-js', SPEEDY_PLUGIN_URL . 'assets/js/speedy.min.js', array('jquery'), SPEEDY_VERSION, true);
@@ -495,6 +497,7 @@ if (!class_exists('Speedy')) {
                     'isTest' => 0,
                     'isPanel' => $isPanel,
                     'type' => $type,
+                    'certificate' => $certificateKey,
                     'isLoad' => SpeedyHelpers::getOption('sp_isLoad', $spGeneral),
                     'isScroll' => SpeedyHelpers::getOption('sp_isScroll', $spGeneral),
                     'scroll' => SpeedyHelpers::getOption('sp_scroll', $spGeneral),

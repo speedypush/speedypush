@@ -57,7 +57,8 @@ $speedy['sp_welcome'] = array(
 $speedy['sp_gcm'] = array(
     'sp_gcm_project_name' => '',
     'sp_gcm_sender_id' => '',
-    'sp_gcm_api_key' => ''
+    'sp_gcm_api_key' => '',
+    'sp_gcm_certificate_key' => ''
 );
 
 // statistics log types (Not recommended to change!)

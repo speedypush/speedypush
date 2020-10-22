@@ -274,10 +274,17 @@ var speedy = {
         return true;
     },
     subscribe: function () {
+        if (speedy.options.certificate == null || speedy.options.certificate == "") {
+            this.debugger("VAPID KEY configuration needed. Please visit product page.");
+            return false;
+        }
 
         navigator.serviceWorker.ready.then(function (swRegister) {
             speedy.debugger('Subscribe service worker is ready.');
-            swRegister.pushManager.subscribe({userVisibleOnly: true}).then(function (subscription) {
+            swRegister.pushManager.subscribe({
+                userVisibleOnly: true,
+                applicationServerKey: speedy.urlB64ToUint8Array(speedy.options.certificate)
+            }).then(function (subscription) {
                 speedy.removeOverlay();
                 speedy.setSubscriptionStat(['native', 'native-allow']);
                 speedy.sendSubscription(subscription);
@@ -322,6 +329,18 @@ var speedy = {
         this.setCookie('speedy_registration', 0, this.options.disallowTime);
         document.getElementById('speedy-registration-notification').remove();
         this.debugger('speedy-registration-disallow-button');
+    },
+    urlB64ToUint8Array: function (base64String) {
+        const padding = '='.repeat((4 - base64String.length % 4) % 4);
+        const base64 = (base64String + padding).replace(/\-/g, '+').replace(/_/g, '/');
+
+        const rawData = window.atob(base64);
+        const outputArray = new Uint8Array(rawData.length);
+
+        for (let i = 0; i < rawData.length; ++i) {
+            outputArray[i] = rawData.charCodeAt(i);
+        }
+        return outputArray;
     },
     getBrowser: function () {
 

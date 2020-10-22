@@ -34,6 +34,11 @@ $gcm = SpeedyHelpers::getSettingOptionsWithDefault('sp_gcm', true);
             <td><textarea name="sp_gcm_api_key" id="sp_gcm_api_key"
                           class="regular-text"><?php echo $gcm['sp_gcm_api_key']; ?></textarea></td>
         </tr>
+        <tr>
+            <th scope="row"><label for="sp_gcm_certificate_key"><?php _e('Web Push Certificate'); ?></label></th>
+            <td><textarea name="sp_gcm_certificate_key" id="sp_gcm_certificate_key"
+                          class="regular-text"><?php echo $gcm['sp_gcm_certificate_key']; ?></textarea></td>
+        </tr>
         </tbody>
     </table>
 
